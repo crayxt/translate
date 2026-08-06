@@ -888,12 +888,13 @@ def _append_common_cli_args(
     if seed_value and getattr(provider_spec, "supports_seed", False):
         command.extend(["--seed", seed_value])
     if provider_name == "gemini":
-        backend_value = _clean(gemini_backend).lower()
+        backend_value = _clean(gemini_backend).lower() or DEFAULT_GEMINI_BACKEND
         location_value = _clean(google_cloud_location)
-        if backend_value == "vertex" or (location_value and location_value.lower() != "global"):
-            command.extend(["--gemini-backend", "vertex"])
-            if location_value:
-                command.extend(["--google-cloud-location", location_value])
+        if backend_value not in GEMINI_BACKEND_CHOICES:
+            backend_value = DEFAULT_GEMINI_BACKEND
+        command.extend(["--gemini-backend", backend_value])
+        if backend_value == "vertex" and location_value:
+            command.extend(["--google-cloud-location", location_value])
     if flex_mode and provider_spec is not None and getattr(provider_spec, "supports_flex_mode", False):
         command.append("--flex")
 
@@ -1265,6 +1266,15 @@ def build_process_env(
         google_cloud_location=config.google_cloud_location,
         base_env=base_env,
     )
+
+
+def describe_provider_environment(provider: str, env: dict[str, str]) -> str | None:
+    provider_name = _clean(provider).lower()
+    if provider_name != "gemini":
+        return None
+    vertex_value = str(env.get("GOOGLE_GENAI_USE_VERTEXAI", "")).strip().lower()
+    backend = "vertex" if vertex_value in {"1", "true", "yes", "on"} else "studio"
+    return f"Gemini backend env: {backend} (GOOGLE_GENAI_USE_VERTEXAI={vertex_value or '<unset>'})"
 
 
 class BaseToolTab(ttk.Frame):
@@ -2852,6 +2862,12 @@ class ProcessGuiApp(ttk.Frame):
                 f"Warning: could not open log file: {log_error}\n",
             )
         self._append_tool_output(tab.tool_key, f"$ {subprocess.list2cmdline(command)}\n")
+        provider_env_description = describe_provider_environment(
+            tab.provider_var.get() if tab.supports_provider_controls else "",
+            env,
+        )
+        if provider_env_description:
+            self._append_tool_output(tab.tool_key, f"{provider_env_description}\n")
         self._append_tool_output(tab.tool_key, f"Starting {tab.script_name}...\n\n")
 
         worker = threading.Thread(
