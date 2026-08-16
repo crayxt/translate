@@ -10,7 +10,7 @@ from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS, add_thin
 
 
 GEMINI_BACKEND_CHOICES = ("studio", "vertex")
-DEFAULT_GEMINI_BACKEND = "vertex"
+DEFAULT_GEMINI_BACKEND = "studio"
 
 
 def add_language_arguments(
