@@ -7471,21 +7471,21 @@ msgstr "тар"
 #. Sense: through
 msgctxt "navigate through document or UI"
 msgid "navigate"
-msgstr "навигация"
+msgstr "навигациялау"
 
 #. ID: navigation.noun.window
 #. POS: noun
 #. Sense: window
 msgctxt "window or list navigation"
 msgid "navigation"
-msgstr "шарлау"
+msgstr "навигация"
 
 #. ID: navigator.noun.panel
 #. POS: noun
 #. Sense: panel
 msgctxt "Navigator panel or navigation sidebar"
 msgid "navigator"
-msgstr "Навигатор"
+msgstr "навигатор"
 
 #. ID: nearest.adjective.neighbour
 #. POS: adjective
