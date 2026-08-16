@@ -140,7 +140,7 @@ class GeminiTranslationProvider:
         if use_vertex:
             options_kwargs["api_version"] = "v1"
         if flex_mode:
-            options_kwargs["timeout"] = self.flex_timeout_seconds
+            options_kwargs["timeout"] = self.flex_timeout_seconds * 1000
         if not options_kwargs:
             return None
         return genai_types.HttpOptions(**options_kwargs)
@@ -212,10 +212,12 @@ class GeminiTranslationProvider:
             config_kwargs["response_schema"] = response_schema
         if system_instruction and system_instruction.strip():
             config_kwargs["system_instruction"] = system_instruction.strip()
-        if flex_mode:
+        if flex_mode and self._use_vertex_from_env():
             config_kwargs["model_selection_config"] = genai_types.ModelSelectionConfig(
                 feature_selection_preference=genai_types.FeatureSelectionPreference.PRIORITIZE_COST,
             )
+        elif flex_mode:
+            config_kwargs["service_tier"] = "flex"
         thinking_config = build_thinking_config(thinking_level)
         if thinking_config is not None:
             config_kwargs["thinking_config"] = thinking_config
