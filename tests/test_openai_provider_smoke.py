@@ -105,10 +105,12 @@ class OpenAIProviderSmokeTests(unittest.TestCase):
         self.assertEqual(schema["type"], "object")
         self.assertFalse(schema["additionalProperties"])
         self.assertFalse(schema["properties"]["nested"]["additionalProperties"])
-        self.assertNotIn("required", schema)
-        self.assertNotIn("required", schema["properties"]["nested"])
+        self.assertEqual(schema["required"], ["ok", "nested"])
+        self.assertEqual(schema["properties"]["ok"]["type"], ["string", "null"])
+        self.assertEqual(schema["properties"]["nested"]["required"], ["value"])
+        self.assertEqual(schema["properties"]["nested"]["properties"]["value"]["type"], ["string", "null"])
 
-    def test_build_generation_config_preserves_optional_task_fields(self):
+    def test_build_generation_config_makes_openai_strict_schema_fields_required_nullable(self):
         provider = OpenAITranslationProvider()
 
         translation_config = provider.build_generation_config(
@@ -117,9 +119,9 @@ class OpenAIProviderSmokeTests(unittest.TestCase):
             system_instruction="You are a translator.",
         )
         translation_item_schema = translation_config["text"]["format"]["schema"]["properties"]["translations"]["items"]
-        self.assertEqual(translation_item_schema["required"], ["id", "text"])
-        self.assertNotIn("plural_texts", translation_item_schema["required"])
-        self.assertNotIn("warnings", translation_item_schema["required"])
+        self.assertEqual(translation_item_schema["required"], ["id", "text", "plural_texts", "warnings"])
+        self.assertEqual(translation_item_schema["properties"]["plural_texts"]["type"], ["array", "null"])
+        self.assertEqual(translation_item_schema["properties"]["warnings"]["type"], ["array", "null"])
 
         check_config = provider.build_generation_config(
             thinking_level=None,
@@ -127,8 +129,11 @@ class OpenAIProviderSmokeTests(unittest.TestCase):
             system_instruction="You are a reviewer.",
         )
         issue_schema = check_config["text"]["format"]["schema"]["properties"]["results"]["items"]["properties"]["issues"]["items"]
-        self.assertEqual(issue_schema["required"], ["code", "message", "severity"])
-        self.assertNotIn("suggested_translation", issue_schema["required"])
+        self.assertEqual(
+            issue_schema["required"],
+            ["code", "message", "severity", "source_fragment", "translation_fragment", "suggested_translation"],
+        )
+        self.assertEqual(issue_schema["properties"]["suggested_translation"]["type"], ["string", "null"])
 
     def test_build_generation_config_sets_flex_service_tier(self):
         provider = OpenAITranslationProvider()

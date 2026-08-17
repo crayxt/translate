@@ -96,8 +96,18 @@ class OpenAIBaseProvider:
 
         properties = normalized.get("properties")
         if isinstance(properties, dict):
+            original_required = normalized.get("required")
+            required_names = {
+                str(name)
+                for name in original_required
+                if isinstance(name, str)
+            } if isinstance(original_required, list) else set()
             normalized["properties"] = {
-                str(name): self._normalize_schema_node(value)
+                str(name): (
+                    self._normalize_schema_node(value)
+                    if str(name) in required_names
+                    else self._make_schema_nullable(self._normalize_schema_node(value))
+                )
                 for name, value in properties.items()
             }
 
@@ -110,8 +120,30 @@ class OpenAIBaseProvider:
         if isinstance(normalized.get("properties"), dict) and schema_type in (None, "object"):
             normalized["type"] = "object"
             normalized["additionalProperties"] = False
+            normalized["required"] = list(normalized["properties"].keys())
 
         return normalized
+
+    def _make_schema_nullable(self, node: Any) -> Any:
+        if not isinstance(node, dict):
+            return node
+
+        nullable = deepcopy(node)
+        schema_type = nullable.get("type")
+        if isinstance(schema_type, list):
+            if "null" not in schema_type:
+                nullable["type"] = [*schema_type, "null"]
+        elif isinstance(schema_type, str):
+            if schema_type != "null":
+                nullable["type"] = [schema_type, "null"]
+        else:
+            nullable["type"] = ["null"]
+
+        enum_values = nullable.get("enum")
+        if isinstance(enum_values, list) and None not in enum_values:
+            nullable["enum"] = [*enum_values, None]
+
+        return nullable
 
     async def _perform_retry_loop(
         self,
