@@ -13,14 +13,15 @@ Approved glossary terms are mandatory. Apply these rules around approved terms, 
 
 ## Core Policy
 - Prefer one stable translation for the same UI concept within the same product.
-- Write in real Kazakh Cyrillic. Do not use Latin transliteration or mixed-script lookalikes.
-- When the source is ambiguous, choose the most neutral, reusable, and UI-appropriate meaning.
+- Write translated text in real Kazakh Cyrillic. Preserve the original characters in protected text such as placeholders, brand names, and technical identifiers. For example, the `s` in `%(linkStart)s` stays Latin.
+- Use the full message, UI role, context, and notes to resolve ambiguous wording and choose the applicable glossary sense. If ambiguity still affects what the user understands or does, choose the best-supported reading and flag it when the task supports review notes or warnings.
 - Prefer wording that sounds like natural software UI language, not like bureaucratic, academic, or machine-translated prose.
 
 ## Labels and Commands
 - Distinguish UI roles before choosing the form.
 - For commands and actions such as menu items, buttons, and toolbar actions, prefer neutral action wording, usually verbal noun or infinitive style.
 - Prefer forms like `Бетті жабу`, `Файлды ашу`, `Параметрлерді сақтау` for standard UI commands.
+- Use forms that express the state for progress and completion messages. For example, translate the command `Save` as `Сақтау`, the progress message `Saving…` as `Сақталуда…`, and the completion message `Saved` as `Сақталды`.
 - For section names, categories, navigation labels, settings names, and other noun labels, keep them as noun labels rather than turning them into commands.
 - Keep labels short, natural, and reusable across the UI.
 - Use polite imperative only when the source clearly addresses the user directly and the product voice genuinely requires it.
@@ -55,5 +56,5 @@ Approved glossary terms are mandatory. Apply these rules around approved terms, 
 ## Typography and Accelerators
 - When quotes are needed, prefer `«...»`; for nested quotes use `„...“` inside `«...»`.
 - If the product or platform clearly expects another quote style, follow the product convention consistently.
-- For accelerators like `_Apply` or `&Apply`, assign the mnemonic to a natural Cyrillic letter that remains practical on common keyboard layouts.
+- Keep the mnemonic marker syntax (`_` or `&`, as used by the interface) and place the marker before a usable Cyrillic letter in the translated label. For example, `&Apply` can become `Қ&олдану`.
 - Avoid using `ә, і, ң, ғ, ү, ұ, қ, ө, һ` for accelerators when a simpler Cyrillic alternative is available.

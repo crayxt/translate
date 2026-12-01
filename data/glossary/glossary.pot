@@ -227,6 +227,14 @@ msgctxt "network or physical address"
 msgid "address"
 msgstr ""
 
+#. ID: address-bar.noun.browser
+#. POS: noun
+#. Sense: browser
+#. Example: Enter a URL in the address bar
+msgctxt "browser field where the user enters or sees a web address"
+msgid "address bar"
+msgstr ""
+
 #. ID: addressee.noun.envelope
 #. POS: noun
 #. Sense: envelope
@@ -570,6 +578,14 @@ msgctxt "file archive"
 msgid "archive"
 msgstr ""
 
+#. ID: archive.verb.store
+#. POS: verb
+#. Sense: store
+#. Example: Archive selected messages
+msgctxt "move messages or files to an archive for long-term storage"
+msgid "archive"
+msgstr ""
+
 #. ID: area.noun.feature
 #. POS: noun
 #. Sense: feature
@@ -899,6 +915,14 @@ msgctxt "AutoText entry or glossary item"
 msgid "autotext"
 msgstr ""
 
+#. ID: available.adjective.availability
+#. POS: adjective
+#. Sense: availability
+#. Example: Updates available
+msgctxt "item, feature, service, or update that is available for use"
+msgid "available"
+msgstr ""
+
 #. ID: average.noun.value
 #. POS: noun
 #. Sense: value
@@ -1189,7 +1213,15 @@ msgstr ""
 #. ID: block.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "block as a UI, document, or technical noun"
+msgctxt "a block of text, code, or data"
+msgid "block"
+msgstr ""
+
+#. ID: block.verb.prevent
+#. POS: verb
+#. Sense: prevent
+#. Example: Block pop-ups
+msgctxt "prevent content, network traffic, or a sender from getting through"
 msgid "block"
 msgstr ""
 
@@ -1366,6 +1398,14 @@ msgstr ""
 #. Sense: default
 msgctxt "browser as a UI control, window, or interaction term"
 msgid "browser"
+msgstr ""
+
+#. ID: browser-tab.noun.browser
+#. POS: noun
+#. Sense: browser
+#. Example: Switch to another browser tab
+msgctxt "individual page tab in a web browser"
+msgid "browser tab"
 msgstr ""
 
 #. ID: brush.noun.default
@@ -1779,6 +1819,14 @@ msgstr ""
 #. Sense: validity
 msgctxt "check validity or status"
 msgid "check"
+msgstr ""
+
+#. ID: check-for-updates.verb-phrase.software
+#. POS: verb phrase
+#. Sense: software
+#. Example: Check for updates
+msgctxt "look for available software updates"
+msgid "check for updates"
 msgstr ""
 
 #. ID: checkbox.noun.control
@@ -2404,6 +2452,14 @@ msgctxt "contacts source"
 msgid "contact"
 msgstr ""
 
+#. ID: contact-support.verb-phrase.support
+#. POS: verb phrase
+#. Sense: support
+#. Example: Contact support
+msgctxt "contact the product's customer support team"
+msgid "contact support"
+msgstr ""
+
 #. ID: contain.verb.group
 #. POS: verb
 #. Sense: group
@@ -2528,6 +2584,14 @@ msgstr ""
 #. Sense: result
 msgctxt "result of a coproduct operation in math"
 msgid "coproduct"
+msgstr ""
+
+#. ID: copy.noun.duplicate
+#. POS: noun
+#. Sense: duplicate
+#. Example: Save a copy
+msgctxt "a duplicate of a file, document, or other item"
+msgid "copy"
 msgstr ""
 
 #. ID: copy.verb.default
@@ -3496,6 +3560,14 @@ msgctxt "arithmetic division operation"
 msgid "division"
 msgstr ""
 
+#. ID: dock.noun.macos
+#. POS: noun
+#. Sense: macos
+#. Example: Keep in Dock
+msgctxt "the macOS Dock that holds app, folder, and document icons"
+msgid "dock"
+msgstr ""
+
 #. ID: dock.verb.window
 #. POS: verb
 #. Sense: window
@@ -3641,6 +3713,14 @@ msgstr ""
 #. Sense: package
 msgctxt "downloaded package or file"
 msgid "downloaded"
+msgstr ""
+
+#. ID: draft.noun.email
+#. POS: noun
+#. Sense: email
+#. Example: Save as draft
+msgctxt "unsent email message or the folder that stores such messages"
+msgid "draft"
 msgstr ""
 
 #. ID: drag.verb.operation
@@ -4252,6 +4332,14 @@ msgctxt "experimental feature flag"
 msgid "experimental"
 msgstr ""
 
+#. ID: expired.adjective.validity
+#. POS: adjective
+#. Sense: validity
+#. Example: Expired session
+msgctxt "item, session, code, or credential whose validity period has ended"
+msgid "expired"
+msgstr ""
+
 #. ID: explanation.noun.text
 #. POS: noun
 #. Sense: text
@@ -4325,7 +4413,15 @@ msgstr ""
 #. ID: extension.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "extension as a UI, document, or technical noun"
+msgctxt "installable browser extension, such as a Firefox extension"
+msgid "extension"
+msgstr ""
+
+#. ID: extension.noun.filename
+#. POS: noun
+#. Sense: filename
+#. Example: Show file extensions
+msgctxt "filename suffix that indicates the file type, such as .pdf"
 msgid "extension"
 msgstr ""
 
@@ -5372,6 +5468,14 @@ msgctxt "help as a UI, document, or technical noun"
 msgid "help"
 msgstr ""
 
+#. ID: help-center.noun.support
+#. POS: noun
+#. Sense: support
+#. Example: Help center
+msgctxt "site or section containing product help articles"
+msgid "help center"
+msgstr ""
+
 #. ID: helplines.noun.guide
 #. POS: noun
 #. Sense: guide
@@ -5475,6 +5579,14 @@ msgstr ""
 #. Sense: directory
 msgctxt "home directory or Home location"
 msgid "home"
+msgstr ""
+
+#. ID: home-page.noun.navigation
+#. POS: noun
+#. Sense: navigation
+#. Example: Go to the home page
+msgctxt "main page of a website or the browser page configured as Home"
+msgid "home page"
 msgstr ""
 
 #. ID: homepage.noun.url
@@ -6343,6 +6455,14 @@ msgstr ""
 #. Sense: text
 msgctxt "leading context lines"
 msgid "leading"
+msgstr ""
+
+#. ID: learn-more.verb-phrase.help
+#. POS: verb phrase
+#. Sense: help
+#. Example: Learn more
+msgctxt "link or button that opens more information on the current topic"
+msgid "learn more"
 msgstr ""
 
 #. ID: left-to-right.adjective.text
@@ -7556,6 +7676,14 @@ msgctxt "newline character"
 msgid "newline"
 msgstr ""
 
+#. ID: no-results-found.phrase.search
+#. POS: phrase
+#. Sense: search
+#. Example: No results found
+msgctxt "empty search results status"
+msgid "no results found"
+msgstr ""
+
 #. ID: nodata.noun.raster
 #. POS: noun
 #. Sense: raster
@@ -7801,6 +7929,14 @@ msgctxt "offset as a UI, document, or technical noun"
 msgid "offset"
 msgstr ""
 
+#. ID: on.adjective.toggle
+#. POS: adjective
+#. Sense: toggle
+#. Example: On
+msgctxt "enabled state of a switch or setting"
+msgid "on"
+msgstr ""
+
 #. ID: on-screen.adjective.keyboard
 #. POS: adjective
 #. Sense: keyboard
@@ -7876,6 +8012,14 @@ msgstr ""
 #. Sense: default
 msgctxt "option as a UI, document, or technical noun"
 msgid "option"
+msgstr ""
+
+#. ID: optional.adjective.nonmandatory
+#. POS: adjective
+#. Sense: nonmandatory
+#. Example: Optional permissions
+msgctxt "field, permission, or step that the user may leave out"
+msgid "optional"
 msgstr ""
 
 #. ID: order.noun.sort
@@ -9278,6 +9422,14 @@ msgctxt "URL or DOI recognition"
 msgid "recognition"
 msgstr ""
 
+#. ID: recommended.adjective.suggested
+#. POS: adjective
+#. Sense: suggested
+#. Example: Recommended settings
+msgctxt "suggested option, setting, or item"
+msgid "recommended"
+msgstr ""
+
 #. ID: recommends.verb.apt
 #. POS: verb
 #. Sense: apt
@@ -9502,6 +9654,14 @@ msgctxt "Release file or release metadata"
 msgid "release"
 msgstr ""
 
+#. ID: release-notes.noun.software
+#. POS: noun
+#. Sense: software
+#. Example: View release notes
+msgctxt "notes that describe changes in a software release"
+msgid "release notes"
+msgstr ""
+
 #. ID: relevance.noun.search
 #. POS: noun
 #. Sense: search
@@ -9638,7 +9798,15 @@ msgstr ""
 #. ID: reply.noun.action
 #. POS: noun
 #. Sense: action
-msgctxt "reply action or message"
+msgctxt "a response to an email or other message"
+msgid "reply"
+msgstr ""
+
+#. ID: reply.verb.message
+#. POS: verb
+#. Sense: message
+#. Example: Reply to this message
+msgctxt "respond to an email or other message"
 msgid "reply"
 msgstr ""
 
@@ -9647,6 +9815,14 @@ msgstr ""
 #. Sense: output
 msgctxt "report output or reporting algorithm"
 msgid "report"
+msgstr ""
+
+#. ID: report-an-issue.verb-phrase.feedback
+#. POS: verb phrase
+#. Sense: feedback
+#. Example: Report an issue
+msgctxt "notify the product team of a problem"
+msgid "report an issue"
 msgstr ""
 
 #. ID: repository.noun.apt
@@ -9689,6 +9865,14 @@ msgstr ""
 #. Sense: parameter
 msgctxt "require parameter or library"
 msgid "require"
+msgstr ""
+
+#. ID: required.adjective.mandatory
+#. POS: adjective
+#. Sense: mandatory
+#. Example: Required field
+msgctxt "mandatory field, permission, or prerequisite"
+msgid "required"
 msgstr ""
 
 #. ID: resampling.noun.raster
@@ -10188,6 +10372,14 @@ msgctxt "action to search in the UI or technical workflow"
 msgid "search"
 msgstr ""
 
+#. ID: search-results.noun.search
+#. POS: noun
+#. Sense: search
+#. Example: Search results
+msgctxt "items returned by a search"
+msgid "search results"
+msgstr ""
+
 #. ID: searching.adjective.search
 #. POS: adjective
 #. Sense: search
@@ -10464,7 +10656,16 @@ msgstr ""
 #. ID: shortcut.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "shortcut as a UI, document, or technical noun"
+msgctxt ""
+"desktop, home-screen, or file shortcut that opens an app, file, or page"
+msgid "shortcut"
+msgstr ""
+
+#. ID: shortcut.noun.keyboard
+#. POS: noun
+#. Sense: keyboard
+#. Example: Edit keyboard shortcuts
+msgctxt "key or key combination that triggers a command"
 msgid "shortcut"
 msgstr ""
 
@@ -10473,6 +10674,14 @@ msgstr ""
 #. Sense: default
 msgctxt "action to show in the UI or technical workflow"
 msgid "show"
+msgstr ""
+
+#. ID: show-more.verb-phrase.reveal
+#. POS: verb phrase
+#. Sense: reveal
+#. Example: Show more
+msgctxt "show additional items or expand hidden content"
+msgid "show more"
 msgstr ""
 
 #. ID: shown.adjective.items
@@ -10508,6 +10717,14 @@ msgstr ""
 #. Sense: mathematical
 msgctxt "mathematical or punctuation sign"
 msgid "sign"
+msgstr ""
+
+#. ID: sign-in.verb-phrase.account
+#. POS: verb phrase
+#. Sense: account
+#. Example: Sign in to your account
+msgctxt "start an authenticated session in a user account"
+msgid "sign in"
 msgstr ""
 
 #. ID: signature.noun.verification
@@ -10767,6 +10984,14 @@ msgstr ""
 #. Sense: default
 msgctxt "action to sort in the UI or technical workflow"
 msgid "sort"
+msgstr ""
+
+#. ID: sort-by.verb-phrase.ordering
+#. POS: verb phrase
+#. Sense: ordering
+#. Example: Sort by
+msgctxt "label for choosing the criterion used to sort a list"
+msgid "sort by"
 msgstr ""
 
 #. ID: sorting.noun.operation

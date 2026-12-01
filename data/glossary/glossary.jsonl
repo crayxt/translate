@@ -29,6 +29,7 @@
 {"source_term": "additional", "part_of_speech": "adjective", "sense": "packages", "context_note": "additional packages or data", "id": "additional.adjective.packages", "example": ""}
 {"source_term": "addon", "part_of_speech": "noun", "sense": "software", "context_note": "software addon or extension", "id": "addon.noun.software", "example": ""}
 {"source_term": "address", "part_of_speech": "noun", "sense": "network", "context_note": "network or physical address", "id": "address.noun.network", "example": ""}
+{"source_term": "address bar", "part_of_speech": "noun", "sense": "browser", "context_note": "browser field where the user enters or sees a web address", "id": "address-bar.noun.browser", "example": "Enter a URL in the address bar"}
 {"source_term": "addressee", "part_of_speech": "noun", "sense": "envelope", "context_note": "envelope addressee field", "id": "addressee.noun.envelope", "example": ""}
 {"source_term": "adjacent", "part_of_speech": "adjective", "sense": "paragraph", "context_note": "adjacent paragraph or column", "id": "adjacent.adjective.paragraph", "example": ""}
 {"source_term": "adjust", "part_of_speech": "verb", "sense": "parameter", "context_note": "adjust parameter, transform, or color", "id": "adjust.verb.parameter", "example": ""}
@@ -78,6 +79,7 @@
 {"source_term": "arabic", "part_of_speech": "adjective", "sense": "numerals", "context_note": "Arabic numerals or Arabic text", "id": "arabic.adjective.numerals", "example": ""}
 {"source_term": "architecture", "part_of_speech": "noun", "sense": "package", "context_note": "package CPU architecture", "id": "architecture.noun.package", "example": ""}
 {"source_term": "archive", "part_of_speech": "noun", "sense": "file", "context_note": "file archive", "id": "archive.noun.file", "example": ""}
+{"source_term": "archive", "part_of_speech": "verb", "sense": "store", "context_note": "move messages or files to an archive for long-term storage", "id": "archive.verb.store", "example": "Archive selected messages"}
 {"source_term": "area", "part_of_speech": "noun", "sense": "feature", "context_note": "feature area or area metric", "id": "area.noun.feature", "example": ""}
 {"source_term": "area", "part_of_speech": "noun", "sense": "region", "context_note": "region or zone in UI", "id": "area.noun.region", "example": ""}
 {"source_term": "argument", "part_of_speech": "noun", "sense": "command", "context_note": "command argument", "id": "argument.noun.command", "example": ""}
@@ -125,6 +127,7 @@
 {"source_term": "autooutline", "part_of_speech": "noun", "sense": "feature", "context_note": "feature to automatically create an outline of data", "id": "autooutline.noun.feature", "example": ""}
 {"source_term": "autosize", "part_of_speech": "noun", "sense": "automatic", "context_note": "automatic size adjustment", "id": "autosize.noun.automatic", "example": ""}
 {"source_term": "autotext", "part_of_speech": "noun", "sense": "entry", "context_note": "AutoText entry or glossary item", "id": "autotext.noun.entry", "example": ""}
+{"source_term": "available", "part_of_speech": "adjective", "sense": "availability", "context_note": "item, feature, service, or update that is available for use", "id": "available.adjective.availability", "example": "Updates available"}
 {"source_term": "average", "part_of_speech": "noun", "sense": "value", "context_note": "average value or moving average", "id": "average.noun.value", "example": ""}
 {"source_term": "avoid", "part_of_speech": "verb", "sense": "links", "context_note": "avoid links or footnotes", "id": "avoid.verb.links", "example": ""}
 {"source_term": "away", "part_of_speech": "adjective", "sense": "presence", "context_note": "away presence status", "id": "away.adjective.presence", "example": ""}
@@ -166,7 +169,8 @@
 {"source_term": "blank", "part_of_speech": "adjective", "sense": "paragraph", "context_note": "blank paragraph or empty field", "id": "blank.adjective.paragraph", "example": ""}
 {"source_term": "blend", "part_of_speech": "verb", "sense": "gradient", "context_note": "blend gradient, color, or layer content", "id": "blend.verb.gradient", "example": ""}
 {"source_term": "blinking", "part_of_speech": "noun", "sense": "selection", "context_note": "blinking selection indicator", "id": "blinking.noun.selection", "example": ""}
-{"source_term": "block", "part_of_speech": "noun", "sense": "default", "context_note": "block as a UI, document, or technical noun", "id": "block.noun.default", "example": ""}
+{"source_term": "block", "part_of_speech": "noun", "sense": "default", "context_note": "a block of text, code, or data", "id": "block.noun.default", "example": ""}
+{"source_term": "block", "part_of_speech": "verb", "sense": "prevent", "context_note": "prevent content, network traffic, or a sender from getting through", "id": "block.verb.prevent", "example": "Block pop-ups"}
 {"source_term": "blue", "part_of_speech": "adjective", "sense": "default", "context_note": "blue appearance, style, or display option", "id": "blue.adjective.default", "example": ""}
 {"source_term": "blur", "part_of_speech": "verb", "sense": "filter", "context_note": "blur filter, blur radius, or blurred edge", "id": "blur.verb.filter", "example": ""}
 {"source_term": "body", "part_of_speech": "noun", "sense": "text", "context_note": "body text style", "id": "body.noun.text", "example": ""}
@@ -192,6 +196,7 @@
 {"source_term": "brown", "part_of_speech": "adjective", "sense": "tag", "context_note": "brown tag or color", "id": "brown.adjective.tag", "example": ""}
 {"source_term": "browse", "part_of_speech": "verb", "sense": "default", "context_note": "action to browse in the UI or technical workflow", "id": "browse.verb.default", "example": ""}
 {"source_term": "browser", "part_of_speech": "noun", "sense": "default", "context_note": "browser as a UI control, window, or interaction term", "id": "browser.noun.default", "example": ""}
+{"source_term": "browser tab", "part_of_speech": "noun", "sense": "browser", "context_note": "individual page tab in a web browser", "id": "browser-tab.noun.browser", "example": "Switch to another browser tab"}
 {"source_term": "brush", "part_of_speech": "noun", "sense": "default", "context_note": "brush as a visual style, graphics, or display term", "id": "brush.noun.default", "example": ""}
 {"source_term": "bubble", "part_of_speech": "noun", "sense": "chart", "context_note": "chart type or tooltip help", "id": "bubble.noun.chart", "example": ""}
 {"source_term": "buddhist", "part_of_speech": "adjective", "sense": "calendar", "context_note": "Buddhist calendar", "id": "buddhist.adjective.calendar", "example": ""}
@@ -251,6 +256,7 @@
 {"source_term": "chart", "part_of_speech": "noun", "sense": "graph", "context_note": "chart or graph", "id": "chart.noun.graph", "example": ""}
 {"source_term": "chat", "part_of_speech": "noun", "sense": "cli", "context_note": "chat or chat client", "id": "chat.noun.cli", "example": ""}
 {"source_term": "check", "part_of_speech": "verb", "sense": "validity", "context_note": "check validity or status", "id": "check.verb.validity", "example": ""}
+{"source_term": "check for updates", "part_of_speech": "verb phrase", "sense": "software", "context_note": "look for available software updates", "id": "check-for-updates.verb-phrase.software", "example": "Check for updates"}
 {"source_term": "checkbox", "part_of_speech": "noun", "sense": "control", "context_note": "checkbox control", "id": "checkbox.noun.control", "example": ""}
 {"source_term": "checked", "part_of_speech": "adjective", "sense": "option", "context_note": "checked option state", "id": "checked.adjective.option", "example": ""}
 {"source_term": "checking", "part_of_speech": "noun", "sense": "automatic", "context_note": "automatic spell checking", "id": "checking.noun.automatic", "example": ""}
@@ -340,6 +346,7 @@
 {"source_term": "constant", "part_of_speech": "noun", "sense": "fixed", "context_note": "fixed value that does not change", "id": "constant.noun.fixed", "example": ""}
 {"source_term": "constraint", "part_of_speech": "noun", "sense": "form", "context_note": "form constraint or validation rule", "id": "constraint.noun.form", "example": ""}
 {"source_term": "contact", "part_of_speech": "noun", "sense": "contacts", "context_note": "contacts source", "id": "contact.noun.contacts", "example": ""}
+{"source_term": "contact support", "part_of_speech": "verb phrase", "sense": "support", "context_note": "contact the product's customer support team", "id": "contact-support.verb-phrase.support", "example": "Contact support"}
 {"source_term": "contain", "part_of_speech": "verb", "sense": "group", "context_note": "group or field description", "id": "contain.verb.group", "example": ""}
 {"source_term": "containing", "part_of_speech": "adjective", "sense": "document", "context_note": "document or table containing fields", "id": "containing.adjective.document", "example": ""}
 {"source_term": "content", "part_of_speech": "noun", "sense": "file", "context_note": "file contents", "id": "content.noun.file", "example": ""}
@@ -358,6 +365,7 @@
 {"source_term": "coordinate reference system", "part_of_speech": "noun", "sense": "crs", "context_note": "CRS", "id": "coordinate-reference-system.noun.crs", "example": ""}
 {"source_term": "copied", "part_of_speech": "adjective", "sense": "files", "context_note": "copied files", "id": "copied.adjective.files", "example": ""}
 {"source_term": "coproduct", "part_of_speech": "noun", "sense": "result", "context_note": "result of a coproduct operation in math", "id": "coproduct.noun.result", "example": ""}
+{"source_term": "copy", "part_of_speech": "noun", "sense": "duplicate", "context_note": "a duplicate of a file, document, or other item", "id": "copy.noun.duplicate", "example": "Save a copy"}
 {"source_term": "copy", "part_of_speech": "verb", "sense": "default", "context_note": "action to copy in the UI or technical workflow", "id": "copy.verb.default", "example": ""}
 {"source_term": "copying", "part_of_speech": "adjective", "sense": "progress", "context_note": "progress status while copying", "id": "copying.adjective.progress", "example": ""}
 {"source_term": "corner", "part_of_speech": "noun", "sense": "sheet", "context_note": "sheet or cell corner", "id": "corner.noun.sheet", "example": ""}
@@ -496,6 +504,7 @@
 {"source_term": "distribution", "part_of_speech": "noun", "sense": "statistical", "context_note": "statistical distribution or software distribution", "id": "distribution.noun.statistical", "example": ""}
 {"source_term": "divide", "part_of_speech": "verb", "sense": "split", "context_note": "split into parts or perform arithmetic division", "id": "divide.verb.split", "example": ""}
 {"source_term": "division", "part_of_speech": "noun", "sense": "arithmetic", "context_note": "arithmetic division operation", "id": "division.noun.arithmetic", "example": ""}
+{"source_term": "dock", "part_of_speech": "noun", "sense": "macos", "context_note": "the macOS Dock that holds app, folder, and document icons", "id": "dock.noun.macos", "example": "Keep in Dock"}
 {"source_term": "dock", "part_of_speech": "verb", "sense": "window", "context_note": "dock window or panel", "id": "dock.verb.window", "example": ""}
 {"source_term": "docked", "part_of_speech": "adjective", "sense": "window", "context_note": "window docked to edge", "id": "docked.adjective.window", "example": ""}
 {"source_term": "docking", "part_of_speech": "noun", "sense": "window", "context_note": "window docking behavior", "id": "docking.noun.window", "example": ""}
@@ -517,6 +526,7 @@
 {"source_term": "downgrading", "part_of_speech": "adjective", "sense": "package", "context_note": "package downgrade in progress", "id": "downgrading.adjective.package", "example": ""}
 {"source_term": "download", "part_of_speech": "verb", "sense": "default", "context_note": "action to download files, data, media, or application state", "id": "download.verb.default", "example": ""}
 {"source_term": "downloaded", "part_of_speech": "adjective", "sense": "package", "context_note": "downloaded package or file", "id": "downloaded.adjective.package", "example": ""}
+{"source_term": "draft", "part_of_speech": "noun", "sense": "email", "context_note": "unsent email message or the folder that stores such messages", "id": "draft.noun.email", "example": "Save as draft"}
 {"source_term": "drag", "part_of_speech": "verb", "sense": "operation", "context_note": "drag operation", "id": "drag.verb.operation", "example": ""}
 {"source_term": "draw", "part_of_speech": "noun", "sense": "libreoffice", "context_note": "LibreOffice Draw module", "id": "draw.noun.libreoffice", "example": ""}
 {"source_term": "draw", "part_of_speech": "verb", "sense": "geometry", "context_note": "draw lines or drawing action", "id": "draw.verb.geometry", "example": ""}
@@ -604,6 +614,7 @@
 {"source_term": "exit", "part_of_speech": "noun", "sense": "application", "context_note": "exit application or close command", "id": "exit.noun.application", "example": ""}
 {"source_term": "expand", "part_of_speech": "verb", "sense": "dialog", "context_note": "expand dialog or control", "id": "expand.verb.dialog", "example": ""}
 {"source_term": "experimental", "part_of_speech": "adjective", "sense": "feature", "context_note": "experimental feature flag", "id": "experimental.adjective.feature", "example": ""}
+{"source_term": "expired", "part_of_speech": "adjective", "sense": "validity", "context_note": "item, session, code, or credential whose validity period has ended", "id": "expired.adjective.validity", "example": "Expired session"}
 {"source_term": "explanation", "part_of_speech": "noun", "sense": "text", "context_note": "explanation text or tooltip description", "id": "explanation.noun.text", "example": ""}
 {"source_term": "explicitly", "part_of_speech": "adverb", "sense": "explicit", "context_note": "explicit user acceptance or selection", "id": "explicitly.adverb.explicit", "example": ""}
 {"source_term": "exponent", "part_of_speech": "noun", "sense": "mathematical", "context_note": "mathematical exponent", "id": "exponent.noun.mathematical", "example": ""}
@@ -614,7 +625,8 @@
 {"source_term": "expression", "part_of_speech": "noun", "sense": "default", "context_note": "expression as a UI, document, or technical noun", "id": "expression.noun.default", "example": ""}
 {"source_term": "extend", "part_of_speech": "verb", "sense": "tabs", "context_note": "extend tabs or drop caps", "id": "extend.verb.tabs", "example": ""}
 {"source_term": "extended", "part_of_speech": "adjective", "sense": "regular", "context_note": "extended regular expressions", "id": "extended.adjective.regular", "example": ""}
-{"source_term": "extension", "part_of_speech": "noun", "sense": "default", "context_note": "extension as a UI, document, or technical noun", "id": "extension.noun.default", "example": ""}
+{"source_term": "extension", "part_of_speech": "noun", "sense": "default", "context_note": "installable browser extension, such as a Firefox extension", "id": "extension.noun.default", "example": ""}
+{"source_term": "extension", "part_of_speech": "noun", "sense": "filename", "context_note": "filename suffix that indicates the file type, such as .pdf", "id": "extension.noun.filename", "example": "Show file extensions"}
 {"source_term": "extent", "part_of_speech": "noun", "sense": "default", "context_note": "extent as a UI, document, or technical noun", "id": "extent.noun.default", "example": ""}
 {"source_term": "external", "part_of_speech": "adjective", "sense": "solver", "context_note": "external solver or source", "id": "external.adjective.solver", "example": ""}
 {"source_term": "extra", "part_of_speech": "adjective", "sense": "abilities", "context_note": "extra abilities or battery type", "id": "extra.adjective.abilities", "example": ""}
@@ -764,6 +776,7 @@
 {"source_term": "held", "part_of_speech": "adjective", "sense": "package", "context_note": "package held back from change", "id": "held.adjective.package", "example": ""}
 {"source_term": "hello", "part_of_speech": "noun", "sense": "example", "context_note": "example pattern token; keep literal", "id": "hello.noun.example", "example": ""}
 {"source_term": "help", "part_of_speech": "noun", "sense": "default", "context_note": "help as a UI, document, or technical noun", "id": "help.noun.default", "example": ""}
+{"source_term": "help center", "part_of_speech": "noun", "sense": "support", "context_note": "site or section containing product help articles", "id": "help-center.noun.support", "example": "Help center"}
 {"source_term": "helplines", "part_of_speech": "noun", "sense": "guide", "context_note": "guide lines in editor", "id": "helplines.noun.guide", "example": ""}
 {"source_term": "hexadecimal", "part_of_speech": "adjective", "sense": "numeric", "context_note": "hexadecimal numeric value", "id": "hexadecimal.adjective.numeric", "example": ""}
 {"source_term": "hibernate", "part_of_speech": "verb", "sense": "power", "context_note": "hibernate power state", "id": "hibernate.verb.power", "example": ""}
@@ -779,6 +792,7 @@
 {"source_term": "history", "part_of_speech": "noun", "sense": "default", "context_note": "history as a UI, document, or technical noun", "id": "history.noun.default", "example": ""}
 {"source_term": "hold", "part_of_speech": "verb", "sense": "mark", "context_note": "mark package on hold", "id": "hold.verb.mark", "example": ""}
 {"source_term": "home", "part_of_speech": "noun", "sense": "directory", "context_note": "home directory or Home location", "id": "home.noun.directory", "example": ""}
+{"source_term": "home page", "part_of_speech": "noun", "sense": "navigation", "context_note": "main page of a website or the browser page configured as Home", "id": "home-page.noun.navigation", "example": "Go to the home page"}
 {"source_term": "homepage", "part_of_speech": "noun", "sense": "url", "context_note": "homepage URL field", "id": "homepage.noun.url", "example": ""}
 {"source_term": "horizontal", "part_of_speech": "adjective", "sense": "default", "context_note": "horizontal attribute, state, or option in UI or technical context", "id": "horizontal.adjective.default", "example": ""}
 {"source_term": "horizontally", "part_of_speech": "adverb", "sense": "flip", "context_note": "flip, align, or pack horizontally", "id": "horizontally.adverb.flip", "example": ""}
@@ -903,6 +917,7 @@
 {"source_term": "layer", "part_of_speech": "noun", "sense": "default", "context_note": "layer as a UI, document, or technical noun", "id": "layer.noun.default", "example": ""}
 {"source_term": "layout", "part_of_speech": "noun", "sense": "default", "context_note": "layout as a UI, document, or technical noun", "id": "layout.noun.default", "example": ""}
 {"source_term": "leading", "part_of_speech": "adjective", "sense": "text", "context_note": "leading context lines", "id": "leading.adjective.text", "example": ""}
+{"source_term": "learn more", "part_of_speech": "verb phrase", "sense": "help", "context_note": "link or button that opens more information on the current topic", "id": "learn-more.verb-phrase.help", "example": "Learn more"}
 {"source_term": "left-to-right", "part_of_speech": "adjective", "sense": "text", "context_note": "text or layout direction", "id": "left-to-right.adjective.text", "example": ""}
 {"source_term": "legacy", "part_of_speech": "adjective", "sense": "mode", "context_note": "legacy mode or old behavior", "id": "legacy.adjective.mode", "example": ""}
 {"source_term": "legend", "part_of_speech": "noun", "sense": "default", "context_note": "legend as a UI, document, or technical noun", "id": "legend.noun.default", "example": ""}
@@ -1076,6 +1091,7 @@
 {"source_term": "never", "part_of_speech": "adverb", "sense": "setting", "context_note": "setting value", "id": "never.adverb.setting", "example": ""}
 {"source_term": "newest", "part_of_speech": "adjective", "sense": "available", "context_note": "newest available version", "id": "newest.adjective.available", "example": ""}
 {"source_term": "newline", "part_of_speech": "noun", "sense": "character", "context_note": "newline character", "id": "newline.noun.character", "example": ""}
+{"source_term": "no results found", "part_of_speech": "phrase", "sense": "search", "context_note": "empty search results status", "id": "no-results-found.phrase.search", "example": "No results found"}
 {"source_term": "nodata", "part_of_speech": "noun", "sense": "raster", "context_note": "raster no-data value", "id": "nodata.noun.raster", "example": ""}
 {"source_term": "node", "part_of_speech": "noun", "sense": "default", "context_note": "node as a UI, document, or technical noun", "id": "node.noun.default", "example": ""}
 {"source_term": "noise", "part_of_speech": "noun", "sense": "default", "context_note": "noise as a UI, document, or technical noun", "id": "noise.noun.default", "example": ""}
@@ -1111,6 +1127,7 @@
 {"source_term": "office", "part_of_speech": "noun", "sense": "suite", "context_note": "office suite or office settings", "id": "office.noun.suite", "example": ""}
 {"source_term": "offline", "part_of_speech": "adjective", "sense": "state", "context_note": "offline state", "id": "offline.adjective.state", "example": ""}
 {"source_term": "offset", "part_of_speech": "noun", "sense": "default", "context_note": "offset as a UI, document, or technical noun", "id": "offset.noun.default", "example": ""}
+{"source_term": "on", "part_of_speech": "adjective", "sense": "toggle", "context_note": "enabled state of a switch or setting", "id": "on.adjective.toggle", "example": "On"}
 {"source_term": "on-screen", "part_of_speech": "adjective", "sense": "keyboard", "context_note": "on-screen keyboard", "id": "on-screen.adjective.keyboard", "example": ""}
 {"source_term": "online", "part_of_speech": "adjective", "sense": "source", "context_note": "online source or repository", "id": "online.adjective.source", "example": ""}
 {"source_term": "opacity", "part_of_speech": "noun", "sense": "default", "context_note": "opacity as a UI, document, or technical noun", "id": "opacity.noun.default", "example": ""}
@@ -1122,6 +1139,7 @@
 {"source_term": "operator", "part_of_speech": "noun", "sense": "chat", "context_note": "chat room role", "id": "operator.noun.chat", "example": ""}
 {"source_term": "optimal", "part_of_speech": "adjective", "sense": "width", "context_note": "optimal width, length, or connector setting", "id": "optimal.adjective.width", "example": ""}
 {"source_term": "option", "part_of_speech": "noun", "sense": "default", "context_note": "option as a UI, document, or technical noun", "id": "option.noun.default", "example": ""}
+{"source_term": "optional", "part_of_speech": "adjective", "sense": "nonmandatory", "context_note": "field, permission, or step that the user may leave out", "id": "optional.adjective.nonmandatory", "example": "Optional permissions"}
 {"source_term": "order", "part_of_speech": "noun", "sense": "sort", "context_note": "sort order", "id": "order.noun.sort", "example": ""}
 {"source_term": "ordered", "part_of_speech": "adjective", "sense": "list", "context_note": "ordered list or numbered-list mode", "id": "ordered.adjective.list", "example": ""}
 {"source_term": "ordering", "part_of_speech": "noun", "sense": "dependency", "context_note": "dependency or sort ordering", "id": "ordering.noun.dependency", "example": ""}
@@ -1322,6 +1340,7 @@
 {"source_term": "recent", "part_of_speech": "adjective", "sense": "files", "context_note": "recent files or Recent location", "id": "recent.adjective.files", "example": ""}
 {"source_term": "recipient", "part_of_speech": "noun", "sense": "mail", "context_note": "mail merge recipient", "id": "recipient.noun.mail", "example": ""}
 {"source_term": "recognition", "part_of_speech": "noun", "sense": "url", "context_note": "URL or DOI recognition", "id": "recognition.noun.url", "example": ""}
+{"source_term": "recommended", "part_of_speech": "adjective", "sense": "suggested", "context_note": "suggested option, setting, or item", "id": "recommended.adjective.suggested", "example": "Recommended settings"}
 {"source_term": "recommends", "part_of_speech": "verb", "sense": "apt", "context_note": "APT Recommends relation", "id": "recommends.verb.apt", "example": ""}
 {"source_term": "record", "part_of_speech": "noun", "sense": "default", "context_note": "record as a media, data, or technical processing term", "id": "record.noun.default", "example": ""}
 {"source_term": "record", "part_of_speech": "verb", "sense": "default", "context_note": "action to record files, data, media, or application state", "id": "record.verb.default", "example": ""}
@@ -1354,6 +1373,7 @@
 {"source_term": "relational", "part_of_speech": "adjective", "sense": "database", "context_note": "relational database", "id": "relational.adjective.database", "example": ""}
 {"source_term": "relative", "part_of_speech": "adjective", "sense": "value", "context_note": "relative value or humidity", "id": "relative.adjective.value", "example": ""}
 {"source_term": "release", "part_of_speech": "noun", "sense": "file", "context_note": "Release file or release metadata", "id": "release.noun.file", "example": ""}
+{"source_term": "release notes", "part_of_speech": "noun", "sense": "software", "context_note": "notes that describe changes in a software release", "id": "release-notes.noun.software", "example": "View release notes"}
 {"source_term": "relevance", "part_of_speech": "noun", "sense": "search", "context_note": "search relevance", "id": "relevance.noun.search", "example": ""}
 {"source_term": "relevant", "part_of_speech": "adjective", "sense": "jurisdiction", "context_note": "relevant jurisdiction, place, or metadata scope", "id": "relevant.adjective.jurisdiction", "example": ""}
 {"source_term": "relief", "part_of_speech": "noun", "sense": "text", "context_note": "relief text effect", "id": "relief.noun.text", "example": ""}
@@ -1373,14 +1393,17 @@
 {"source_term": "repeat", "part_of_speech": "verb", "sense": "default", "context_note": "action to repeat in the UI or technical workflow", "id": "repeat.verb.default", "example": ""}
 {"source_term": "replace", "part_of_speech": "verb", "sense": "default", "context_note": "action to replace in the UI or technical workflow", "id": "replace.verb.default", "example": ""}
 {"source_term": "replacement", "part_of_speech": "noun", "sense": "find", "context_note": "find-and-replace replacement text", "id": "replacement.noun.find", "example": ""}
-{"source_term": "reply", "part_of_speech": "noun", "sense": "action", "context_note": "reply action or message", "id": "reply.noun.action", "example": ""}
+{"source_term": "reply", "part_of_speech": "noun", "sense": "action", "context_note": "a response to an email or other message", "id": "reply.noun.action", "example": ""}
+{"source_term": "reply", "part_of_speech": "verb", "sense": "message", "context_note": "respond to an email or other message", "id": "reply.verb.message", "example": "Reply to this message"}
 {"source_term": "report", "part_of_speech": "noun", "sense": "output", "context_note": "report output or reporting algorithm", "id": "report.noun.output", "example": ""}
+{"source_term": "report an issue", "part_of_speech": "verb phrase", "sense": "feedback", "context_note": "notify the product team of a problem", "id": "report-an-issue.verb-phrase.feedback", "example": "Report an issue"}
 {"source_term": "repository", "part_of_speech": "noun", "sense": "apt", "context_note": "APT software repository", "id": "repository.noun.apt", "example": ""}
 {"source_term": "representation", "part_of_speech": "noun", "sense": "geometry", "context_note": "geometry or data representation", "id": "representation.noun.geometry", "example": ""}
 {"source_term": "reprojected", "part_of_speech": "adjective", "sense": "layer", "context_note": "reprojected layer", "id": "reprojected.adjective.layer", "example": ""}
 {"source_term": "request", "part_of_speech": "noun", "sense": "authorization", "context_note": "authorization or server request", "id": "request.noun.authorization", "example": ""}
 {"source_term": "requested", "part_of_speech": "adjective", "sense": "file", "context_note": "requested file or location", "id": "requested.adjective.file", "example": ""}
 {"source_term": "require", "part_of_speech": "verb", "sense": "parameter", "context_note": "require parameter or library", "id": "require.verb.parameter", "example": ""}
+{"source_term": "required", "part_of_speech": "adjective", "sense": "mandatory", "context_note": "mandatory field, permission, or prerequisite", "id": "required.adjective.mandatory", "example": "Required field"}
 {"source_term": "resampling", "part_of_speech": "noun", "sense": "raster", "context_note": "raster resampling", "id": "resampling.noun.raster", "example": ""}
 {"source_term": "rescaled", "part_of_speech": "adjective", "sense": "values", "context_note": "rescaled values", "id": "rescaled.adjective.values", "example": ""}
 {"source_term": "reset", "part_of_speech": "verb", "sense": "default", "context_note": "action to reset in the UI or technical workflow", "id": "reset.verb.default", "example": ""}
@@ -1452,6 +1475,7 @@
 {"source_term": "scrollbar", "part_of_speech": "noun", "sense": "control", "context_note": "scrollbar control", "id": "scrollbar.noun.control", "example": ""}
 {"source_term": "scrolling", "part_of_speech": "noun", "sense": "behavior", "context_note": "scrolling behavior", "id": "scrolling.noun.behavior", "example": ""}
 {"source_term": "search", "part_of_speech": "verb", "sense": "default", "context_note": "action to search in the UI or technical workflow", "id": "search.verb.default", "example": ""}
+{"source_term": "search results", "part_of_speech": "noun", "sense": "search", "context_note": "items returned by a search", "id": "search-results.noun.search", "example": "Search results"}
 {"source_term": "searching", "part_of_speech": "adjective", "sense": "search", "context_note": "search in progress", "id": "searching.adjective.search", "example": ""}
 {"source_term": "section", "part_of_speech": "noun", "sense": "report", "context_note": "report or type section", "id": "section.noun.report", "example": ""}
 {"source_term": "secure", "part_of_speech": "adjective", "sense": "mail", "context_note": "secure mail or document handling", "id": "secure.adjective.mail", "example": ""}
@@ -1491,13 +1515,16 @@
 {"source_term": "sheet", "part_of_speech": "noun", "sense": "spreadsheet", "context_note": "spreadsheet sheet or worksheet", "id": "sheet.noun.spreadsheet", "example": ""}
 {"source_term": "shell", "part_of_speech": "noun", "sense": "default", "context_note": "shell as a UI, document, or technical noun", "id": "shell.noun.default", "example": ""}
 {"source_term": "short", "part_of_speech": "adjective", "sense": "name", "context_note": "short name or hyperlink text", "id": "short.adjective.name", "example": ""}
-{"source_term": "shortcut", "part_of_speech": "noun", "sense": "default", "context_note": "shortcut as a UI, document, or technical noun", "id": "shortcut.noun.default", "example": ""}
+{"source_term": "shortcut", "part_of_speech": "noun", "sense": "default", "context_note": "desktop, home-screen, or file shortcut that opens an app, file, or page", "id": "shortcut.noun.default", "example": ""}
+{"source_term": "shortcut", "part_of_speech": "noun", "sense": "keyboard", "context_note": "key or key combination that triggers a command", "id": "shortcut.noun.keyboard", "example": "Edit keyboard shortcuts"}
 {"source_term": "show", "part_of_speech": "verb", "sense": "default", "context_note": "action to show in the UI or technical workflow", "id": "show.verb.default", "example": ""}
+{"source_term": "show more", "part_of_speech": "verb phrase", "sense": "reveal", "context_note": "show additional items or expand hidden content", "id": "show-more.verb-phrase.reveal", "example": "Show more"}
 {"source_term": "shown", "part_of_speech": "adjective", "sense": "items", "context_note": "items or actions shown in UI", "id": "shown.adjective.items", "example": ""}
 {"source_term": "shrink", "part_of_speech": "verb", "sense": "dialog", "context_note": "shrink dialog to select range", "id": "shrink.verb.dialog", "example": ""}
 {"source_term": "side", "part_of_speech": "noun", "sense": "paper", "context_note": "paper side or polygon side", "id": "side.noun.paper", "example": ""}
 {"source_term": "sidebar", "part_of_speech": "noun", "sense": "side", "context_note": "side pane", "id": "sidebar.noun.side", "example": ""}
 {"source_term": "sign", "part_of_speech": "noun", "sense": "mathematical", "context_note": "mathematical or punctuation sign", "id": "sign.noun.mathematical", "example": ""}
+{"source_term": "sign in", "part_of_speech": "verb phrase", "sense": "account", "context_note": "start an authenticated session in a user account", "id": "sign-in.verb-phrase.account", "example": "Sign in to your account"}
 {"source_term": "signature", "part_of_speech": "noun", "sense": "verification", "context_note": "signature verification or signed file", "id": "signature.noun.verification", "example": ""}
 {"source_term": "signed", "part_of_speech": "adjective", "sense": "repository", "context_note": "signed repository or file", "id": "signed.adjective.repository", "example": ""}
 {"source_term": "signer", "part_of_speech": "noun", "sense": "digital", "context_note": "digital signer information", "id": "signer.noun.digital", "example": ""}
@@ -1535,6 +1562,7 @@
 {"source_term": "solution", "part_of_speech": "noun", "sense": "dependency", "context_note": "dependency or user action solution", "id": "solution.noun.dependency", "example": ""}
 {"source_term": "solver", "part_of_speech": "noun", "sense": "dependency", "context_note": "dependency solver component", "id": "solver.noun.dependency", "example": ""}
 {"source_term": "sort", "part_of_speech": "verb", "sense": "default", "context_note": "action to sort in the UI or technical workflow", "id": "sort.verb.default", "example": ""}
+{"source_term": "sort by", "part_of_speech": "verb phrase", "sense": "ordering", "context_note": "label for choosing the criterion used to sort a list", "id": "sort-by.verb-phrase.ordering", "example": "Sort by"}
 {"source_term": "sorting", "part_of_speech": "noun", "sense": "operation", "context_note": "sorting operation", "id": "sorting.noun.operation", "example": ""}
 {"source_term": "sound", "part_of_speech": "noun", "sense": "settings", "context_note": "sound settings or alert sounds", "id": "sound.noun.settings", "example": ""}
 {"source_term": "source", "part_of_speech": "noun", "sense": "input", "context_note": "input source or data source", "id": "source.noun.input", "example": ""}

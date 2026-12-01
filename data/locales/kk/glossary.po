@@ -228,6 +228,14 @@ msgctxt "network or physical address"
 msgid "address"
 msgstr "адрес"
 
+#. ID: address-bar.noun.browser
+#. POS: noun
+#. Sense: browser
+#. Example: Enter a URL in the address bar
+msgctxt "browser field where the user enters or sees a web address"
+msgid "address bar"
+msgstr "адрес жолағы"
+
 #. ID: addressee.noun.envelope
 #. POS: noun
 #. Sense: envelope
@@ -571,6 +579,14 @@ msgctxt "file archive"
 msgid "archive"
 msgstr "архив"
 
+#. ID: archive.verb.store
+#. POS: verb
+#. Sense: store
+#. Example: Archive selected messages
+msgctxt "move messages or files to an archive for long-term storage"
+msgid "archive"
+msgstr "архивтеу"
+
 #. ID: area.noun.feature
 #. POS: noun
 #. Sense: feature
@@ -900,6 +916,14 @@ msgctxt "AutoText entry or glossary item"
 msgid "autotext"
 msgstr "автомәтін"
 
+#. ID: available.adjective.availability
+#. POS: adjective
+#. Sense: availability
+#. Example: Updates available
+msgctxt "item, feature, service, or update that is available for use"
+msgid "available"
+msgstr "қолжетімді"
+
 #. ID: average.noun.value
 #. POS: noun
 #. Sense: value
@@ -1190,9 +1214,17 @@ msgstr "жыпылықтау"
 #. ID: block.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "block as a UI, document, or technical noun"
+msgctxt "a block of text, code, or data"
 msgid "block"
 msgstr "блок"
+
+#. ID: block.verb.prevent
+#. POS: verb
+#. Sense: prevent
+#. Example: Block pop-ups
+msgctxt "prevent content, network traffic, or a sender from getting through"
+msgid "block"
+msgstr "бұғаттау"
 
 #. ID: blue.adjective.default
 #. POS: adjective
@@ -1368,6 +1400,14 @@ msgstr "шолу"
 msgctxt "browser as a UI control, window, or interaction term"
 msgid "browser"
 msgstr "браузер"
+
+#. ID: browser-tab.noun.browser
+#. POS: noun
+#. Sense: browser
+#. Example: Switch to another browser tab
+msgctxt "individual page tab in a web browser"
+msgid "browser tab"
+msgstr "бет"
 
 #. ID: brush.noun.default
 #. POS: noun
@@ -1781,6 +1821,14 @@ msgstr "чат"
 msgctxt "check validity or status"
 msgid "check"
 msgstr "тексеру"
+
+#. ID: check-for-updates.verb-phrase.software
+#. POS: verb phrase
+#. Sense: software
+#. Example: Check for updates
+msgctxt "look for available software updates"
+msgid "check for updates"
+msgstr "жаңартуларды тексеру"
 
 #. ID: checkbox.noun.control
 #. POS: noun
@@ -2405,6 +2453,14 @@ msgctxt "contacts source"
 msgid "contact"
 msgstr "контакт"
 
+#. ID: contact-support.verb-phrase.support
+#. POS: verb phrase
+#. Sense: support
+#. Example: Contact support
+msgctxt "contact the product's customer support team"
+msgid "contact support"
+msgstr "қолдау қызметіне хабарласу"
+
 #. ID: contain.verb.group
 #. POS: verb
 #. Sense: group
@@ -2530,6 +2586,14 @@ msgstr "көшірілген"
 msgctxt "result of a coproduct operation in math"
 msgid "coproduct"
 msgstr "қосалқы өнім"
+
+#. ID: copy.noun.duplicate
+#. POS: noun
+#. Sense: duplicate
+#. Example: Save a copy
+msgctxt "a duplicate of a file, document, or other item"
+msgid "copy"
+msgstr "көшірме"
 
 #. ID: copy.verb.default
 #. POS: verb
@@ -3497,6 +3561,14 @@ msgctxt "arithmetic division operation"
 msgid "division"
 msgstr "бөлу"
 
+#. ID: dock.noun.macos
+#. POS: noun
+#. Sense: macos
+#. Example: Keep in Dock
+msgctxt "the macOS Dock that holds app, folder, and document icons"
+msgid "dock"
+msgstr "Dock панелі"
+
 #. ID: dock.verb.window
 #. POS: verb
 #. Sense: window
@@ -3643,6 +3715,14 @@ msgstr "жүктеп алу"
 msgctxt "downloaded package or file"
 msgid "downloaded"
 msgstr "жүктеп алынған"
+
+#. ID: draft.noun.email
+#. POS: noun
+#. Sense: email
+#. Example: Save as draft
+msgctxt "unsent email message or the folder that stores such messages"
+msgid "draft"
+msgstr "нобай"
 
 #. ID: drag.verb.operation
 #. POS: verb
@@ -4253,6 +4333,14 @@ msgctxt "experimental feature flag"
 msgid "experimental"
 msgstr "эксперименттік"
 
+#. ID: expired.adjective.validity
+#. POS: adjective
+#. Sense: validity
+#. Example: Expired session
+msgctxt "item, session, code, or credential whose validity period has ended"
+msgid "expired"
+msgstr "мерзімі аяқталған"
+
 #. ID: explanation.noun.text
 #. POS: noun
 #. Sense: text
@@ -4326,9 +4414,17 @@ msgstr "кеңейтілген"
 #. ID: extension.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "extension as a UI, document, or technical noun"
+msgctxt "installable browser extension, such as a Firefox extension"
 msgid "extension"
 msgstr "кеңейту"
+
+#. ID: extension.noun.filename
+#. POS: noun
+#. Sense: filename
+#. Example: Show file extensions
+msgctxt "filename suffix that indicates the file type, such as .pdf"
+msgid "extension"
+msgstr "кеңейтім"
 
 #. ID: extent.noun.default
 #. POS: noun
@@ -5373,6 +5469,14 @@ msgctxt "help as a UI, document, or technical noun"
 msgid "help"
 msgstr "көмек"
 
+#. ID: help-center.noun.support
+#. POS: noun
+#. Sense: support
+#. Example: Help center
+msgctxt "site or section containing product help articles"
+msgid "help center"
+msgstr "көмек орталығы"
+
 #. ID: helplines.noun.guide
 #. POS: noun
 #. Sense: guide
@@ -5477,6 +5581,14 @@ msgstr "ұстап тұру"
 msgctxt "home directory or Home location"
 msgid "home"
 msgstr "үй бумасы"
+
+#. ID: home-page.noun.navigation
+#. POS: noun
+#. Sense: navigation
+#. Example: Go to the home page
+msgctxt "main page of a website or the browser page configured as Home"
+msgid "home page"
+msgstr "басты бет"
 
 #. ID: homepage.noun.url
 #. POS: noun
@@ -6345,6 +6457,14 @@ msgstr "жайма"
 msgctxt "leading context lines"
 msgid "leading"
 msgstr "алдыңғы"
+
+#. ID: learn-more.verb-phrase.help
+#. POS: verb phrase
+#. Sense: help
+#. Example: Learn more
+msgctxt "link or button that opens more information on the current topic"
+msgid "learn more"
+msgstr "көбірек білу"
 
 #. ID: left-to-right.adjective.text
 #. POS: adjective
@@ -7557,6 +7677,14 @@ msgctxt "newline character"
 msgid "newline"
 msgstr "жаңа жол"
 
+#. ID: no-results-found.phrase.search
+#. POS: phrase
+#. Sense: search
+#. Example: No results found
+msgctxt "empty search results status"
+msgid "no results found"
+msgstr "нәтиже табылмады"
+
 #. ID: nodata.noun.raster
 #. POS: noun
 #. Sense: raster
@@ -7802,6 +7930,14 @@ msgctxt "offset as a UI, document, or technical noun"
 msgid "offset"
 msgstr "ығысу"
 
+#. ID: on.adjective.toggle
+#. POS: adjective
+#. Sense: toggle
+#. Example: On
+msgctxt "enabled state of a switch or setting"
+msgid "on"
+msgstr "қосулы"
+
 #. ID: on-screen.adjective.keyboard
 #. POS: adjective
 #. Sense: keyboard
@@ -7878,6 +8014,14 @@ msgstr "оптималды"
 msgctxt "option as a UI, document, or technical noun"
 msgid "option"
 msgstr "опция"
+
+#. ID: optional.adjective.nonmandatory
+#. POS: adjective
+#. Sense: nonmandatory
+#. Example: Optional permissions
+msgctxt "field, permission, or step that the user may leave out"
+msgid "optional"
+msgstr "қосымша"
 
 #. ID: order.noun.sort
 #. POS: noun
@@ -9279,6 +9423,14 @@ msgctxt "URL or DOI recognition"
 msgid "recognition"
 msgstr "тану"
 
+#. ID: recommended.adjective.suggested
+#. POS: adjective
+#. Sense: suggested
+#. Example: Recommended settings
+msgctxt "suggested option, setting, or item"
+msgid "recommended"
+msgstr "ұсынылған"
+
 #. ID: recommends.verb.apt
 #. POS: verb
 #. Sense: apt
@@ -9503,6 +9655,14 @@ msgctxt "Release file or release metadata"
 msgid "release"
 msgstr "шығарылым"
 
+#. ID: release-notes.noun.software
+#. POS: noun
+#. Sense: software
+#. Example: View release notes
+msgctxt "notes that describe changes in a software release"
+msgid "release notes"
+msgstr "шығарылым ескертпелері"
+
 #. ID: relevance.noun.search
 #. POS: noun
 #. Sense: search
@@ -9639,9 +9799,17 @@ msgstr "алмастыру"
 #. ID: reply.noun.action
 #. POS: noun
 #. Sense: action
-msgctxt "reply action or message"
+msgctxt "a response to an email or other message"
 msgid "reply"
 msgstr "жауап"
+
+#. ID: reply.verb.message
+#. POS: verb
+#. Sense: message
+#. Example: Reply to this message
+msgctxt "respond to an email or other message"
+msgid "reply"
+msgstr "жауап беру"
 
 #. ID: report.noun.output
 #. POS: noun
@@ -9649,6 +9817,14 @@ msgstr "жауап"
 msgctxt "report output or reporting algorithm"
 msgid "report"
 msgstr "есеп"
+
+#. ID: report-an-issue.verb-phrase.feedback
+#. POS: verb phrase
+#. Sense: feedback
+#. Example: Report an issue
+msgctxt "notify the product team of a problem"
+msgid "report an issue"
+msgstr "мәселе туралы хабарлау"
 
 #. ID: repository.noun.apt
 #. POS: noun
@@ -9691,6 +9867,14 @@ msgstr "сұралған"
 msgctxt "require parameter or library"
 msgid "require"
 msgstr "талап ету"
+
+#. ID: required.adjective.mandatory
+#. POS: adjective
+#. Sense: mandatory
+#. Example: Required field
+msgctxt "mandatory field, permission, or prerequisite"
+msgid "required"
+msgstr "міндетті"
 
 #. ID: resampling.noun.raster
 #. POS: noun
@@ -10047,7 +10231,7 @@ msgstr "сақтау"
 #. Sense: default
 msgctxt "save as as an application or technical action phrase"
 msgid "save as"
-msgstr "қалайша сақтау"
+msgstr "басқаша сақтау"
 
 #. ID: saved.adjective.plugin
 #. POS: adjective
@@ -10188,6 +10372,14 @@ msgstr "айналдыру"
 msgctxt "action to search in the UI or technical workflow"
 msgid "search"
 msgstr "іздеу"
+
+#. ID: search-results.noun.search
+#. POS: noun
+#. Sense: search
+#. Example: Search results
+msgctxt "items returned by a search"
+msgid "search results"
+msgstr "іздеу нәтижелері"
 
 #. ID: searching.adjective.search
 #. POS: adjective
@@ -10465,9 +10657,18 @@ msgstr "қысқа"
 #. ID: shortcut.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "shortcut as a UI, document, or technical noun"
+msgctxt ""
+"desktop, home-screen, or file shortcut that opens an app, file, or page"
 msgid "shortcut"
 msgstr "жарлық"
+
+#. ID: shortcut.noun.keyboard
+#. POS: noun
+#. Sense: keyboard
+#. Example: Edit keyboard shortcuts
+msgctxt "key or key combination that triggers a command"
+msgid "shortcut"
+msgstr "пернелер тіркесімі"
 
 #. ID: show.verb.default
 #. POS: verb
@@ -10475,6 +10676,14 @@ msgstr "жарлық"
 msgctxt "action to show in the UI or technical workflow"
 msgid "show"
 msgstr "көрсету"
+
+#. ID: show-more.verb-phrase.reveal
+#. POS: verb phrase
+#. Sense: reveal
+#. Example: Show more
+msgctxt "show additional items or expand hidden content"
+msgid "show more"
+msgstr "көбірек көрсету"
 
 #. ID: shown.adjective.items
 #. POS: adjective
@@ -10510,6 +10719,14 @@ msgstr "бүйірлік панель"
 msgctxt "mathematical or punctuation sign"
 msgid "sign"
 msgstr "таңба"
+
+#. ID: sign-in.verb-phrase.account
+#. POS: verb phrase
+#. Sense: account
+#. Example: Sign in to your account
+msgctxt "start an authenticated session in a user account"
+msgid "sign in"
+msgstr "кіру"
 
 #. ID: signature.noun.verification
 #. POS: noun
@@ -10769,6 +10986,14 @@ msgstr "шешуші"
 msgctxt "action to sort in the UI or technical workflow"
 msgid "sort"
 msgstr "сұрыптау"
+
+#. ID: sort-by.verb-phrase.ordering
+#. POS: verb phrase
+#. Sense: ordering
+#. Example: Sort by
+msgctxt "label for choosing the criterion used to sort a list"
+msgid "sort by"
+msgstr "сұрыптау реті"
 
 #. ID: sorting.noun.operation
 #. POS: noun
