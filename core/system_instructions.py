@@ -13,10 +13,12 @@ def render_instruction_section(title: str, *lines: str) -> str:
 
 SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "MANDATORY LOCALIZATION INVARIANTS",
-    "Placeholders must be preserved exactly (%s, %d, %(name)s, %1, %n, {var}, {{var}})",
+    "Preserve the exact characters and occurrence count of each placeholder. Keep unnumbered positional placeholders such as `%s` and `%d` in their original relative order",
+    "Move intact named or indexed placeholders only when the format allows it, such as `%(name)s`, `%1$s`, Qt `%1`, and Fluent `{ $name }`",
+    "Preserve the exact spelling and casing of protected literals such as brand names, code identifiers, command flags, paths, and file suffixes such as `.pdf`",
     "HTML/XML tags must be preserved exactly and remain well-formed",
     "For paired tags, keep tagged segment ownership and pair order (do not swap text between different tag pairs such as `<b>...</b>` and `<i>...</i>`)",
-    "Keyboard accelerators/hotkeys must be preserved exactly and remain usable (`_`, `&`)",
+    "Preserve explicit keyboard shortcuts and the format's mnemonic marker syntax (`_`, `&`). Place a mnemonic marker on a usable letter in the translated label when the format allows reassignment",
     "Leading and trailing spaces must be preserved exactly",
     "Escapes, entities, and meaningful punctuation must be preserved when they carry formatting or structure",
     "Literal escape sequences such as `\\n` and `\\t` must remain literal backslash sequences when the source uses them",

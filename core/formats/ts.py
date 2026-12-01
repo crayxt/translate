@@ -156,6 +156,9 @@ class TSEntryAdapter:
 
 
 def _entry_status_from_legacy(entry: Any) -> EntryStatus:
+    targets = list(entry.msgstr_plural.values()) if entry.msgid_plural else [entry.msgstr]
+    if not targets or not all(text.strip() for text in targets):
+        return EntryStatus.UNTRANSLATED
     flags = getattr(entry, "flags", None)
     if isinstance(flags, list) and "fuzzy" in flags:
         return EntryStatus.FUZZY

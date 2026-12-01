@@ -148,16 +148,15 @@ SYSTEM_INSTRUCTION = join_instruction_sections(
 
     TRANSLATION REQUIREMENTS:
     - Preserve source meaning exactly: do not add, remove, soften, intensify, or reinterpret
-    - Keep placeholders in order and leave protected tokens untranslated (product names, brands, API names, code identifiers, command flags, paths, file extensions)
-    - Keep original punctuation and capitalization style unless the target language requires a minimal grammatical adjustment
-    - If source text is ALL CAPS, keep translation ALL CAPS
+    - Follow target-language punctuation and capitalization conventions where the source uses ordinary prose
+    - Preserve intentional ALL CAPS emphasis while keeping protected literals in their original case
     - Translate ONLY the message text, not metadata
     """,
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
     render_instruction_section(
         "FORMATTING",
-        "If the source text contains \\n line-wrapping markers, preserve them in the translation and try to keep lines at roughly similar lengths",
+        "Preserve line-wrapping markers and explicit line breaks. Use natural wording that fits each line where practical",
         "Avoid unnatural CamelCase in the target language unless source uses intentional branded casing",
     ),
     render_instruction_section(
@@ -369,6 +368,10 @@ def build_prompt(
 
 def _entry_status_from_legacy(entry: Any) -> EntryStatus:
     """Infer unified translation status from a legacy entry adapter."""
+    if isinstance(entry, TSEntryAdapter):
+        from core.formats.ts import _entry_status_from_legacy as ts_entry_status
+
+        return ts_entry_status(entry)
     if isinstance(entry, ResxEntryAdapter) and not getattr(entry, "_translate", True):
         return EntryStatus.SKIPPED
     flags = getattr(entry, "flags", None)

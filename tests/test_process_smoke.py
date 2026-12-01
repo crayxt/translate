@@ -1503,7 +1503,7 @@ class ProcessSmokeTests(unittest.TestCase):
             self.assertEqual(resx_entries[0].string_type, "resx")
             self.assertEqual(txt_entries[0].string_type, "txt")
 
-            self.assertEqual(ts_entries[0].status, process.EntryStatus.FUZZY)
+            self.assertEqual(ts_entries[0].status, process.EntryStatus.UNTRANSLATED)
             self.assertEqual(resx_entries[0].status, process.EntryStatus.UNTRANSLATED)
             self.assertEqual(resx_entries[1].status, process.EntryStatus.SKIPPED)
             self.assertEqual(txt_entries[0].status, process.EntryStatus.UNTRANSLATED)
