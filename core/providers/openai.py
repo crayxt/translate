@@ -6,9 +6,11 @@ import os
 from dataclasses import dataclass
 from typing import Any, Dict
 
+import httpx
 from openai import OpenAI
 
 from core.entries import json_load_maybe
+from core.http_debug import DUMMY_API_KEY, HttpCaptureTransport, capture_httpx_request
 from core.providers.openai_base import OpenAIBaseProvider, OpenAICompatibleResponse
 
 
@@ -90,16 +92,13 @@ class OpenAITranslationProvider(OpenAIBaseProvider):
                 config["reasoning"] = {"effort": normalized}
         return config
 
-    async def generate_with_retry(
+    def _build_request_kwargs(
         self,
         *,
-        client: OpenAI,
         model: str,
         contents: Any,
-        batch_label: str,
-        max_attempts: int,
         config: dict[str, Any] | None,
-    ) -> OpenAICompatibleResponse:
+    ) -> Dict[str, Any]:
         effective_config = dict(config) if config else {}
         if isinstance(contents, OpenAIRequestContents):
             input_text = contents.payload_text
@@ -114,6 +113,23 @@ class OpenAITranslationProvider(OpenAIBaseProvider):
         request_kwargs: Dict[str, Any] = {"model": model, "input": input_text}
         if effective_config:
             request_kwargs.update(effective_config)
+        return request_kwargs
+
+    async def generate_with_retry(
+        self,
+        *,
+        client: OpenAI,
+        model: str,
+        contents: Any,
+        batch_label: str,
+        max_attempts: int,
+        config: dict[str, Any] | None,
+    ) -> OpenAICompatibleResponse:
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
 
         def parse_output(response: Any) -> OpenAICompatibleResponse:
             text = getattr(response, "output_text", "") or ""
@@ -128,3 +144,33 @@ class OpenAITranslationProvider(OpenAIBaseProvider):
             max_attempts=max_attempts,
             parse_output_fn=parse_output,
         )
+
+    def capture_http_request(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: dict[str, Any] | None,
+        flex_mode: bool = False,
+    ) -> dict[str, Any]:
+        _ = flex_mode
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
+        base_url = str(os.getenv(self.base_url_env, "")).strip() or None
+        timeout = self._read_timeout_seconds()
+        transport = HttpCaptureTransport()
+        with httpx.Client(transport=transport) as http_client:
+            client = OpenAI(
+                api_key=DUMMY_API_KEY,
+                base_url=base_url,
+                timeout=timeout,
+                max_retries=0,
+                http_client=http_client,
+            )
+            return capture_httpx_request(
+                lambda: client.responses.create(**request_kwargs),
+                transport,
+            )

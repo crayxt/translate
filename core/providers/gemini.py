@@ -4,10 +4,12 @@ import asyncio
 import os
 from typing import Any, Dict
 
+import httpx
 from google import genai
 from google.genai import types as genai_types
 
 from core.cli_errors import CliError
+from core.http_debug import DUMMY_API_KEY, HttpCaptureTransport, capture_httpx_request
 from core.runtime import THINKING_LEVEL_CHOICES
 
 
@@ -135,12 +137,20 @@ class GeminiTranslationProvider:
         raw_value = str(os.getenv(self.vertex_flag_env, "")).strip().lower()
         return raw_value in {"1", "true", "yes", "on"}
 
-    def _build_http_options(self, *, use_vertex: bool, flex_mode: bool) -> genai_types.HttpOptions | None:
+    def _build_http_options(
+        self,
+        *,
+        use_vertex: bool,
+        flex_mode: bool,
+        httpx_client: httpx.Client | None = None,
+    ) -> genai_types.HttpOptions | None:
         options_kwargs: Dict[str, Any] = {}
         if use_vertex:
             options_kwargs["api_version"] = "v1"
         if flex_mode:
             options_kwargs["timeout"] = self.flex_timeout_seconds * 1000
+        if httpx_client is not None:
+            options_kwargs["httpx_client"] = httpx_client
         if not options_kwargs:
             return None
         return genai_types.HttpOptions(**options_kwargs)
@@ -243,3 +253,44 @@ class GeminiTranslationProvider:
             max_attempts=max_attempts,
             config=config,
         )
+
+    def capture_http_request(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: genai_types.GenerateContentConfig | None,
+        flex_mode: bool = False,
+    ) -> dict[str, Any]:
+        use_vertex = self._use_vertex_from_env()
+        if use_vertex:
+            location = (
+                str(os.getenv(self.vertex_location_env, "")).strip()
+                or self.default_vertex_location
+            )
+            if location.lower() != self.default_vertex_location:
+                raise CliError(
+                    "Gemini Vertex API-key mode currently supports only the global endpoint"
+                )
+        transport = HttpCaptureTransport()
+        with httpx.Client(transport=transport) as http_client:
+            http_options = self._build_http_options(
+                use_vertex=use_vertex,
+                flex_mode=flex_mode,
+                httpx_client=http_client,
+            )
+            client_kwargs: Dict[str, Any] = {
+                "api_key": DUMMY_API_KEY,
+                "http_options": http_options,
+            }
+            if use_vertex:
+                client_kwargs["vertexai"] = True
+            client = genai.Client(**client_kwargs)
+            return capture_httpx_request(
+                lambda: client.models.generate_content(
+                    model=model,
+                    contents=contents,
+                    config=config,
+                ),
+                transport,
+            )

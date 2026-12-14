@@ -415,6 +415,7 @@ def _validate_llm_config(
     input_files: list[str] | None = None,
     rules_path: str = "",
     allow_input_directories: bool = False,
+    require_api_key: bool = True,
 ) -> list[str]:
     env = environ if environ is not None else os.environ
     errors: list[str] = []
@@ -473,7 +474,7 @@ def _validate_llm_config(
     if cleaned_rules and not os.path.isfile(cleaned_rules):
         errors.append(f"Rules file does not exist: {cleaned_rules}")
 
-    if provider_spec is not None and provider_spec.api_key_env:
+    if require_api_key and provider_spec is not None and provider_spec.api_key_env:
         if not _clean(config.api_key) and not env.get(provider_spec.api_key_env):
             errors.append(
                 f"{provider_spec.api_key_env} is not set. Provide an API key in the GUI or the environment."
@@ -502,6 +503,8 @@ def _validate_source_file(
 def validate_process_gui_config(
     config: ProcessGuiConfig,
     environ: dict[str, str] | None = None,
+    *,
+    require_api_key: bool = True,
 ) -> list[str]:
     input_files = resolve_process_input_files(config)
     errors = _validate_llm_config(
@@ -510,6 +513,7 @@ def validate_process_gui_config(
         input_files=input_files,
         rules_path=config.rules_path,
         allow_input_directories=True,
+        require_api_key=require_api_key,
     )
     scope = _clean(config.translation_scope).lower() or translate_task.DEFAULT_TRANSLATION_SCOPE
     _check_choices(errors, (scope, translate_task.TRANSLATION_SCOPE_CHOICES, "Translate scope"))
@@ -686,15 +690,28 @@ def _append_rules_args(command: list[str], rules_path: str, rules_str: str) -> N
     _append_opt(command, "--rules-str", _clean(rules_str))
 
 
+def build_default_debug_request_filename(config: ProcessGuiConfig) -> str:
+    provider_name = _sanitize_log_name(_clean(config.provider) or DEFAULT_PROVIDER)
+    input_files = resolve_process_input_files(config)
+    if len(input_files) == 1:
+        stem = _sanitize_log_name(os.path.splitext(os.path.basename(input_files[0]))[0])
+        if stem and stem != "run":
+            return f"{stem}.{provider_name}.debug-request.json"
+    return f"translate.{provider_name}.debug-request.json"
+
+
 def build_process_command(
     config: ProcessGuiConfig,
     python_executable: str | None = None,
     script_path: str | None = None,
+    *,
+    dump_request_path: str | None = None,
 ) -> list[str]:
+    cleaned_dump_path = _clean(dump_request_path or "")
     command = _start_cli_command(
         "translate",
         *resolve_process_input_files(config),
-        errors=validate_process_gui_config(config),
+        errors=validate_process_gui_config(config, require_api_key=not cleaned_dump_path),
         python_executable=python_executable,
         script_path=script_path,
     )
@@ -704,8 +721,9 @@ def build_process_command(
     scope = _clean(config.translation_scope).lower() or translate_task.DEFAULT_TRANSLATION_SCOPE
     if scope != translate_task.DEFAULT_TRANSLATION_SCOPE:
         command.extend(["--translation-scope", scope])
-    if config.warnings_report:
+    if config.warnings_report and not cleaned_dump_path:
         command.append("--warnings-report")
+    _append_opt(command, "--dump-request", cleaned_dump_path)
     return command
 
 
@@ -1019,6 +1037,7 @@ class BaseToolTab(ttk.Frame):
         buttons = ttk.Frame(form)
         buttons.grid(row=row, column=0, columnspan=3, sticky="ew")
         buttons.columnconfigure(0, weight=1)
+        self._build_extra_buttons(buttons)
         self.run_button = ttk.Button(buttons, text="Run", command=self._start_run)
         self.run_button.grid(row=0, column=1, sticky="e")
         self.stop_button = ttk.Button(buttons, text="Stop", command=self._stop_run, state="disabled")
@@ -1045,6 +1064,9 @@ class BaseToolTab(ttk.Frame):
 
     def _build_tool_specific_fields(self, parent: ttk.Frame, start_row: int) -> int:
         return start_row
+
+    def _build_extra_buttons(self, buttons: ttk.Frame) -> None:
+        return None
 
     def _build_input_row(self, parent: ttk.Frame, row: int) -> int:
         self._add_entry_row(parent, row=row, label=self.input_label, variable=self.input_file_var, browse_command=self._browse_input_file)
@@ -1298,6 +1320,7 @@ class ProcessToolTab(BaseToolTab):
         self._selected_input_files_display = ""
         self.input_files_button: ttk.Button | None = None
         self.input_folder_button: ttk.Button | None = None
+        self.debug_request_button: ttk.Button | None = None
         super().__init__(
             app,
             notebook,
@@ -1389,6 +1412,46 @@ class ProcessToolTab(BaseToolTab):
             translation_scope=self.translation_scope_var.get(),
             warnings_report=self.warnings_report_var.get(),
         )
+
+    def _build_extra_buttons(self, buttons: ttk.Frame) -> None:
+        self.debug_request_button = ttk.Button(
+            buttons,
+            text="Save debug request...",
+            command=self._save_debug_request,
+        )
+        self.debug_request_button.grid(row=0, column=0, sticky="w")
+
+    def set_running(self, active: bool, any_process_running: bool) -> None:
+        super().set_running(active=active, any_process_running=any_process_running)
+        if self.debug_request_button is not None:
+            self.debug_request_button.configure(state="disabled" if any_process_running else "normal")
+
+    def _save_debug_request(self) -> None:
+        config = self.build_config()
+        errors = validate_process_gui_config(config, require_api_key=False)
+        if errors:
+            messagebox.showerror("Invalid settings", "\n".join(errors))
+            return
+        selected = filedialog.asksaveasfilename(
+            title="Save prepared HTTP request JSON",
+            defaultextension=".json",
+            initialfile=build_default_debug_request_filename(config),
+            filetypes=JSON_FILETYPES,
+        )
+        if not selected:
+            return
+        try:
+            command = build_process_command(config, dump_request_path=selected)
+        except ValueError as exc:
+            messagebox.showerror("Invalid settings", str(exc))
+            return
+        env = build_script_env(
+            "",
+            provider=self.provider_var.get(),
+            gemini_backend=self.gemini_backend_var.get(),
+            google_cloud_location=self.google_cloud_location_var.get(),
+        )
+        self.app.start_run(self, command=command, env=env)
 
     def build_command(self) -> list[str]:
         return build_process_command(self.build_config())
@@ -1962,18 +2025,24 @@ class ProcessGuiApp(ttk.Frame):
             self.active_log_handle.write(text)
             self.active_log_handle.flush()
 
-    def start_run(self, tab: BaseToolTab) -> None:
+    def start_run(
+        self,
+        tab: BaseToolTab,
+        *,
+        command: list[str] | None = None,
+        env: dict[str, str] | None = None,
+    ) -> None:
         if self.process is not None and self.process.poll() is None:
             if self.active_tool_key != tab.tool_key:
                 messagebox.showinfo("Busy", "Another script is already running. Stop it before starting a new one.")
             return
         try:
-            command = tab.build_command()
+            resolved_command = list(command) if command is not None else tab.build_command()
         except ValueError as exc:
             messagebox.showerror("Invalid settings", str(exc))
             return
 
-        env = tab.build_env()
+        resolved_env = dict(env) if env is not None else tab.build_env()
         self.active_tool_key = tab.tool_key
         log_path = log_error = None
         try:
@@ -1987,12 +2056,12 @@ class ProcessGuiApp(ttk.Frame):
             self._append_tool_output(tab.tool_key, f"Log file: {log_path}\n")
         elif log_error:
             self._append_tool_output(tab.tool_key, f"Warning: could not open log file: {log_error}\n")
-        self._append_tool_output(tab.tool_key, f"$ {subprocess.list2cmdline(command)}\n")
-        if desc := describe_provider_environment(tab.provider_var.get() if tab.supports_provider_controls else "", env):
+        self._append_tool_output(tab.tool_key, f"$ {subprocess.list2cmdline(resolved_command)}\n")
+        if desc := describe_provider_environment(tab.provider_var.get() if tab.supports_provider_controls else "", resolved_env):
             self._append_tool_output(tab.tool_key, f"{desc}\n")
         self._append_tool_output(tab.tool_key, f"Starting {tab.script_name}...\n\n")
 
-        threading.Thread(target=self._run_process, args=(tab.tool_key, command, env), daemon=True).start()
+        threading.Thread(target=self._run_process, args=(tab.tool_key, resolved_command, resolved_env), daemon=True).start()
 
     def stop_run(self, tab: BaseToolTab | None = None) -> None:
         if self.process is None or self.process.poll() is not None:

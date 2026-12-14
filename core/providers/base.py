@@ -48,3 +48,13 @@ class TranslationProvider(Protocol):
         config: Any,
     ) -> Any:
         ...
+
+    def capture_http_request(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: Any,
+        flex_mode: bool = False,
+    ) -> dict[str, Any]:
+        ...

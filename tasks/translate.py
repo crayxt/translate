@@ -81,8 +81,15 @@ from core.runtime import (
     resolve_runtime_limits,
 )
 from core.translation_checks import form_issue, translation_issue
-from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, with_vocabulary
-from core.task_batches import BatchRetry, Messages, build_fixed_batches, retry_missing, run_model_batches
+from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, scope_messages, with_vocabulary
+from core.task_batches import (
+    BatchRetry,
+    Messages,
+    build_fixed_batches,
+    build_indexed_batch_map,
+    retry_missing,
+    run_model_batches,
+)
 from core.task_runtime import (
     build_provider_generation_config,
     build_task_runtime_context,
@@ -391,6 +398,7 @@ class TranslationRunConfig:
     flex_mode: bool
     warnings_report: bool
     seed: int | None = None
+    dump_request: str | None = None
 
 
 @dataclass
@@ -461,6 +469,11 @@ def configure_parser(parser: argparse.ArgumentParser) -> argparse.ArgumentParser
         action="store_true",
         help="Write a separate JSON sidecar with per-message translation warnings and ambiguities.",
     )
+    parser.add_argument(
+        "--dump-request",
+        default=None,
+        help="Save the prepared HTTP API request(s) (without API key) to this JSON file instead of calling the API.",
+    )
     return parser
 
 
@@ -496,6 +509,7 @@ def config_from_args(args: argparse.Namespace) -> TranslationRunConfig:
         translation_scope=translation_scope,
         flex_mode=args.flex_mode,
         warnings_report=args.warnings_report,
+        dump_request=getattr(args, "dump_request", None),
     )
 
 
@@ -992,6 +1006,73 @@ async def run_translation_batches(
     return translated_count, touched_output_paths
 
 
+def dump_translation_requests(
+    *,
+    dump_path: str,
+    provider: TranslationProvider,
+    model: str,
+    translation_config: Any,
+    flex_mode: bool,
+    all_batches: List[List[TranslationQueueItem]],
+    total: int,
+    source_lang: str,
+    target_lang: str,
+    translation_scope: str,
+    project_rules: str | None,
+    scoped_vocabulary_entries: List[ScopedVocabularyEntry],
+) -> str:
+    """Capture and save prepared HTTP API requests for all translation batches without sending them."""
+    batch_count = len(all_batches)
+    captured_requests: List[Dict[str, Any]] = []
+    for batch_index, batch in enumerate(all_batches):
+        messages = scope_messages(
+            build_indexed_batch_map(batch, lambda item: build_prompt_message_payload(item.entry)),
+            scoped_vocabulary_entries,
+        )
+        contents = build_translation_request_contents(
+            messages,
+            source_lang,
+            target_lang,
+            project_rules,
+            provider=provider,
+            force_non_empty=False,
+        )
+        http_request = provider.capture_http_request(
+            model=model,
+            contents=contents,
+            config=translation_config,
+            flex_mode=flex_mode,
+        )
+        captured_requests.append(
+            {
+                "batch_index": batch_index + 1,
+                "batch_count": batch_count,
+                "message_count": len(batch),
+                **http_request,
+            }
+        )
+
+    out_path = os.path.abspath(dump_path)
+    parent_dir = os.path.dirname(out_path)
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
+
+    payload: Dict[str, Any] = {
+        "task": "translate",
+        "provider": provider.name,
+        "model": model,
+        "source_lang": source_lang,
+        "target_lang": target_lang,
+        "translation_scope": translation_scope,
+        "total_messages": total,
+        "total_batches": batch_count,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "requests": captured_requests,
+    }
+    write_json_report(out_path, payload)
+    return out_path
+
+
 def run_translation(config: TranslationRunConfig) -> None:
     """Execute a full translation run from normalized runtime config."""
     try:
@@ -1001,6 +1082,7 @@ def run_translation(config: TranslationRunConfig) -> None:
     except ValueError as exc:
         raise CliError(str(exc)) from exc
 
+    dump_request_path = str(config.dump_request or "").strip() or None
     runtime_context = build_task_runtime_context(
         provider_name=config.provider,
         target_lang=config.target_lang,
@@ -1009,6 +1091,7 @@ def run_translation(config: TranslationRunConfig) -> None:
         explicit_glossary_path=config.glossary,
         explicit_rules_path=config.rules,
         inline_rules=config.rules_str,
+        create_client=dump_request_path is None,
     )
     provider = runtime_context.provider
     client = runtime_context.client
@@ -1058,6 +1141,25 @@ def run_translation(config: TranslationRunConfig) -> None:
     )
     all_batches = build_batches(work_items, parallel_requests, batch_size)
     print(f"Total batches: {len(all_batches)}")
+    if dump_request_path is not None:
+        saved_dump_path = dump_translation_requests(
+            dump_path=dump_request_path,
+            provider=provider,
+            model=config.model,
+            translation_config=translation_config,
+            flex_mode=config.flex_mode,
+            all_batches=all_batches,
+            total=total,
+            source_lang=config.source_lang,
+            target_lang=config.target_lang,
+            translation_scope=config.translation_scope,
+            project_rules=resource_context.project_rules,
+            scoped_vocabulary_entries=scoped_vocabulary_entries,
+        )
+        print(f"\nSaved prepared HTTP request(s) (without API key) to: {saved_dump_path}")
+        print("No API requests were sent and no translation files were modified.")
+        return
+
     work_output_paths = {item.job.output_path for item in work_items}
     warning_items_by_output_path: Dict[str, List[Dict[str, Any]]] | None = (
         {job.output_path: [] for job in file_jobs if job.output_path in work_output_paths}

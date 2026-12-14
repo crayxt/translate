@@ -4,9 +4,11 @@ import asyncio
 import json
 from typing import Any, Dict
 
+import httpx
 from openai import OpenAI
 
 from core.entries import json_load_maybe
+from core.http_debug import DUMMY_API_KEY, HttpCaptureTransport, capture_httpx_request
 from core.providers.openai_base import OpenAIBaseProvider, OpenAICompatibleResponse
 
 
@@ -66,6 +68,30 @@ class DeepSeekTranslationProvider(OpenAIBaseProvider):
             config["system_instruction_text"] = system_instruction.strip()
         return config
 
+    def _build_request_kwargs(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: dict[str, Any] | None,
+    ) -> Dict[str, Any]:
+        messages = []
+        effective_config = dict(config) if config else {}
+
+        system_instr = effective_config.pop("system_instruction_text", None)
+        if system_instr:
+            messages.append({"role": "system", "content": system_instr})
+
+        messages.append({"role": "user", "content": str(contents)})
+
+        request_kwargs: Dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+        }
+        if effective_config:
+            request_kwargs.update(effective_config)
+        return request_kwargs
+
     async def generate_with_retry(
         self,
         *,
@@ -76,21 +102,11 @@ class DeepSeekTranslationProvider(OpenAIBaseProvider):
         max_attempts: int,
         config: dict[str, Any] | None,
     ) -> OpenAICompatibleResponse:
-        messages = []
-        effective_config = dict(config) if config else {}
-        
-        system_instr = effective_config.pop("system_instruction_text", None)
-        if system_instr:
-            messages.append({"role": "system", "content": system_instr})
-            
-        messages.append({"role": "user", "content": str(contents)})
-
-        request_kwargs: Dict[str, Any] = {
-            "model": model,
-            "messages": messages,
-        }
-        if effective_config:
-            request_kwargs.update(effective_config)
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
 
         def parse_output(response: Any) -> OpenAICompatibleResponse:
             text = response.choices[0].message.content or ""
@@ -105,3 +121,32 @@ class DeepSeekTranslationProvider(OpenAIBaseProvider):
             max_attempts=max_attempts,
             parse_output_fn=parse_output,
         )
+
+    def capture_http_request(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: dict[str, Any] | None,
+        flex_mode: bool = False,
+    ) -> dict[str, Any]:
+        _ = flex_mode
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
+        timeout = self._read_timeout_seconds()
+        transport = HttpCaptureTransport()
+        with httpx.Client(transport=transport) as http_client:
+            client = OpenAI(
+                api_key=DUMMY_API_KEY,
+                base_url=self.default_base_url,
+                timeout=timeout,
+                max_retries=0,
+                http_client=http_client,
+            )
+            return capture_httpx_request(
+                lambda: client.chat.completions.create(**request_kwargs),
+                transport,
+            )

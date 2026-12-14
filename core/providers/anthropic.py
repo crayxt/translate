@@ -7,8 +7,11 @@ import os
 from dataclasses import dataclass
 from typing import Any, Dict
 
+import httpx
+
 from core.cli_errors import CliError
 from core.entries import json_load_maybe
+from core.http_debug import DUMMY_API_KEY, HttpCaptureTransport, capture_httpx_request
 
 
 def _import_anthropic_sdk() -> Any:
@@ -266,6 +269,21 @@ class AnthropicTranslationProvider:
             parsed = json_load_maybe(text)
         return AnthropicProviderResponse(parsed=parsed, text=text)
 
+    def _build_request_kwargs(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: dict[str, Any] | None,
+    ) -> Dict[str, Any]:
+        request_kwargs: Dict[str, Any] = {
+            "model": model,
+            "messages": contents,
+        }
+        if config:
+            request_kwargs.update(config)
+        return request_kwargs
+
     async def generate_with_retry(
         self,
         *,
@@ -276,12 +294,11 @@ class AnthropicTranslationProvider:
         max_attempts: int,
         config: dict[str, Any] | None,
     ) -> AnthropicProviderResponse:
-        request_kwargs: Dict[str, Any] = {
-            "model": model,
-            "messages": contents,
-        }
-        if config:
-            request_kwargs.update(config)
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
 
         for attempt in range(1, max_attempts + 1):
             try:
@@ -297,3 +314,34 @@ class AnthropicTranslationProvider:
                 wait_time = 2 ** attempt
                 print(f"Retrying [{batch_label}] in {wait_time}s...")
                 await asyncio.sleep(wait_time)
+
+    def capture_http_request(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: dict[str, Any] | None,
+        flex_mode: bool = False,
+    ) -> dict[str, Any]:
+        _ = flex_mode
+        Anthropic = _import_anthropic_sdk()
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
+        base_url = str(os.getenv(self.base_url_env, "")).strip() or None
+        timeout = self._read_timeout_seconds()
+        transport = HttpCaptureTransport()
+        with httpx.Client(transport=transport) as http_client:
+            client = Anthropic(
+                api_key=DUMMY_API_KEY,
+                base_url=base_url,
+                timeout=timeout,
+                max_retries=0,
+                http_client=http_client,
+            )
+            return capture_httpx_request(
+                lambda: client.messages.create(**request_kwargs),
+                transport,
+            )
