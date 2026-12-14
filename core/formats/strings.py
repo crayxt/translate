@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import ast
 import re
-from typing import Any, Callable, List, Tuple
+from typing import Any, List, Tuple
 
 from core.entries import is_non_empty_text, plural_key_sort_key
-from core.formats.base import EntryStatus, FileKind, UnifiedEntry, build_output_path, wrap_legacy_entries
+from core.formats.base import EntryStatus, FileKind, SaveFile, UnifiedEntry, build_output_path, wrap_legacy_entries
 
 STRINGS_LINE_RE = re.compile(
     r'^(?P<indent>\s*)"(?P<key>(?:\\.|[^"\\])*)"\s*=\s*"(?P<value>(?:\\.|[^"\\])*)"\s*;\s*$'
@@ -150,7 +150,7 @@ def _entry_status_from_legacy(entry: Any) -> EntryStatus:
     return EntryStatus.TRANSLATED if entry.translated() else EntryStatus.UNTRANSLATED
 
 
-def load_strings(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], str]:
+def load_strings(file_path: str) -> Tuple[list[UnifiedEntry], SaveFile, str]:
     print(f"Processing STRINGS file: {file_path}")
     encoding = _detect_text_encoding(file_path)
     with open(file_path, "r", encoding=encoding) as handle:
@@ -227,9 +227,9 @@ def load_strings(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None]
     entries = wrap_legacy_entries(legacy_entries, FileKind.STRINGS, _entry_status_from_legacy, plural_key_sort_key)
     output_path = build_output_path(file_path, FileKind.STRINGS)
 
-    def save_strings() -> None:
+    def save_strings(destination: str = output_path) -> None:
         for entry in entries:
             entry.commit()
-        _write_text_with_encoding_fallback(output_path, "".join(lines), encoding, newline="")
+        _write_text_with_encoding_fallback(destination, "".join(lines), encoding, newline="")
 
     return entries, save_strings, output_path

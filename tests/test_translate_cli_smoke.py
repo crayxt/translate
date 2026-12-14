@@ -13,6 +13,8 @@ class TranslateCliSmokeTests(unittest.TestCase):
         self.assertEqual(mocked_main.call_args.args[0].command, "translate")
         self.assertEqual(mocked_main.call_args.args[0].files, ["input.po"])
         self.assertEqual(mocked_main.call_args.args[0].target_lang, "fr")
+        self.assertEqual(mocked_main.call_args.args[0].batch_size, 75)
+        self.assertEqual(mocked_main.call_args.args[0].parallel_requests, 4)
 
     def test_translate_subcommand_reports_invalid_provider_as_error(self):
         with self.assertRaises(SystemExit) as raised:
@@ -20,7 +22,7 @@ class TranslateCliSmokeTests(unittest.TestCase):
 
         self.assertEqual(
             str(raised.exception),
-            "ERROR: Unsupported provider: 'nope'. Supported providers: anthropic, gemini, openai",
+            "ERROR: Unsupported provider: 'nope'. Supported providers: anthropic, deepseek, gemini, openai",
         )
 
     def test_translate_subcommand_reports_missing_input_file_as_error(self):

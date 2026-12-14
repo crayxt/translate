@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import asyncio
 import inspect
-from typing import Any, Awaitable, Callable, Mapping, Sequence, TypeVar
+from dataclasses import dataclass
+from typing import Any, Awaitable, Callable, Iterable, Mapping, Sequence, TypeVar
 
+from core.message_vocabulary import Vocabulary, scope_messages
 from core.providers import TranslationProvider
 
 
@@ -40,15 +42,6 @@ def find_missing_index_keys(total_items: int, results_by_id: Mapping[str, object
     ]
 
 
-def merge_mapping_results(
-    base: Mapping[str, TValue],
-    extra: Mapping[str, TValue],
-) -> dict[str, TValue]:
-    merged = dict(base)
-    merged.update(extra)
-    return merged
-
-
 async def _maybe_await(value: TValue | Awaitable[TValue]) -> TValue:
     if inspect.isawaitable(value):
         return await value
@@ -83,74 +76,92 @@ async def run_parallel_batches(
         await _maybe_await(callback_result)
 
 
+Messages = dict[str, dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class BatchRetry:
+    messages: Messages
+    label: str = "missing-items"
+    reason: str = "missing from response"
+    accept: Callable[[int, Any], bool] | None = None
+
+
+def retry_missing(
+    batch: Sequence[TItem],
+    messages: Messages,
+    results: dict[str, TValue],
+    *,
+    complete: Callable[[TItem, TValue], bool] | None = None,
+) -> Iterable[BatchRetry]:
+    """Use the same item-specific completeness check before and after retry."""
+    def accept(index: int, value: TValue) -> bool:
+        return complete is None or complete(batch[index], value)
+
+    if complete is not None:
+        for index in range(len(batch)):
+            key = str(index)
+            if key in results and not accept(index, results[key]):
+                del results[key]
+    missing = find_missing_index_keys(len(batch), results)
+    if missing:
+        yield BatchRetry({str(i): messages[str(i)] for i in missing}, accept=accept)
+
+
 async def run_model_batches(
     *,
-    batches: Sequence[TBatch],
+    batches: Sequence[list[TItem]],
     parallel_requests: int,
     provider: TranslationProvider,
     client: Any,
     model: str,
     config: Any,
     max_attempts: int,
-    build_contents: Callable[[int, TBatch], Any],
+    build_message: Callable[[TItem], dict[str, Any]],
+    build_contents: Callable[[Messages, bool], Any],
     parse_response: Callable[[Any], TResult],
-    on_batch_completed: Callable[[int, TBatch, TResult], object | Awaitable[object]],
-    build_batch_label: Callable[[int], str],
-    find_missing_indices: Callable[[TBatch, TResult], list[int]] | None = None,
-    build_retry_contents: Callable[[int, TBatch, list[int]], Any] | None = None,
-    build_retry_label: Callable[[int], str] | None = None,
-    retry_max_attempts: int | Callable[[int], int] = 3,
-    merge_retry_result: Callable[[TResult, TResult], TResult] | None = None,
-    on_missing_indices: Callable[[int, TBatch, list[int]], object | Awaitable[object]] | None = None,
-    on_retry_error: Callable[[int, TBatch, list[int], Exception], object | Awaitable[object]] | None = None,
+    on_batch_completed: Callable[[int, list[TItem], TResult], object | Awaitable[object]],
+    label: str,
+    vocabulary: Vocabulary = None,
+    retries: Callable[[Sequence[TItem], Messages, TResult], Iterable[BatchRetry]] | None = None,
+    retry_max_attempts: int = 3,
 ) -> None:
-    if find_missing_indices is not None:
-        if build_retry_contents is None or build_retry_label is None or merge_retry_result is None:
-            raise ValueError(
-                "Retry support requires build_retry_contents, build_retry_label, and merge_retry_result."
-            )
+    """Build each batch once. Retry policies see the updated results after each yield."""
+    async def process_batch(batch_index: int, batch: list[TItem]) -> TResult:
+        batch_label = f"{label} {batch_index + 1}/{len(batches)}"
+        messages = scope_messages(build_indexed_batch_map(batch, build_message), vocabulary)
 
-    async def process_batch(batch_index: int, batch: TBatch) -> TResult:
-        response = await provider.generate_with_retry(
-            client=client,
-            model=model,
-            contents=build_contents(batch_index, batch),
-            batch_label=build_batch_label(batch_index),
-            max_attempts=max_attempts,
-            config=config,
-        )
-        result = parse_response(response)
-
-        if find_missing_indices is None:
-            return result
-
-        missing_indices = find_missing_indices(batch, result)
-        if not missing_indices:
-            return result
-
-        if on_missing_indices is not None:
-            await _maybe_await(on_missing_indices(batch_index, batch, missing_indices))
-
-        retry_attempts = (
-            retry_max_attempts(batch_index)
-            if callable(retry_max_attempts)
-            else retry_max_attempts
-        )
-        try:
-            retry_response = await provider.generate_with_retry(
+        async def generate(items: Messages, suffix: str = "") -> TResult:
+            response = await provider.generate_with_retry(
                 client=client,
                 model=model,
-                contents=build_retry_contents(batch_index, batch, missing_indices),
-                batch_label=build_retry_label(batch_index),
-                max_attempts=retry_attempts,
+                contents=build_contents(items, bool(suffix)),
+                batch_label=f"{batch_label} {suffix}" if suffix else batch_label,
+                max_attempts=retry_max_attempts if suffix else max_attempts,
                 config=config,
             )
-            retry_result = parse_response(retry_response)
-            return merge_retry_result(result, retry_result)
-        except Exception as exc:
-            if on_retry_error is not None:
-                await _maybe_await(on_retry_error(batch_index, batch, missing_indices, exc))
+            return parse_response(response)
+
+        result = await generate(messages)
+        if retries is None:
             return result
+
+        if not isinstance(result, dict):
+            raise TypeError("Selective retry requires results keyed by message ID")
+        for retry in retries(batch, messages, result):
+            print(f"  Warning [{batch_label}]: {len(retry.messages)} items {retry.reason}. Retrying them...")
+            try:
+                extra = await generate(retry.messages, retry.label)
+                if not isinstance(extra, dict):
+                    raise TypeError("Retry response must be keyed by message ID")
+            except Exception as exc:
+                print(f"  Retry failed [{batch_label} {retry.label}]: {exc}")
+                continue
+            # A model can repeat IDs outside the retry subset. Keep earlier decisions.
+            for key in retry.messages:
+                if key in extra and (retry.accept is None or retry.accept(int(key), extra[key])):
+                    result[key] = extra[key]
+        return result
 
     await run_parallel_batches(
         batches=batches,
@@ -158,13 +169,3 @@ async def run_model_batches(
         process_batch=process_batch,
         on_batch_completed=on_batch_completed,
     )
-
-
-__all__ = [
-    "build_fixed_batches",
-    "build_indexed_batch_map",
-    "find_missing_index_keys",
-    "merge_mapping_results",
-    "run_model_batches",
-    "run_parallel_batches",
-]

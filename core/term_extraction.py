@@ -405,10 +405,19 @@ def build_vocabulary_matcher(source_term: str) -> re.Pattern[str]:
     if not escaped_parts:
         return re.compile(r"$^")
 
+    # Inflect only the final word, so "user categories" matches "user category".
+    last = normalized.split()[-1]
+    if last.replace("-", "").isalpha():
+        stem = escaped_parts[-1]
+        variants = [stem + r"(?:'s|’s|s)?"]
+        if re.search(r"[bcdfghjklmnpqrstvwxyz]y$", last):
+            variants.append(stem[:-1] + "ies")
+        elif last.endswith(("s", "x", "z", "ch", "sh")):
+            variants.append(stem + "es")
+        elif last == "child":
+            variants.append("children")
+        escaped_parts[-1] = "(?:" + "|".join(variants) + ")"
     body = r"\s+".join(escaped_parts)
-    compact = normalized.replace("-", "")
-    if len(escaped_parts) == 1 and compact.isalpha():
-        body = rf"{escaped_parts[0]}(?:'s|s)?"
     return re.compile(rf"(?<!\w){body}(?!\w)", re.UNICODE)
 
 
@@ -448,9 +457,21 @@ def build_relevant_vocabulary(
 
     relevant: List[dict[str, str]] = []
     seen_keys: set[tuple[str, str, str, str]] = set()
+    # Entries are sorted longest first. Keep all senses of a phrase and
+    # any separate occurrences of its components elsewhere in the message.
+    phrases: set[tuple[int, int]] = set()
     for item in scoped_vocabulary_entries:
-        if not item.matcher.search(searchable_source):
+        first = item.matcher.search(searchable_source)
+        if not first:
             continue
+        spans = [first.span(), *(m.span() for m in item.matcher.finditer(searchable_source, first.end()))]
+        if all(
+            any(a <= start and end <= b and (a, b) != (start, end) for a, b in phrases)
+            for start, end in spans
+        ):
+            continue
+        if any(sep in item.source_term for sep in (" ", "-", "/")):
+            phrases.update(spans)
         key = (item.source_term, item.target_term, item.part_of_speech, item.context_note)
         if key in seen_keys:
             continue

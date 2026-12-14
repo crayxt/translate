@@ -4,36 +4,47 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import json
 import os
-import sys
 from dataclasses import dataclass, field
+from functools import partial
+from tempfile import TemporaryDirectory
 from typing import Any, Callable, Dict, List, Tuple
 
 from core.cli_errors import CliError
 from core.review_common import (
     build_target_script_guidance as build_shared_target_script_guidance,
-    json_load_maybe,
-    plural_key_sort_key,
+    has_reviewable_translation as has_shared_reviewable_translation,
+    get_translation_plural_forms as get_plural_texts,
+    limit_items,
+    normalize_limits as normalize_review_limits,
 )
 from core.formats import (
     EntryStatus,
     FileKind,
+    SaveFile,
     UnifiedEntry,
     build_entry_source_text,
     detect_file_kind,
     get_entry_prompt_context_and_note,
     load_paired_android_xml,
-    load_xliff,
+    load_paired_txt,
     load_po,
     load_resx,
+    load_single_file,
     load_strings,
     load_ts,
+    load_xliff,
+    pair_entries_by_context_or_index,
 )
-from core.formats.strings import _detect_text_encoding, _write_text_with_encoding_fallback
-from core.entries import normalize_model_escaped_text, tags_preserved
+from core.entries import (
+    decode_model_response, indexed_response_rows, model_text_fields,
+    TranslationResult, build_source_message_payload, check_slot, get_plural_form_count, prepare_plural_forms,
+)
+from core.translation_checks import form_issue
 from core.providers import DEFAULT_PROVIDER, DEFAULT_PROVIDER_NAME, TranslationProvider
-from core.request_contents import TaskRequestSpec, build_task_request_contents, render_text_fallback_prompt
+from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, Vocabulary
+from core.term_extraction import build_scoped_vocabulary_entries
+from core.request_contents import TaskRequestSpec, build_task_request_contents
 from core.task_cli import (
     add_glossary_argument,
     add_language_arguments,
@@ -46,25 +57,21 @@ from core.task_cli import (
     resolve_provider_model,
     run_task_main,
 )
-from core.review_flow import (
-    has_reviewable_translation as has_shared_reviewable_translation,
-    limit_items,
-    normalize_limits as normalize_review_limits,
-)
 from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
     join_instruction_sections,
+    render_instruction_section,
 )
-from core.task_batches import (
-    build_fixed_batches,
-    build_indexed_batch_map,
-    find_missing_index_keys,
-    merge_mapping_results,
-    run_model_batches,
+from core.task_batches import Messages, build_fixed_batches, retry_missing, run_model_batches
+from core.task_runtime import (
+    build_provider_generation_config,
+    build_task_runtime_context,
+    configure_utf8_stdio,
+    model_configuration,
+    print_startup_configuration,
 )
-from core.task_runtime import build_task_runtime_context, print_startup_configuration
 from core.task_issues import (
     TaskIssue,
     build_task_issue_schema,
@@ -76,18 +83,17 @@ DEFAULT_REVISION_BATCH_SIZE = DEFAULT_BATCH_SIZE
 DEFAULT_REVISION_PARALLEL = DEFAULT_PARALLEL_REQUESTS
 
 REVISION_SYSTEM_INSTRUCTION = join_instruction_sections(
-    """
-    You are revising existing software localization translations.
-
-    REVISION REQUIREMENTS:
-    - Review each item against the source text, current translation, and user instruction
-    - Keep the current translation unchanged when it already satisfies the instruction
-    - Change only entries where the instruction clearly applies and the current translation needs an update
-    - If the instruction is ambiguous or not clearly applicable to a specific item, keep that item unchanged
-    - Never return an empty updated translation
-    - Do not rewrite unrelated wording just because a different phrasing is possible
-    - Do not translate or rewrite context/note metadata
-    """,
+    "You are revising existing software localization translations.",
+    render_instruction_section(
+        "REVISION REQUIREMENTS",
+        "Review each item against the source text, current translation, and user instruction",
+        "Keep the current translation unchanged when it already satisfies the instruction",
+        "Change only entries where the instruction clearly applies and the current translation needs an update",
+        "If the instruction is ambiguous or not clearly applicable to a specific item, keep that item unchanged",
+        "Never return an empty updated translation",
+        "Do not rewrite unrelated wording just because a different phrasing is possible",
+        "Do not translate or rewrite context/note metadata",
+    ),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
 )
@@ -173,10 +179,18 @@ class ReviewBundle:
     """Loaded file state and review items for one revision run."""
     file_kind: FileKind
     entries: List[UnifiedEntry]
-    save_callback: Callable[[], None]
+    write_file: Callable[[str], None]
     generated_output_path: str
     items: List[ReviewItem]
     warnings: List[str] = field(default_factory=list)
+
+    def save_callback(self, destination: str | None = None) -> None:
+        """Replace only the requested revision file, after serialization succeeds."""
+        target = os.path.abspath(destination or self.generated_output_path)
+        with TemporaryDirectory(dir=os.path.dirname(target)) as staging:
+            temporary = os.path.join(staging, os.path.basename(target))
+            self.write_file(temporary)
+            os.replace(temporary, target)
 
 
 def build_revision_generation_config(
@@ -188,24 +202,17 @@ def build_revision_generation_config(
     seed: int | None = None,
 ) -> Any:
     """Build the provider generation config for revision batches."""
-    config_kwargs: Dict[str, Any] = {
-        "thinking_level": thinking_level,
-        "json_schema": REVISION_RESPONSE_SCHEMA,
-        "system_instruction": REVISION_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
-        "flex_mode": flex_mode,
-    }
-    if seed is not None:
-        config_kwargs["seed"] = seed
-    return provider.build_generation_config(**config_kwargs)
+    return build_provider_generation_config(
+        provider=provider,
+        thinking_level=thinking_level,
+        json_schema=REVISION_RESPONSE_SCHEMA,
+        system_instruction=REVISION_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        flex_mode=flex_mode,
+        seed=seed,
+    )
 
 
-def configure_stdio() -> None:
-    """Force UTF-8 console output when the runtime supports reconfiguration."""
-    for stream_name in ("stdout", "stderr"):
-        stream = getattr(sys, stream_name, None)
-        reconfigure = getattr(stream, "reconfigure", None)
-        if callable(reconfigure):
-            reconfigure(encoding="utf-8", errors="replace")
+configure_stdio = configure_utf8_stdio
 
 
 def build_revision_output_path(file_path: str) -> str:
@@ -238,40 +245,15 @@ def _clean(text: str | None) -> str:
 def _normalize_revision_payload(payload: Any) -> Dict[str, RevisionResult]:
     """Normalize raw revision JSON into typed per-item results."""
     results: Dict[str, RevisionResult] = {}
-    if not isinstance(payload, dict):
-        return results
-
-    items = payload.get("revisions")
-    if not isinstance(items, list):
-        return results
-
-    for item in items:
-        if not isinstance(item, dict):
+    for msg_id, item in indexed_response_rows(payload, "revisions"):
+        action = _clean(item.get("action")).lower()
+        fields = model_text_fields(item)
+        if action not in ("keep", "update") or fields is None:
             continue
-        msg_id = item.get("id")
-        action = item.get("action")
-        if msg_id is None or action is None:
+        text, plural_texts = fields
+        if action == "update" and not text.strip() and not any(form.strip() for form in plural_texts):
             continue
-
-        text = item.get("text")
-        if text is None:
-            text = ""
-        if not isinstance(text, str):
-            text = str(text)
-
-        reason = item.get("reason")
-        if reason is None:
-            reason = ""
-        if not isinstance(reason, str):
-            reason = str(reason)
-
-        plural_texts: List[str] = []
-        plural_texts_raw = item.get("plural_texts")
-        if isinstance(plural_texts_raw, list):
-            for value in plural_texts_raw:
-                if value is None:
-                    continue
-                plural_texts.append(value if isinstance(value, str) else str(value))
+        reason = str(item["reason"]) if item.get("reason") is not None else ""
 
         issues: List[TaskIssue] = []
         issues_raw = item.get("issues")
@@ -289,7 +271,7 @@ def _normalize_revision_payload(payload: Any) -> Dict[str, RevisionResult]:
                     issues.append(issue)
 
         results[str(msg_id)] = RevisionResult(
-            action=str(action).strip().lower(),
+            action=action,
             text=text,
             plural_texts=plural_texts,
             reason=reason,
@@ -301,37 +283,7 @@ def _normalize_revision_payload(payload: Any) -> Dict[str, RevisionResult]:
 
 def parse_revision_response(response_payload: Any) -> Dict[str, RevisionResult]:
     """Parse provider output into revision results keyed by item id."""
-    if isinstance(response_payload, dict):
-        return _normalize_revision_payload(response_payload)
-
-    if isinstance(response_payload, str):
-        return _normalize_revision_payload(json_load_maybe(response_payload))
-
-    parsed_payload = getattr(response_payload, "parsed", None)
-    if parsed_payload is not None:
-        return _normalize_revision_payload(parsed_payload)
-
-    text_payload = getattr(response_payload, "text", None) or ""
-    return _normalize_revision_payload(json_load_maybe(text_payload))
-
-
-def get_plural_texts(entry: UnifiedEntry) -> List[str]:
-    """Return existing plural translations in stable plural-slot order."""
-    if not entry.msgstr_plural:
-        return []
-    return [
-        str(entry.msgstr_plural[key] or "")
-        for key in sorted(entry.msgstr_plural.keys(), key=plural_key_sort_key)
-    ]
-
-
-def get_plural_form_count(entry: UnifiedEntry) -> int:
-    """Estimate how many plural slots a revised entry should fill."""
-    if not entry.msgid_plural:
-        return 0
-    if entry.msgstr_plural:
-        return len(entry.msgstr_plural)
-    return 2
+    return _normalize_revision_payload(decode_model_response(response_payload))
 
 
 def has_reviewable_translation(entry: UnifiedEntry) -> bool:
@@ -373,7 +325,9 @@ def build_revision_request_spec() -> TaskRequestSpec:
             "Review each item against the source text, current translation, and user instruction.",
         ),
         payload_lines=(
-            "The payload contains the user instruction, source language, target language, optional approved vocabulary/glossary, optional project translation rules/instructions, and an `items` map.",
+            VOCABULARY_HINTS,
+            "Plural items include `source_singular`, `source_plural`, `plural_slots`, and `current_plural_texts` in slot order.",
+            "The payload contains the user instruction, source language, target language, optional project translation rules/instructions, and an `items` map.",
         ),
         output_lines=(
             "Return only valid JSON, with no markdown or commentary.",
@@ -402,19 +356,17 @@ def build_revision_request_payload(
     source_lang: str,
     target_lang: str,
     instruction: str,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     translation_rules: str | None,
 ) -> dict[str, Any]:
     """Build the structured payload for a revision batch."""
-    return {
-        "project_type": "software_ui_revision",
-        "source_lang": source_lang,
-        "target_lang": target_lang,
-        "instruction": instruction,
-        "vocabulary": vocabulary,
-        "translation_rules": translation_rules,
-        "items": messages,
-    }
+    return build_localization_payload(
+        "software_ui_revision", messages, source_lang, target_lang,
+        instruction=instruction,
+        vocabulary=vocabulary,
+        translation_rules=translation_rules,
+        items_key="items",
+    )
 
 
 def build_revision_request_contents(
@@ -422,10 +374,10 @@ def build_revision_request_contents(
     source_lang: str,
     target_lang: str,
     instruction: str,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     translation_rules: str | None,
     *,
-    provider: TranslationProvider = DEFAULT_PROVIDER,
+    provider: TranslationProvider | None = DEFAULT_PROVIDER,
 ) -> Any:
     """Build provider-native request contents for a revision batch."""
     return build_task_request_contents(
@@ -448,33 +400,25 @@ def build_revision_prompt(
     source_lang: str,
     target_lang: str,
     instruction: str,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     translation_rules: str | None,
 ) -> str:
     """Render the plain-text fallback prompt for one revision batch."""
-    return render_text_fallback_prompt(
-        task_spec=build_revision_request_spec(),
-        payload=build_revision_request_payload(
-            messages=messages,
-            source_lang=source_lang,
-            target_lang=target_lang,
-            instruction=instruction,
-            vocabulary=vocabulary,
-            translation_rules=translation_rules,
-        ),
+    return build_revision_request_contents(
+        messages, source_lang, target_lang,
+        instruction=instruction,
+        vocabulary=vocabulary,
+        translation_rules=translation_rules,
+        provider=None,
     )
 
 
 def build_review_message_payload(item: ReviewItem) -> Dict[str, Any]:
     """Build one revision payload item from a prepared review record."""
-    payload: Dict[str, Any] = {
-        "source": item.source_text,
-        "current_translation": item.current_text,
-    }
+    payload = build_source_message_payload(item.entry) if item.plural_form_count else {"source": item.source_text}
+    payload["current_translation"] = item.current_text
     if item.current_plural_texts:
         payload["current_plural_texts"] = item.current_plural_texts
-    if item.plural_form_count:
-        payload["plural_forms"] = item.plural_form_count
     if item.context:
         payload["context"] = item.context
     if item.note:
@@ -513,43 +457,34 @@ def build_review_item(entry: UnifiedEntry) -> ReviewItem:
     )
 
 
-def _load_file_entries(file_path: str, file_kind: FileKind) -> Tuple[List[UnifiedEntry], Callable[[], None], str]:
+def _load_file_entries(file_path: str, file_kind: FileKind) -> Tuple[List[UnifiedEntry], SaveFile, str]:
     """Load one revisable file kind and return entries plus save metadata."""
-    if file_kind == FileKind.PO:
-        return load_po(file_path)
-    if file_kind == FileKind.XLIFF:
-        return load_xliff(file_path)
-    if file_kind == FileKind.TS:
-        return load_ts(file_path)
-    if file_kind == FileKind.RESX:
-        return load_resx(file_path)
-    if file_kind == FileKind.STRINGS:
-        return load_strings(file_path)
-    raise ValueError(
-        f"Unsupported single-file revision format: {file_kind.value}. "
-        "Use a paired workflow for .txt files."
-    )
+    loaders = {
+        FileKind.PO: load_po,
+        FileKind.XLIFF: load_xliff,
+        FileKind.TS: load_ts,
+        FileKind.RESX: load_resx,
+        FileKind.STRINGS: load_strings,
+    }
+    if file_kind not in loaders:
+        raise ValueError(
+            f"Unsupported single-file revision format: {file_kind.value}. "
+            "Use a paired workflow for .txt files."
+        )
+    return load_single_file(file_path, file_kind, loaders=loaders)
 
 
 def build_single_file_bundle(file_path: str, file_kind: FileKind) -> ReviewBundle:
     """Build a review bundle for formats that embed their own source text."""
-    entries, save_callback, generated_output_path = _load_file_entries(file_path, file_kind)
+    entries, write_file, _ = _load_file_entries(file_path, file_kind)
     items = [build_review_item(entry) for entry in entries if has_reviewable_translation(entry)]
     return ReviewBundle(
         file_kind=file_kind,
         entries=entries,
-        save_callback=save_callback,
-        generated_output_path=generated_output_path,
+        write_file=write_file,
+        generated_output_path=build_revision_output_path(file_path),
         items=items,
     )
-
-
-def _build_pair_key(entry: UnifiedEntry, index: int) -> str:
-    """Build a stable pairing key for source/translated entry alignment."""
-    context = _clean(entry.msgctxt)
-    if context:
-        return context
-    return f"index:{index}"
 
 
 def build_paired_bundle(
@@ -559,33 +494,20 @@ def build_paired_bundle(
 ) -> ReviewBundle:
     """Build a review bundle by pairing translated entries with a source file."""
     source_entries, _, _ = _load_file_entries(source_file, file_kind)
-    translated_entries, save_callback, generated_output_path = _load_file_entries(translated_file, file_kind)
-
-    buckets: Dict[str, List[UnifiedEntry]] = {}
-    for index, source_entry in enumerate(source_entries):
-        key = _build_pair_key(source_entry, index)
-        buckets.setdefault(key, []).append(source_entry)
+    translated_entries, write_file, _ = _load_file_entries(translated_file, file_kind)
+    pairs, warnings = pair_entries_by_context_or_index(
+        source_entries,
+        translated_entries,
+        source_file=source_file,
+        include_entry=has_reviewable_translation,
+    )
 
     items: List[ReviewItem] = []
-    warnings: List[str] = []
-    missing_pairs = 0
-
-    for index, translated_entry in enumerate(translated_entries):
-        if not has_reviewable_translation(translated_entry):
-            continue
-
-        key = _build_pair_key(translated_entry, index)
-        source_bucket = buckets.get(key) or []
-        if not source_bucket:
-            missing_pairs += 1
-            continue
-
-        source_entry = source_bucket.pop(0)
+    for source_entry, translated_entry, key in pairs:
         translated_context, translated_note = get_entry_prompt_context_and_note(translated_entry)
         source_context, source_note = get_entry_prompt_context_and_note(source_entry)
         current_plural_texts = get_plural_texts(translated_entry)
         current_text = current_plural_texts[0] if current_plural_texts else str(translated_entry.msgstr or "")
-
         items.append(
             ReviewItem(
                 entry=translated_entry,
@@ -599,16 +521,11 @@ def build_paired_bundle(
             )
         )
 
-    if missing_pairs:
-        warnings.append(
-            f"Skipped {missing_pairs} translated entries with no matching source pair in {source_file}."
-        )
-
     return ReviewBundle(
         file_kind=file_kind,
         entries=translated_entries,
-        save_callback=save_callback,
-        generated_output_path=generated_output_path,
+        write_file=write_file,
+        generated_output_path=build_revision_output_path(translated_file),
         items=items,
         warnings=warnings,
     )
@@ -616,87 +533,30 @@ def build_paired_bundle(
 
 def load_paired_txt_bundle(source_file: str, translated_file: str) -> ReviewBundle:
     """Build a paired revision bundle for line-oriented text files."""
-    source_encoding = _detect_text_encoding(source_file)
-    translated_encoding = _detect_text_encoding(translated_file)
-
-    with open(source_file, "r", encoding=source_encoding) as handle:
-        source_lines = handle.read().splitlines(keepends=True)
-    with open(translated_file, "r", encoding=translated_encoding) as handle:
-        translated_lines = handle.read().splitlines(keepends=True)
-
-    if len(source_lines) != len(translated_lines):
-        raise ValueError(
-            "Paired .txt workflow requires the source and translated files to have the same number of lines."
-        )
-
-    entries: List[UnifiedEntry] = []
-    items: List[ReviewItem] = []
-
-    for index, (source_raw, translated_raw) in enumerate(zip(source_lines, translated_lines)):
-        source_text = source_raw.rstrip("\r\n")
-        translated_text = translated_raw.rstrip("\r\n")
-        translated_line_ending = translated_raw[len(translated_text):]
-        line_number = index + 1
-
-        if not _clean(source_text):
-            status = EntryStatus.SKIPPED
-        elif _clean(translated_text):
-            status = EntryStatus.TRANSLATED
-        else:
-            status = EntryStatus.UNTRANSLATED
-
-        def commit_line(
-            entry: UnifiedEntry,
-            idx: int = index,
-            ending: str = translated_line_ending,
-        ) -> None:
-            translated_lines[idx] = f"{entry.msgstr}{ending}"
-
-        entry = UnifiedEntry(
-            file_kind=FileKind.TXT,
-            msgid=source_text,
-            msgstr=translated_text,
-            msgctxt=f"line:{line_number}",
-            flags=[],
-            obsolete=False,
-            include_in_term_extraction=bool(_clean(source_text)),
-            status=status,
-            _commit_callback=commit_line,
-        )
-        entries.append(entry)
-
-        if not has_reviewable_translation(entry):
-            continue
-
-        items.append(
-            ReviewItem(
-                entry=entry,
-                source_text=source_text,
-                current_text=translated_text,
-                current_plural_texts=[],
-                plural_form_count=0,
-                context=f"line:{line_number}",
-                note="",
-                pair_key=f"line:{line_number}",
-            )
-        )
-
     generated_output_path = build_revision_output_path(translated_file)
-
-    def save_txt() -> None:
-        for entry in entries:
-            entry.commit()
-        _write_text_with_encoding_fallback(
-            generated_output_path,
-            "".join(translated_lines),
-            translated_encoding,
-            newline="",
+    entries, save_txt, _ = load_paired_txt(
+        source_file,
+        translated_file,
+        output_path=generated_output_path,
+    )
+    items = [
+        ReviewItem(
+            entry=entry,
+            source_text=entry.msgid,
+            current_text=entry.msgstr,
+            current_plural_texts=[],
+            plural_form_count=0,
+            context=entry.msgctxt,
+            note="",
+            pair_key=entry.msgctxt,
         )
-
+        for entry in entries
+        if has_reviewable_translation(entry)
+    ]
     return ReviewBundle(
         file_kind=FileKind.TXT,
         entries=entries,
-        save_callback=save_txt,
+        write_file=save_txt,
         generated_output_path=generated_output_path,
         items=items,
     )
@@ -725,7 +585,7 @@ def load_review_bundle(
                 "--source-file is required for .xml revision runs because the translated file "
                 "does not retain the original source text."
             )
-        entries, save_callback, generated_output_path, warnings = load_paired_android_xml(
+        entries, write_file, _, warnings = load_paired_android_xml(
             source_file,
             translated_file,
         )
@@ -733,8 +593,8 @@ def load_review_bundle(
         return ReviewBundle(
             file_kind=file_kind,
             entries=entries,
-            save_callback=save_callback,
-            generated_output_path=generated_output_path,
+            write_file=write_file,
+            generated_output_path=build_revision_output_path(translated_file),
             items=items,
             warnings=warnings,
         )
@@ -757,70 +617,47 @@ def load_review_bundle(
     )
 
 
-def build_candidate_plural_forms(item: ReviewItem, result: RevisionResult) -> List[str]:
-    """Normalize and pad model-supplied plural revisions to the required slot count."""
-    usable_forms = [
-            normalize_model_escaped_text(item.source_text, text)
-        for text in result.plural_texts
-        if _clean(text)
-    ]
-    if usable_forms:
-        if len(usable_forms) >= item.plural_form_count:
-            return usable_forms[: item.plural_form_count]
-        return usable_forms + [usable_forms[-1]] * (item.plural_form_count - len(usable_forms))
-
-    if _clean(result.text):
-        repeated = normalize_model_escaped_text(item.source_text, result.text)
-        return [repeated] * item.plural_form_count
-
-    return []
-
-
 def apply_revision_to_item(item: ReviewItem, result: RevisionResult) -> bool:
-    """Apply one normalized revision result back onto its entry."""
+    """Validate the complete revision before writing any slot."""
     if result.action != "update":
         return False
 
     if item.plural_form_count:
-        candidate_forms = build_candidate_plural_forms(item, result)
-        if not candidate_forms:
+        candidate = TranslationResult(text=result.text, plural_texts=result.plural_texts)
+        # Revision must never broadcast one wording over distinct existing slots.
+        if item.plural_form_count > 1 and (
+            len(result.plural_texts) != item.plural_form_count
+            or not all(form.strip() for form in result.plural_texts)
+        ):
+            prepared, issue = {}, "plural slot alignment"
+        else:
+            prepared, issue = prepare_plural_forms(item.entry, candidate, form_issue)
+        if not issue and list(prepared.values()) == item.current_plural_texts:
             return False
-        if candidate_forms == item.current_plural_texts:
-            return False
-        singular_source = str(item.entry.msgid or "")
-        plural_source = str(item.entry.msgid_plural or singular_source)
-        for index, text in enumerate(candidate_forms):
-            reference_source = singular_source if index == 0 else plural_source
-            if not tags_preserved(reference_source, text):
-                return False
-
-        plural_keys = sorted(item.entry.msgstr_plural.keys(), key=plural_key_sort_key)
-        if not plural_keys:
-            plural_keys = list(range(item.plural_form_count))
-        for index, key in enumerate(plural_keys):
-            item.entry.msgstr_plural[key] = candidate_forms[index]
-        item.entry.msgstr = candidate_forms[0]
     else:
-        candidate = normalize_model_escaped_text(item.source_text, result.text)
-        if not _clean(candidate):
+        text, issue = check_slot((item.source_text,), result.text, form_issue)
+        if not _clean(text) or text == item.current_text:
             return False
-        if candidate == item.current_text:
-            return False
-        if not tags_preserved(str(item.entry.msgid or item.source_text or ""), candidate):
-            return False
-        item.entry.msgstr = candidate
+
+    if issue:
+        result.issues.append(TaskIssue(
+            code="revise.placeholder_attention" if "placeholder" in issue else "revise.other",
+            message=f"Update rejected. Check {issue}.",
+            severity="warning",
+            origin="deterministic",
+        ))
+        return False
+
+    if item.plural_form_count:
+        item.entry.msgstr_plural.update(prepared)
+        item.entry.msgstr = next(iter(prepared.values()))
+    else:
+        item.entry.msgstr = text
 
     if "fuzzy" not in item.entry.flags:
         item.entry.flags.append("fuzzy")
     item.entry.status = EntryStatus.FUZZY
     return True
-
-
-def move_output_file(generated_output_path: str, final_output_path: str) -> None:
-    """Move a generated revision output into its final destination when needed."""
-    if generated_output_path == final_output_path:
-        return
-    os.replace(generated_output_path, final_output_path)
 
 
 def build_final_output_path(
@@ -907,7 +744,7 @@ def configure_parser(parser: argparse.ArgumentParser) -> argparse.ArgumentParser
         rules_help="Optional translation rules file (auto: data/locales/<target-lang>/rules.md)",
         rules_str_help="Optional inline translation rules",
     )
-    parser.add_argument("--out", default=None, help="Output path (default: <input>.revised.<ext>)")
+    parser.add_argument("--out", default=None, help="Output path (default: <input>-revised.<ext>)")
     parser.add_argument("--in-place", action="store_true", help="Overwrite the translated input file")
     parser.add_argument("--dry-run", action="store_true", help="Review and report changes without writing output")
     return parser
@@ -959,6 +796,7 @@ def run_from_args(args: argparse.Namespace) -> None:
     provider = runtime_context.provider
     client = runtime_context.client
     resource_context = runtime_context.resources
+    vocabulary = build_scoped_vocabulary_entries(resource_context.glossary_text)
     revision_config = build_revision_generation_config(
         args.thinking_level,
         provider=provider,
@@ -973,17 +811,14 @@ def run_from_args(args: argparse.Namespace) -> None:
     )
 
     print_startup_configuration(
-        ("Provider", provider.name),
-        ("Model", model_name),
-        ("Flex mode", "yes" if args.flex_mode and getattr(provider, "supports_flex_mode", False) else "no"),
-        ("Thinking level", args.thinking_level or "provider default"),
-        ("Seed", args.seed if args.seed is not None else "none"),
-        ("Parallel requests", parallel_requests),
-        ("Batch size", batch_size),
-        ("Limits mode", limits_mode),
+        *model_configuration(
+            provider, model_name, flex_mode=args.flex_mode, thinking_level=args.thinking_level,
+            seed=args.seed, parallel_requests=parallel_requests, batch_size=batch_size, limits_mode=limits_mode,
+        ),
         ("Review items", len(review_items)),
         ("Source file", args.source_file or "embedded in translated file"),
         ("Glossary source", resource_context.glossary_source),
+        ("Scoped vocabulary entries", len(vocabulary)),
         ("Rules source", resource_context.rules_source or "none"),
         ("Output path", final_output_path),
         ("Dry run", "yes" if args.dry_run else "no"),
@@ -996,37 +831,18 @@ def run_from_args(args: argparse.Namespace) -> None:
     print(f"Total batches: {total_batches}")
 
     async def run_revision() -> Tuple[int, List[Tuple[ReviewItem, RevisionResult]], List[Tuple[ReviewItem, RevisionResult]]]:
-        changed_total = 0
+        unreviewed = 0
         changed_items: List[Tuple[ReviewItem, RevisionResult]] = []
         issue_items: List[Tuple[ReviewItem, RevisionResult]] = []
         completed_batches = 0
 
-        def build_contents(_batch_index: int, batch: List[ReviewItem]) -> Any:
+        def build_contents(messages: Messages, _retry: bool) -> Any:
             return build_revision_request_contents(
-                messages=build_indexed_batch_map(batch, build_review_message_payload),
+                messages=messages,
                 source_lang=args.source_lang,
                 target_lang=args.target_lang,
                 instruction=args.instruction,
-                vocabulary=resource_context.glossary_text,
-                translation_rules=resource_context.project_rules,
-                provider=provider,
-            )
-
-        def build_retry_contents(
-            _batch_index: int,
-            batch: List[ReviewItem],
-            missing_indices: List[int],
-        ) -> Any:
-            return build_revision_request_contents(
-                messages=build_indexed_batch_map(
-                    missing_indices,
-                    lambda item_index: build_review_message_payload(batch[item_index]),
-                    key_builder=lambda _retry_index, item_index: str(item_index),
-                ),
-                source_lang=args.source_lang,
-                target_lang=args.target_lang,
-                instruction=args.instruction,
-                vocabulary=resource_context.glossary_text,
+                vocabulary=None,
                 translation_rules=resource_context.project_rules,
                 provider=provider,
             )
@@ -1036,26 +852,29 @@ def run_from_args(args: argparse.Namespace) -> None:
             batch: List[ReviewItem],
             revisions: Dict[str, RevisionResult],
         ) -> None:
-            nonlocal changed_total, completed_batches
-            batch_changed = 0
+            nonlocal unreviewed, completed_batches
 
             for index, item in enumerate(batch):
                 result = revisions.get(str(index))
                 if result is None:
+                    unreviewed += 1
                     continue
+                changed = apply_revision_to_item(item, result)
                 if result.issues:
                     issue_items.append((item, result))
-                if apply_revision_to_item(item, result):
-                    batch_changed += 1
+                if changed:
                     changed_items.append((item, result))
 
-            changed_total += batch_changed
             completed_batches += 1
             percent = (completed_batches / total_batches) * 100.0
             print(
                 f"Progress: {percent:.1f}% ({completed_batches}/{total_batches} batches), "
-                f"changed so far: {changed_total}"
+                f"changed so far: {len(changed_items)}"
             )
+
+        def complete(item: ReviewItem, result: RevisionResult) -> bool:
+            # Keep decisions need no text. Plural updates are validated atomically on apply.
+            return result.action == "keep" or item.plural_form_count > 0 or bool(result.text.strip())
 
         await run_model_batches(
             batches=all_batches,
@@ -1065,40 +884,38 @@ def run_from_args(args: argparse.Namespace) -> None:
             model=model_name,
             config=revision_config,
             max_attempts=args.max_attempts,
+            build_message=build_review_message_payload,
+            vocabulary=vocabulary,
             build_contents=build_contents,
             parse_response=parse_revision_response,
             on_batch_completed=on_batch_completed,
-            build_batch_label=lambda batch_index: f"revision batch {batch_index + 1}/{total_batches}",
-            find_missing_indices=lambda batch, revisions: find_missing_index_keys(len(batch), revisions),
-            build_retry_contents=build_retry_contents,
-            build_retry_label=lambda batch_index: f"revision batch {batch_index + 1}/{total_batches} missing-items",
-            retry_max_attempts=lambda _batch_index: max(2, min(args.max_attempts, 3)),
-            merge_retry_result=merge_mapping_results,
-            on_missing_indices=lambda batch_index, _batch, missing_indices: print(
-                f"  Warning [batch {batch_index + 1}/{total_batches}]: "
-                f"{len(missing_indices)} items missing from response. Retrying them..."
-            ),
-            on_retry_error=lambda batch_index, _batch, _missing_indices, exc: print(
-                f"  Retry failed [batch {batch_index + 1}/{total_batches}]: {exc}"
-            ),
+            label="revision batch",
+            retries=partial(retry_missing, complete=complete),
+            retry_max_attempts=max(2, min(3, args.max_attempts)),
         )
 
-        return changed_total, changed_items, issue_items
+        return unreviewed, changed_items, issue_items
 
     try:
-        changed_count, changed_items, issue_items = asyncio.run(run_revision())
+        unreviewed, changed_items, issue_items = asyncio.run(run_revision())
     except RuntimeError as exc:
         raise CliError(str(exc)) from exc
 
     print("")
-    print(f"Reviewed entries: {len(review_items)}")
+    changed_count = len(changed_items)
+    print(f"Reviewed entries: {len(review_items) - unreviewed}")
+    if unreviewed:
+        print(f"Unreviewed entries: {unreviewed}")
+        print("Warning: Revision incomplete. Some entries received no valid decision after retry.")
     print(f"Changed entries: {changed_count}")
     print(f"Entries with revision issues: {len(issue_items)}")
 
     if not changed_count:
         if issue_items:
-            print("No changes were needed, but some entries reported revision issues.")
+            print("No changes applied. Review the reported issues.")
             print_issue_samples(issue_items)
+        elif unreviewed:
+            print("No changes applied.")
         else:
             print("No changes were needed.")
         return
@@ -1111,11 +928,11 @@ def run_from_args(args: argparse.Namespace) -> None:
         print("Dry run complete. No file was written.")
         return
 
-    review_bundle.save_callback()
-    move_output_file(review_bundle.generated_output_path, final_output_path)
+    review_bundle.save_callback(final_output_path)
 
     print("")
-    print("Revision complete.")
+    if not unreviewed:
+        print("Revision complete.")
     print(f"Saved file: {final_output_path}")
     print("Changed AI-reviewed entries are marked as fuzzy/unfinished for human review.")
 

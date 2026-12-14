@@ -19,7 +19,7 @@ from core.task_cli import (
 
 
 class TaskCliSmokeTests(unittest.TestCase):
-    def test_provider_argument_defaults_to_gemini_vertex_backend(self):
+    def test_provider_argument_defaults_to_gemini_studio_backend(self):
         parser = argparse.ArgumentParser()
         add_provider_arguments(
             parser,
@@ -30,7 +30,7 @@ class TaskCliSmokeTests(unittest.TestCase):
 
         args = parser.parse_args([])
 
-        self.assertEqual(args.gemini_backend, "vertex")
+        self.assertEqual(args.gemini_backend, "studio")
 
     def test_common_argument_helpers_populate_expected_fields(self):
         parser = argparse.ArgumentParser()

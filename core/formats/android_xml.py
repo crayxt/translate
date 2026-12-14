@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from typing import Callable, Dict, List, Tuple
+from typing import Dict, List, Tuple
 from xml.sax.saxutils import escape, quoteattr
 
 from core.entries import is_non_empty_text
-from core.formats.base import EntryStatus, FileKind, UnifiedEntry, build_output_path
+from core.formats.base import EntryStatus, FileKind, SaveFile, UnifiedEntry, build_output_path
 
 
 TOOLS_NAMESPACE = "http://schemas.android.com/tools"
@@ -31,7 +31,7 @@ def is_android_resources_xml(file_path: str) -> bool:
     return _strip_ns(tree.getroot().tag) == "resources"
 
 
-def load_android_xml(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], str]:
+def load_android_xml(file_path: str) -> Tuple[list[UnifiedEntry], SaveFile, str]:
     print(f"Processing Android XML file: {file_path}")
     tree = _parse_tree(file_path)
     root = tree.getroot()
@@ -103,6 +103,7 @@ def load_android_xml(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], N
                 file_kind=FileKind.ANDROID_XML,
                 msgid=source_text,
                 msgid_plural=plural_text,
+                plural_sources=source_plural_map,
                 msgstr="",
                 msgstr_plural={quantity: "" for quantity in source_plural_map.keys()},
                 msgctxt=_build_context(node),
@@ -119,11 +120,11 @@ def load_android_xml(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], N
 
     output_path = build_output_path(file_path, FileKind.ANDROID_XML)
 
-    def save_android_xml() -> None:
+    def save_android_xml(destination: str = output_path) -> None:
         _register_namespaces(namespaces)
         for entry in entries:
             entry.commit()
-        tree.write(output_path, encoding="utf-8", xml_declaration=True)
+        tree.write(destination, encoding="utf-8", xml_declaration=True)
 
     return entries, save_android_xml, output_path
 
@@ -131,7 +132,7 @@ def load_android_xml(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], N
 def load_paired_android_xml(
     source_file: str,
     translated_file: str,
-) -> Tuple[list[UnifiedEntry], Callable[[], None], str, List[str]]:
+) -> Tuple[list[UnifiedEntry], SaveFile, str, List[str]]:
     print(f"Processing paired Android XML files: source={source_file}, translated={translated_file}")
 
     source_tree = _parse_tree(source_file)
@@ -226,6 +227,7 @@ def load_paired_android_xml(
                 file_kind=FileKind.ANDROID_XML,
                 msgid=source_text,
                 msgid_plural=plural_text,
+                plural_sources=source_plural_map,
                 msgstr=_pick_plural_primary_text(current_plural_map),
                 msgstr_plural=dict(current_plural_map),
                 msgctxt=_build_context(translated_node),
@@ -255,11 +257,11 @@ def load_paired_android_xml(
 
     output_path = build_output_path(translated_file, FileKind.ANDROID_XML)
 
-    def save_android_xml() -> None:
+    def save_android_xml(destination: str = output_path) -> None:
         _register_namespaces(translated_namespaces)
         for entry in entries:
             entry.commit()
-        translated_tree.write(output_path, encoding="utf-8", xml_declaration=True)
+        translated_tree.write(destination, encoding="utf-8", xml_declaration=True)
 
     return entries, save_android_xml, output_path, warnings
 

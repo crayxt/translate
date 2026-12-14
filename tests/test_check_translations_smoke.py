@@ -365,7 +365,9 @@ class CheckTranslationsSmokeTests(unittest.TestCase):
         ]
 
         try:
-            provider = _DummyProvider()
+            provider = _DummyProvider(_DummyResponse(parsed={
+                "results": [{"id": str(i), "issues": []} for i in range(2)]
+            }))
             runtime_context = SimpleNamespace(
                 provider=provider,
                 client=object(),
@@ -410,7 +412,9 @@ class CheckTranslationsSmokeTests(unittest.TestCase):
         ]
 
         try:
-            provider = _DummyProvider()
+            provider = _DummyProvider(_DummyResponse(parsed={
+                "results": [{"id": str(i), "issues": []} for i in range(1)]
+            }))
             runtime_context = SimpleNamespace(
                 provider=provider,
                 client=object(),

@@ -3,14 +3,21 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Protocol, Tuple
 
 from core.entries import (
     PluralKey,
     TranslationResult,
     apply_translation_to_entry,
+    sanitize_model_text,
     translation_has_content,
 )
+
+
+class SaveFile(Protocol):
+    """Use the format's default output unless the caller supplies a destination."""
+
+    def __call__(self, destination: str = ...) -> None: ...
 
 
 class FileKind(str, Enum):
@@ -55,6 +62,7 @@ class UnifiedEntry:
     obsolete: bool = False
     include_in_term_extraction: bool = True
     status: EntryStatus = EntryStatus.UNTRANSLATED
+    plural_sources: Dict[PluralKey, str] = field(default_factory=dict)
     _commit_callback: Callable[["UnifiedEntry"], None] | None = field(
         default=None,
         repr=False,
@@ -140,18 +148,22 @@ def _copy_legacy_occurrences(entry: Any) -> List[Tuple[str, str]]:
     return copied
 
 
-def _translation_result_from_unified(entry: UnifiedEntry, plural_key_sort_key) -> TranslationResult:
-    plural_texts: List[str] = []
-    if entry.msgstr_plural:
-        for key in sorted(entry.msgstr_plural.keys(), key=plural_key_sort_key):
-            plural_texts.append(entry.msgstr_plural[key])
-    return TranslationResult(text=entry.msgstr, plural_texts=plural_texts)
-
-
 def _commit_unified_to_legacy(entry: UnifiedEntry, legacy_entry: Any, plural_key_sort_key) -> None:
-    result = _translation_result_from_unified(entry, plural_key_sort_key)
-    if translation_has_content(result):
-        apply_translation_to_entry(legacy_entry, result)
+    if entry.msgid_plural:
+        # These are already validated slots. Never compact or expand them during save.
+        target = legacy_entry.msgstr_plural
+        for key in sorted(entry.msgstr_plural, key=plural_key_sort_key):
+            if target.get(key) != entry.msgstr_plural[key]:
+                target[key] = entry.msgstr_plural[key]
+    elif entry.file_kind in (FileKind.RESX, FileKind.STRINGS):
+        # Paired formats store the old target in msgid. The actual source was
+        # already checked before accepting the edit, so persist the exact value.
+        if entry.msgstr and entry.msgstr != legacy_entry.msgstr:
+            legacy_entry.msgstr = sanitize_model_text(entry.msgstr)
+    else:
+        result = TranslationResult(text=entry.msgstr)
+        if translation_has_content(result):
+            apply_translation_to_entry(legacy_entry, result)
     legacy_flags = getattr(legacy_entry, "flags", None)
     if isinstance(legacy_flags, list):
         for flag in entry.flags:

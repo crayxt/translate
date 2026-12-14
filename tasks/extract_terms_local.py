@@ -13,14 +13,9 @@ from core.formats import (
     FileKind,
     UnifiedEntry,
     detect_file_kind,
-    load_android_xml,
-    load_xliff,
-    load_po,
-    load_resx,
-    load_strings,
-    load_ts,
-    load_txt,
+    load_single_file,
 )
+from core.task_runtime import write_json_report
 from core.task_cli import build_task_parser, run_task_main
 from core.term_extraction import SourceMessage, collect_source_messages, extract_terms_locally
 from core.term_handoff import build_json_payload, build_output_path, convert_json_to_po
@@ -30,25 +25,7 @@ DEFAULT_LOCAL_GLOSSARY_PATH = os.path.join("data", "glossary", "glossary.jsonl")
 
 def load_entries_for_file(file_path: str, file_kind: FileKind) -> List[UnifiedEntry]:
     """Load localization entries for any supported local-discovery source file kind."""
-    if file_kind == FileKind.ANDROID_XML:
-        entries, _, _ = load_android_xml(file_path)
-        return entries
-    if file_kind == FileKind.XLIFF:
-        entries, _, _ = load_xliff(file_path)
-        return entries
-    if file_kind == FileKind.TS:
-        entries, _, _ = load_ts(file_path)
-        return entries
-    if file_kind == FileKind.RESX:
-        entries, _, _ = load_resx(file_path)
-        return entries
-    if file_kind == FileKind.STRINGS:
-        entries, _, _ = load_strings(file_path)
-        return entries
-    if file_kind == FileKind.TXT:
-        entries, _, _ = load_txt(file_path)
-        return entries
-    entries, _, _ = load_po(file_path)
+    entries, _, _ = load_single_file(file_path, file_kind)
     return entries
 
 
@@ -264,8 +241,7 @@ def run_from_args(args: argparse.Namespace) -> None:
         include_rejected=args.include_rejected,
     )
 
-    with open(out_path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, ensure_ascii=False, indent=2)
+    write_json_report(out_path, payload)
 
     print("Local term extraction complete.")
     print(f"Saved file: {out_path}")

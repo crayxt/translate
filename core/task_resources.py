@@ -4,9 +4,10 @@ import os
 from dataclasses import dataclass, field
 from typing import List, Tuple
 
+import polib
+
 from core.resources import (
     detect_rules_source,
-    load_glossary_pairs,
     merge_project_rules,
     read_optional_text_file,
     read_optional_glossary_file,
@@ -20,6 +21,7 @@ class TaskResourceContext:
     glossary_path: str | None = None
     glossary_text: str | None = None
     glossary_source: str = "none"
+    glossary_catalog: polib.POFile | None = None
     glossary_pairs: List[Tuple[str, str]] = field(default_factory=list)
     rules_path: str | None = None
     rules_text: str | None = None
@@ -48,20 +50,19 @@ def load_task_resource_context(
             target_lang=target_lang,
             allow_directory=True,
         )
+        if load_glossary_pairs_flag and context.glossary_path:
+            context.glossary_catalog = polib.POFile()
         context.glossary_text = read_optional_glossary_file(
             context.glossary_path,
             "Glossary",
             target_lang=target_lang,
+            catalog=context.glossary_catalog,
         )
         if context.glossary_text and context.glossary_path:
             source_prefix = "dir" if os.path.isdir(context.glossary_path) else "file"
             context.glossary_source = f"{source_prefix}:{context.glossary_path}"
-        if load_glossary_pairs_flag and context.glossary_path:
-            context.glossary_pairs = load_glossary_pairs(
-                context.glossary_path,
-                "Glossary",
-                target_lang=target_lang,
-            )
+        if context.glossary_catalog is not None:
+            context.glossary_pairs = [(e.msgid, e.msgstr) for e in context.glossary_catalog]
 
     if include_rules:
         context.rules_path = resolve_resource_path(

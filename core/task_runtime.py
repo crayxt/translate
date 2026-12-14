@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable
+import json
+import sys
+from typing import Any, Callable, Dict
 
-from core.providers import TranslationProvider, get_translation_provider, validate_provider_seed
+from core.providers import DEFAULT_PROVIDER, TranslationProvider, get_translation_provider, validate_provider_seed
 from core.task_resources import TaskResourceContext, load_task_resource_context
 
 
@@ -43,11 +45,64 @@ def build_task_runtime_context(
         include_rules=include_rules,
         load_glossary_pairs_flag=load_glossary_pairs_flag,
     )
-    return TaskRuntimeContext(
-        provider=provider,
-        client=client,
-        resources=resources,
+    return TaskRuntimeContext(provider=provider, client=client, resources=resources)
+
+
+def build_provider_generation_config(
+    *,
+    provider: TranslationProvider = DEFAULT_PROVIDER,
+    thinking_level: str | None = None,
+    json_schema: dict[str, Any],
+    system_instruction: str,
+    flex_mode: bool = False,
+    seed: int | None = None,
+) -> Any:
+    """Build a provider generation config with optional seed forwarding."""
+    config_kwargs: Dict[str, Any] = {
+        "thinking_level": thinking_level,
+        "json_schema": json_schema,
+        "system_instruction": system_instruction,
+        "flex_mode": flex_mode,
+    }
+    if seed is not None:
+        config_kwargs["seed"] = seed
+    return provider.build_generation_config(**config_kwargs)
+
+
+def configure_utf8_stdio() -> None:
+    """Force UTF-8 console output when the runtime supports reconfiguration."""
+    for stream_name in ("stdout", "stderr"):
+        reconfigure = getattr(getattr(sys, stream_name, None), "reconfigure", None)
+        if callable(reconfigure):
+            reconfigure(encoding="utf-8", errors="replace")
+
+
+def model_configuration(
+    provider: TranslationProvider,
+    model: str,
+    *,
+    flex_mode: bool,
+    thinking_level: str | None,
+    seed: int | None,
+    parallel_requests: int,
+    batch_size: int,
+    limits_mode: str,
+) -> tuple[tuple[str, Any], ...]:
+    return (
+        ("Provider", provider.name),
+        ("Model", model),
+        ("Flex mode", "yes" if flex_mode and getattr(provider, "supports_flex_mode", False) else "no"),
+        ("Thinking level", thinking_level or "provider default"),
+        ("Seed", seed if seed is not None else "none"),
+        ("Parallel requests", parallel_requests),
+        ("Batch size", batch_size),
+        ("Limits mode", limits_mode),
     )
+
+
+def write_json_report(out_path: str, payload: dict[str, Any]) -> None:
+    with open(out_path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
 
 
 def print_startup_configuration(*entries: tuple[str, Any]) -> None:
@@ -59,6 +114,10 @@ def print_startup_configuration(*entries: tuple[str, Any]) -> None:
 
 __all__ = [
     "TaskRuntimeContext",
+    "build_provider_generation_config",
     "build_task_runtime_context",
+    "configure_utf8_stdio",
+    "model_configuration",
     "print_startup_configuration",
+    "write_json_report",
 ]

@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
-from typing import Callable, Iterable, List, Tuple
+from typing import Iterable, List, Tuple
 from xml.sax.saxutils import escape, quoteattr
 
 from core.entries import is_non_empty_text
-from core.formats.base import EntryStatus, FileKind, UnifiedEntry, build_output_path
+from core.formats.base import EntryStatus, FileKind, SaveFile, UnifiedEntry, build_output_path
 
 
 XLIFF_NAMESPACE = "urn:oasis:names:tc:xliff:document:1.2"
@@ -21,7 +21,7 @@ _FUZZY_STATES = frozenset(
 _UNTRANSLATED_STATES = frozenset({"needs-translation", "new", "initial"})
 
 
-def load_xliff(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], str]:
+def load_xliff(file_path: str) -> Tuple[list[UnifiedEntry], SaveFile, str]:
     print(f"Processing XLIFF file: {file_path}")
     tree = ET.parse(file_path)
     root = tree.getroot()
@@ -94,11 +94,11 @@ def load_xliff(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], 
 
     output_path = build_output_path(file_path, FileKind.XLIFF)
 
-    def save_xliff() -> None:
+    def save_xliff(destination: str = output_path) -> None:
         _register_namespaces(namespaces)
         for entry in entries:
             entry.commit()
-        tree.write(output_path, encoding="utf-8", xml_declaration=True)
+        tree.write(destination, encoding="utf-8", xml_declaration=True)
 
     return entries, save_xliff, output_path
 

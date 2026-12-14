@@ -20,6 +20,7 @@ class ReviewCommonSmokeTests(unittest.TestCase):
         )
         self.assertIn("Kazakh Cyrillic alphabet", guidance)
         self.assertIn("updated target text", guidance)
+        self.assertIn("ө, ү, ұ, қ, ң, ғ, ә, і, һ", guidance)
 
     def test_build_target_script_guidance_generic_non_kazakh(self):
         guidance = review_common.build_target_script_guidance("fr")

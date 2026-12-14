@@ -90,14 +90,16 @@ def resolve_provider_model(
     return str(getattr(provider, "default_model", "")).strip()
 
 
-def add_runtime_limit_arguments(parser: argparse.ArgumentParser) -> None:
+def add_runtime_limit_arguments(
+    parser: argparse.ArgumentParser, *, batch_size: int | None = None, parallel_requests: int | None = None,
+) -> None:
     """Register shared batching and parallelism flags."""
-    parser.add_argument("--batch-size", type=int, default=None, help=f"Batch size (default: {DEFAULT_BATCH_SIZE})")
+    parser.add_argument("--batch-size", type=int, default=batch_size, help=f"Batch size (default: {batch_size or DEFAULT_BATCH_SIZE})")
     parser.add_argument(
         "--parallel-requests",
         type=int,
-        default=None,
-        help=f"Concurrent requests (default: {DEFAULT_PARALLEL_REQUESTS})",
+        default=parallel_requests,
+        help=f"Concurrent requests (default: {parallel_requests or DEFAULT_PARALLEL_REQUESTS})",
     )
 
 

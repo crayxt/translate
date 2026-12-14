@@ -43,6 +43,14 @@ def build_task_issue_schema(
     }
 
 
+def _strict_str(value: Any, *, allow_none: bool = False) -> str | None:
+    if value is None:
+        return "" if allow_none else None
+    if not isinstance(value, str):
+        return None
+    return value.strip()
+
+
 def normalize_task_issue(
     value: Any,
     *,
@@ -59,32 +67,43 @@ def normalize_task_issue(
         code = value.get("code")
         if code is None and legacy_code_builder is not None:
             code = legacy_code_builder(value)
-        message = value.get("message")
-        if code is None or message is None:
-            return None
-        normalized_code = str(code).strip()
-        normalized_message = str(message).strip()
+        normalized_code = _strict_str(code)
+        normalized_message = _strict_str(value.get("message"))
         if not normalized_code or not normalized_message:
             return None
         if normalized_code not in allowed_codes:
             normalized_code = default_code
 
-        severity = str(value.get("severity", default_severity)).strip().lower() or default_severity
+        raw_severity = value.get("severity")
+        severity_text = _strict_str(raw_severity, allow_none=True)
+        if severity_text is None:
+            return None
+        severity = severity_text.lower() or default_severity
         if severity not in allowed_severities:
             severity = default_severity
 
-        origin = str(value.get("origin", default_origin)).strip()
+        origin = _strict_str(value.get("origin"), allow_none=True)
+        source_fragment = _strict_str(value.get("source_fragment"), allow_none=True)
+        translation_fragment = _strict_str(value.get("translation_fragment"), allow_none=True)
+        suggested_translation = _strict_str(value.get("suggested_translation"), allow_none=True)
+        if (
+            origin is None
+            or source_fragment is None
+            or translation_fragment is None
+            or suggested_translation is None
+        ):
+            return None
         return TaskIssue(
             code=normalized_code,
             message=normalized_message,
             severity=severity,
-            origin=origin,
-            source_fragment=str(value.get("source_fragment", "")).strip(),
-            translation_fragment=str(value.get("translation_fragment", "")).strip(),
-            suggested_translation=str(value.get("suggested_translation", "")).strip(),
+            origin=origin or default_origin,
+            source_fragment=source_fragment,
+            translation_fragment=translation_fragment,
+            suggested_translation=suggested_translation,
         )
 
-    normalized_message = str(value).strip()
+    normalized_message = _strict_str(value)
     if not normalized_message:
         return None
     return TaskIssue(

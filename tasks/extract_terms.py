@@ -2,7 +2,6 @@
 
 import argparse
 import asyncio
-import json
 import os
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -11,22 +10,21 @@ from typing import Any, Dict, List, Literal, Tuple
 import polib
 
 from core.cli_errors import CliError
-from core.review_common import build_target_script_guidance as build_shared_target_script_guidance
+from core.entries import decode_model_response, response_rows, sanitize_model_text
+from core.review_common import (
+    build_target_script_guidance as build_shared_target_script_guidance,
+    normalize_limits as normalize_review_limits,
+)
 from core.formats import (
     FileKind,
     PO_WRAP_WIDTH,
     UnifiedEntry,
     detect_file_kind,
-    load_android_xml,
-    load_xliff,
-    load_po,
-    load_resx,
-    load_strings,
-    load_txt,
-    load_ts,
+    load_single_file,
 )
 from core.providers import DEFAULT_PROVIDER, DEFAULT_PROVIDER_NAME, TranslationProvider
-from core.request_contents import TaskRequestSpec, build_task_request_contents, render_text_fallback_prompt
+from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, Vocabulary
+from core.request_contents import TaskRequestSpec, build_task_request_contents
 from core.task_cli import (
     add_glossary_argument,
     add_language_arguments,
@@ -37,11 +35,26 @@ from core.task_cli import (
     resolve_provider_model,
     run_task_main,
 )
-from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS, resolve_runtime_limits
+from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS
 from core.system_instructions import join_instruction_sections, render_instruction_section
-from core.task_batches import build_fixed_batches, build_indexed_batch_map, run_model_batches
-from core.task_runtime import build_task_runtime_context, print_startup_configuration
-from core.term_extraction import collect_source_messages as collect_shared_source_messages
+from core.task_batches import Messages, build_fixed_batches, run_model_batches
+from core.task_runtime import (
+    build_provider_generation_config,
+    build_task_runtime_context,
+    model_configuration,
+    print_startup_configuration,
+    write_json_report,
+)
+from core.term_extraction import (
+    ScopedVocabularyEntry,
+    build_scoped_vocabulary_entries,
+    build_vocabulary_exclusion_keys,
+    canonicalize_candidate_key,
+    collect_source_messages as collect_shared_source_messages,
+    is_distinct_all_caps_token,
+    normalize_candidate_identity_key,
+    normalize_vocabulary_match_text,
+)
 
 
 DiscoveryMode = Literal["all", "missing"]
@@ -57,7 +70,7 @@ TERM_SYSTEM_INSTRUCTION = join_instruction_sections(
         "Keep a multi-word source term only when it is a fixed concept whose meaning would change if split (e.g. `access token`, `command line`, `dark mode`)",
         "Skip generic stop words, obvious function words, and low-value noise",
         "Keep term casing and number canonical unless the source clearly requires otherwise",
-        "When vocabulary is provided, use it for consistency and do not invent conflicting alternatives",
+        "When relevant_vocabulary is provided, use it for consistency and do not invent conflicting alternatives",
     ),
 )
 
@@ -124,20 +137,21 @@ def build_term_request_spec(mode: DiscoveryMode, max_terms_per_batch: int) -> Ta
             "Inspect source UI messages and extract a comprehensive project glossary.",
             "Focus on product, domain, and UI terms that should be standardized.",
             "Also extract generic IT terminology as we are updating the glossary.",
-            "If vocabulary is provided, do not limit extraction to only missing terms.",
+            "Include both known and new terms.",
         )
     else:
         task_lines = (
-            "Inspect source UI messages and find terms that are missing from the provided project vocabulary.",
+            "Inspect source UI messages and find terms that are missing from the provided glossary hints.",
             "Focus on product, domain, and UI terms that should be standardized in a glossary.",
-            "Exclude terms already present in the vocabulary.",
+            "Exclude terms already present in relevant_vocabulary. The full glossary will be checked locally.",
         )
 
     return TaskRequestSpec(
         task_intro="Extract glossary term candidates from software localization source messages.",
         task_lines=task_lines,
         payload_lines=(
-            "The payload contains source language, target language, discovery mode, optional known vocabulary, per-batch term limit, and a `messages` map.",
+            VOCABULARY_HINTS,
+            "The payload contains source language, target language, discovery mode, per-batch term limit, and a `messages` map.",
             "Each message item may include `source`, `context`, and `note`.",
             "Inspect only the provided source UI messages.",
         ),
@@ -157,65 +171,35 @@ def build_terms_prompt(
     source_lang: str,
     target_lang: str,
     mode: DiscoveryMode,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     max_terms_per_batch: int,
 ) -> str:
     """Render the plain-text fallback prompt for one extraction batch."""
-    return render_text_fallback_prompt(
-        task_spec=build_term_request_spec(mode=mode, max_terms_per_batch=max_terms_per_batch),
-        payload=build_term_request_payload(
-            messages=messages,
-            source_lang=source_lang,
-            target_lang=target_lang,
-            mode=mode,
-            vocabulary=vocabulary,
-            max_terms_per_batch=max_terms_per_batch,
-        ),
+    return build_term_request_contents(
+        messages, source_lang, target_lang,
+        mode=mode,
+        vocabulary=vocabulary,
+        max_terms_per_batch=max_terms_per_batch,
+        provider=None,
     )
-
-
-def _json_load_maybe(text: str) -> Any:
-    """Parse raw or fenced JSON model output, returning None on failure."""
-    payload = text.strip()
-    if not payload:
-        return None
-
-    if payload.startswith("```"):
-        lines = payload.splitlines()
-        if len(lines) >= 3 and lines[-1].strip() == "```":
-            payload = "\n".join(lines[1:-1]).strip()
-
-    try:
-        return json.loads(payload)
-    except json.JSONDecodeError:
-        return None
 
 
 def parse_term_response(response_payload: Any) -> List[TermCandidate]:
     """Normalize a provider response into validated term candidates."""
-    if isinstance(response_payload, dict):
-        payload = response_payload
-    else:
-        payload = getattr(response_payload, "parsed", None)
-        if payload is None:
-            text_payload = getattr(response_payload, "text", None) or ""
-            payload = _json_load_maybe(text_payload)
-
-    if not isinstance(payload, dict):
-        return []
-
-    terms = payload.get("terms")
-    if not isinstance(terms, list):
-        return []
-
     results: List[TermCandidate] = []
-    for item in terms:
-        if not isinstance(item, dict):
+    for item in response_rows(decode_model_response(response_payload), "terms"):
+        raw_source = item.get("source_term")
+        raw_suggested = item.get("suggested_translation")
+        raw_reason = item.get("reason")
+        raw_example = item.get("example_source")
+        if not isinstance(raw_source, str) or not isinstance(raw_suggested, str) or not isinstance(raw_reason, str):
             continue
-        source_term = str(item.get("source_term", "")).strip()
-        suggested = str(item.get("suggested_translation", "")).strip()
-        reason = str(item.get("reason", "")).strip()
-        example = str(item.get("example_source", "")).strip()
+        if raw_example is not None and not isinstance(raw_example, str):
+            continue
+        source_term = sanitize_model_text(raw_source).strip()
+        suggested = sanitize_model_text(raw_suggested).strip()
+        reason = sanitize_model_text(raw_reason).strip()
+        example = sanitize_model_text(raw_example).strip() if raw_example is not None else ""
         if not source_term or not suggested or not reason:
             continue
         results.append(
@@ -231,12 +215,12 @@ def parse_term_response(response_payload: Any) -> List[TermCandidate]:
 
 
 def merge_term_candidates(candidates: List[TermCandidate]) -> List[TermCandidate]:
-    """Deduplicate extracted terms by normalized source text while keeping first-seen order."""
+    """Deduplicate extracted terms by normalized identity key while keeping first-seen order."""
     merged: Dict[str, TermCandidate] = {}
     order: List[str] = []
 
     for item in candidates:
-        key = " ".join(item.source_term.lower().split())
+        key = normalize_candidate_identity_key(item.source_term)
         if not key:
             continue
         if key not in merged:
@@ -255,6 +239,25 @@ def merge_term_candidates(candidates: List[TermCandidate]) -> List[TermCandidate
     return [merged[k] for k in order]
 
 
+def filter_missing_terms(
+    candidates: List[TermCandidate], vocabulary: List[ScopedVocabularyEntry],
+) -> List[TermCandidate]:
+    """Check the entire local glossary, including terms omitted from message hints."""
+    known = build_vocabulary_exclusion_keys([(e.source_term, e.target_term) for e in vocabulary])
+    missing = []
+    for term in candidates:
+        source = term.source_term
+        if normalize_candidate_identity_key(source) in known or canonicalize_candidate_key(source) in known:
+            continue
+        normalized = normalize_vocabulary_match_text(source)
+        if not any(
+            not is_distinct_all_caps_token(entry.source_term) and entry.matcher.fullmatch(normalized)
+            for entry in vocabulary
+        ):
+            missing.append(term)
+    return missing
+
+
 def build_term_generation_config(
     thinking_level: str | None = None,
     *,
@@ -264,15 +267,14 @@ def build_term_generation_config(
     seed: int | None = None,
 ) -> Any:
     """Build the provider generation config for glossary extraction."""
-    config_kwargs: Dict[str, Any] = {
-        "thinking_level": thinking_level,
-        "json_schema": TERM_DISCOVERY_SCHEMA,
-        "system_instruction": TERM_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
-        "flex_mode": flex_mode,
-    }
-    if seed is not None:
-        config_kwargs["seed"] = seed
-    return provider.build_generation_config(**config_kwargs)
+    return build_provider_generation_config(
+        provider=provider,
+        thinking_level=thinking_level,
+        json_schema=TERM_DISCOVERY_SCHEMA,
+        system_instruction=TERM_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        flex_mode=flex_mode,
+        seed=seed,
+    )
 
 
 def build_term_system_instruction(target_lang: str) -> str:
@@ -292,19 +294,16 @@ def build_term_request_payload(
     source_lang: str,
     target_lang: str,
     mode: DiscoveryMode,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     max_terms_per_batch: int,
 ) -> dict[str, Any]:
     """Build the structured payload sent to the glossary extractor."""
-    return {
-        "project_type": "software_ui_term_extraction",
-        "source_lang": source_lang,
-        "target_lang": target_lang,
-        "mode": mode,
-        "vocabulary": vocabulary,
-        "max_terms_per_batch": max_terms_per_batch,
-        "messages": messages,
-    }
+    return build_localization_payload(
+        "software_ui_term_extraction", messages, source_lang, target_lang,
+        mode=mode,
+        vocabulary=vocabulary,
+        max_terms_per_batch=max_terms_per_batch,
+    )
 
 
 def build_term_request_contents(
@@ -312,10 +311,10 @@ def build_term_request_contents(
     source_lang: str,
     target_lang: str,
     mode: DiscoveryMode,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     max_terms_per_batch: int,
     *,
-    provider: TranslationProvider = DEFAULT_PROVIDER,
+    provider: TranslationProvider | None = DEFAULT_PROVIDER,
 ) -> Any:
     """Build provider-native request contents for a glossary extraction batch."""
     return build_task_request_contents(
@@ -339,6 +338,7 @@ def save_terms_as_po(
     source_lang: str,
     target_lang: str,
     base_glossary_pairs: List[Tuple[str, str]] | None = None,
+    base_catalog: polib.POFile | None = None,
 ) -> None:
     """Write extracted glossary candidates to a fuzzy PO handoff file."""
     po = polib.POFile()
@@ -355,19 +355,21 @@ def save_terms_as_po(
     seen_terms: set[str] = set()
 
     def remember_key(text: str) -> str:
-        return " ".join(str(text or "").split()).lower()
+        return normalize_candidate_identity_key(text)
 
-    for source_term, target_term in base_glossary_pairs or []:
-        key = remember_key(source_term)
-        if not key or key in seen_terms:
-            continue
-        po.append(
-            polib.POEntry(
-                msgid=source_term,
-                msgstr=target_term,
-            )
-        )
-        seen_terms.add(key)
+    if base_catalog is not None:
+        po.header = base_catalog.header
+        po.metadata.update(base_catalog.metadata)
+        po.metadata["Content-Type"] = "text/plain; charset=utf-8"
+        po.metadata["Language"] = target_lang
+        po.metadata["X-Source-Language"] = source_lang
+        po.extend(base_catalog)
+        seen_terms.update(remember_key(entry.msgid) for entry in base_catalog)
+    else:
+        for source_term, target_term in dict.fromkeys(base_glossary_pairs or []):
+            if remember_key(source_term):
+                po.append(polib.POEntry(msgid=source_term, msgstr=target_term))
+                seen_terms.add(remember_key(source_term))
 
     for item in terms:
         key = remember_key(item.source_term)
@@ -395,25 +397,7 @@ def save_terms_as_po(
 
 def load_entries_for_file(file_path: str, file_kind: FileKind) -> List[UnifiedEntry]:
     """Load source entries for any format supported by model-based term extraction."""
-    if file_kind == FileKind.ANDROID_XML:
-        entries, _, _ = load_android_xml(file_path)
-        return entries
-    if file_kind == FileKind.XLIFF:
-        entries, _, _ = load_xliff(file_path)
-        return entries
-    if file_kind == FileKind.TS:
-        entries, _, _ = load_ts(file_path)
-        return entries
-    if file_kind == FileKind.RESX:
-        entries, _, _ = load_resx(file_path)
-        return entries
-    if file_kind == FileKind.STRINGS:
-        entries, _, _ = load_strings(file_path)
-        return entries
-    if file_kind == FileKind.TXT:
-        entries, _, _ = load_txt(file_path)
-        return entries
-    entries, _, _ = load_po(file_path)
+    entries, _, _ = load_single_file(file_path, file_kind)
     return entries
 
 
@@ -423,18 +407,13 @@ def normalize_limits(
     parallel_arg: int | None,
 ) -> Tuple[int, int, str]:
     """Resolve extraction batch limits, applying task defaults when omitted."""
-    if batch_size_arg is None and parallel_arg is None:
-        batch_size, parallel, _ = resolve_runtime_limits(
-            total_items=total_items,
-            batch_size_arg=DEFAULT_BATCH_SIZE,
-            parallel_arg=DEFAULT_PARALLEL_REQUESTS,
-        )
-        return batch_size, parallel, "term defaults"
-
-    return resolve_runtime_limits(
+    return normalize_review_limits(
         total_items=total_items,
         batch_size_arg=batch_size_arg,
         parallel_arg=parallel_arg,
+        default_batch_size=DEFAULT_BATCH_SIZE,
+        default_parallel=DEFAULT_PARALLEL_REQUESTS,
+        label="term",
     )
 
 
@@ -497,6 +476,7 @@ def run_from_args(args: argparse.Namespace) -> None:
     provider = runtime_context.provider
     client = runtime_context.client
     resource_context = runtime_context.resources
+    vocabulary = build_scoped_vocabulary_entries(resource_context.glossary_text)
 
     try:
         file_kind = detect_file_kind(args.file)
@@ -536,17 +516,14 @@ def run_from_args(args: argparse.Namespace) -> None:
     )
 
     print_startup_configuration(
-        ("Provider", provider.name),
-        ("Model", model_name),
-        ("Flex mode", "yes" if args.flex_mode and getattr(provider, "supports_flex_mode", False) else "no"),
-        ("Thinking level", args.thinking_level or "provider default"),
-        ("Seed", args.seed if args.seed is not None else "none"),
-        ("Parallel requests", parallel_requests),
-        ("Batch size", batch_size),
-        ("Limits mode", limits_mode),
+        *model_configuration(
+            provider, model_name, flex_mode=args.flex_mode, thinking_level=args.thinking_level,
+            seed=args.seed, parallel_requests=parallel_requests, batch_size=batch_size, limits_mode=limits_mode,
+        ),
         ("Discovery mode", args.mode),
         ("Output format", args.out_format),
         ("Glossary source", resource_context.glossary_source),
+        ("Scoped vocabulary entries", len(vocabulary)),
         ("Total source messages", total),
         ("Total batches", len(batches)),
     )
@@ -555,13 +532,13 @@ def run_from_args(args: argparse.Namespace) -> None:
         all_candidates: List[TermCandidate] = []
         completed = 0
 
-        def build_contents(_batch_index: int, batch: List[Dict[str, str]]) -> Any:
+        def build_contents(messages: Messages, _retry: bool) -> Any:
             return build_term_request_contents(
-                messages=build_indexed_batch_map(batch, lambda item: item),
+                messages=messages,
                 source_lang=args.source_lang,
                 target_lang=args.target_lang,
                 mode=args.mode,
-                vocabulary=resource_context.glossary_text,
+                vocabulary=None,
                 max_terms_per_batch=args.max_terms_per_batch,
                 provider=provider,
             )
@@ -588,10 +565,12 @@ def run_from_args(args: argparse.Namespace) -> None:
             model=model_name,
             config=term_config,
             max_attempts=args.max_attempts,
+            build_message=lambda item: item,
+            vocabulary=vocabulary,
             build_contents=build_contents,
             parse_response=parse_term_response,
             on_batch_completed=on_batch_completed,
-            build_batch_label=lambda batch_index: f"terms batch {batch_index + 1}/{len(batches)}",
+            label="terms batch",
         )
 
         return all_candidates
@@ -602,6 +581,8 @@ def run_from_args(args: argparse.Namespace) -> None:
         raise CliError(str(e)) from e
 
     merged_terms = merge_term_candidates(raw_candidates)
+    if args.mode == "missing":
+        merged_terms = filter_missing_terms(merged_terms, vocabulary)
     merged_terms.sort(key=lambda x: x.source_term.lower())
 
     payload = {
@@ -628,10 +609,10 @@ def run_from_args(args: argparse.Namespace) -> None:
             source_lang=args.source_lang,
             target_lang=args.target_lang,
             base_glossary_pairs=resource_context.glossary_pairs,
+            base_catalog=getattr(resource_context, "glossary_catalog", None) if args.mode == "missing" else None,
         )
     else:
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+        write_json_report(out_path, payload)
 
     print("\nTerm extraction complete.")
     print(f"Saved file: {out_path}")

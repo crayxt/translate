@@ -2,30 +2,37 @@
 
 import argparse
 import asyncio
-import json
 import os
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
 from core.cli_errors import CliError
 from core.review_common import (
     build_target_script_guidance as build_shared_target_script_guidance,
-    json_load_maybe,
+    has_reviewable_translation as has_shared_reviewable_translation,
+    get_translation_plural_forms,
+    limit_items,
+    normalize_limits as normalize_review_limits,
     plural_key_sort_key,
 )
-from core.entries import build_source_message_payload, tags_preserved
+from core.entries import (
+    build_source_message_payload, check_slot, decode_model_response, indexed_response_rows, plural_sources_for_slot,
+)
+from core.translation_checks import form_issue
 from core.formats import (
     FileKind,
     UnifiedEntry,
     build_entry_source_text,
     detect_file_kind,
-    load_xliff,
     load_po,
+    load_single_file,
     load_ts,
+    load_xliff,
 )
 from core.providers import DEFAULT_PROVIDER, DEFAULT_PROVIDER_NAME, TranslationProvider
-from core.request_contents import TaskRequestSpec, build_task_request_contents, render_text_fallback_prompt
+from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, Vocabulary
+from core.term_extraction import build_scoped_vocabulary_entries
+from core.request_contents import TaskRequestSpec, build_task_request_contents
 from core.task_cli import (
     add_glossary_argument,
     add_language_arguments,
@@ -38,19 +45,21 @@ from core.task_cli import (
     resolve_provider_model,
     run_task_main,
 )
-from core.review_flow import (
-    has_reviewable_translation as has_shared_reviewable_translation,
-    limit_items,
-    normalize_limits as normalize_review_limits,
-)
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
     join_instruction_sections,
+    render_instruction_section,
 )
 from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS
-from core.task_batches import build_fixed_batches, build_indexed_batch_map, run_model_batches
-from core.task_runtime import build_task_runtime_context, print_startup_configuration
+from core.task_batches import Messages, build_fixed_batches, retry_missing, run_model_batches
+from core.task_runtime import (
+    build_provider_generation_config,
+    build_task_runtime_context,
+    model_configuration,
+    print_startup_configuration,
+    write_json_report,
+)
 from core.task_issues import (
     TaskIssue,
     build_task_issue_schema,
@@ -64,15 +73,14 @@ DEFAULT_CHECK_BATCH_SIZE = DEFAULT_BATCH_SIZE
 DEFAULT_CHECK_PARALLEL = DEFAULT_PARALLEL_REQUESTS
 
 CHECK_SYSTEM_INSTRUCTION = join_instruction_sections(
-    """
-    You are a software localization QA reviewer.
-
-    QA REQUIREMENTS:
-    - Inflection and derivation are acceptable when they preserve the approved lexical choice
-    - Flag missing meaning, added meaning, mistranslation, wrong tone, or broken grammar only when they are real QA issues
-    - Ignore purely stylistic alternatives unless they violate terminology, rules, or UI constraints
-    - Prefer fewer but higher-confidence findings over speculative nitpicks
-    """,
+    "You are a software localization QA reviewer.",
+    render_instruction_section(
+        "QA REQUIREMENTS",
+        "Inflection and derivation are acceptable when they preserve the approved lexical choice",
+        "Flag missing meaning, added meaning, mistranslation, wrong tone, or broken grammar only when they are real QA issues",
+        "Ignore purely stylistic alternatives unless they violate terminology, rules, or UI constraints",
+        "Prefer fewer but higher-confidence findings over speculative nitpicks",
+    ),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
 )
@@ -163,15 +171,14 @@ def build_check_generation_config(
     seed: int | None = None,
 ) -> Any:
     """Build the provider generation config for translation QA batches."""
-    config_kwargs: Dict[str, Any] = {
-        "thinking_level": thinking_level,
-        "json_schema": CHECK_RESPONSE_SCHEMA,
-        "system_instruction": CHECK_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
-        "flex_mode": flex_mode,
-    }
-    if seed is not None:
-        config_kwargs["seed"] = seed
-    return provider.build_generation_config(**config_kwargs)
+    return build_provider_generation_config(
+        provider=provider,
+        thinking_level=thinking_level,
+        json_schema=CHECK_RESPONSE_SCHEMA,
+        system_instruction=CHECK_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        flex_mode=flex_mode,
+        seed=seed,
+    )
 
 
 def build_check_output_path(file_path: str) -> str:
@@ -182,13 +189,8 @@ def build_check_output_path(file_path: str) -> str:
 
 def load_entries_for_check(file_path: str, file_kind: FileKind) -> List[UnifiedEntry]:
     """Load translated entries for supported QA file kinds."""
-    if file_kind == FileKind.XLIFF:
-        entries, _, _ = load_xliff(file_path)
-        return entries
-    if file_kind == FileKind.TS:
-        entries, _, _ = load_ts(file_path)
-        return entries
-    entries, _, _ = load_po(file_path)
+    loaders = {FileKind.PO: load_po, FileKind.XLIFF: load_xliff, FileKind.TS: load_ts}
+    entries, _, _ = load_single_file(file_path, file_kind, loaders=loaders)
     return entries
 
 
@@ -211,17 +213,6 @@ def normalize_limits(
 def _normalize_space(text: str) -> str:
     """Collapse whitespace for stable QA comparisons."""
     return " ".join(str(text or "").split())
-
-
-def get_translation_plural_forms(entry: Any) -> List[str]:
-    """Return plural translation forms in stable plural-slot order."""
-    plural_map = getattr(entry, "msgstr_plural", None)
-    if not isinstance(plural_map, dict) or not plural_map:
-        return []
-    return [
-        str(plural_map[key] or "")
-        for key in sorted(plural_map.keys(), key=plural_key_sort_key)
-    ]
 
 
 def get_entry_translation_text(entry: Any) -> str:
@@ -261,19 +252,9 @@ def limit_review_entries(entries: List[UnifiedEntry], num_messages: int | None) 
 
 def build_target_script_guidance(target_lang: str) -> str | None:
     """Return target-script guidance tailored for QA suggested fixes."""
-    guidance = build_shared_target_script_guidance(
+    return build_shared_target_script_guidance(
         target_lang,
         update_wording=lambda: "suggested target text",
-    )
-    if guidance and "Kazakh Cyrillic alphabet" in guidance:
-        return (
-            "For Kazakh, write suggested target text in the real Kazakh Cyrillic alphabet. "
-            "Do not use Latin transliteration or lookalike letters such as o/\u00f6/u/\u00fc instead of "
-            "Kazakh Cyrillic letters like \u04e9, \u04af, \u04b1, \u049b, \u04a3, \u0493, \u04d9, \u0456, \u04bb."
-        )
-    return (
-        "When you provide target-language fragments or suggested fixes, use the real writing system "
-        "and alphabet/script of the target language, not transliteration or lookalike Latin characters."
     )
 
 
@@ -297,13 +278,15 @@ def build_check_request_spec() -> TaskRequestSpec:
             "Review each item independently against the source and current translation.",
         ),
         payload_lines=(
-            "The payload contains source language, target language, optional approved vocabulary/glossary, optional project translation rules/instructions, and a `messages` map.",
+            VOCABULARY_HINTS,
+            "The payload contains source language, target language, optional project translation rules/instructions, and a `messages` map.",
             "Each non-plural message item includes `source` and `translation`, and may also include `context` and `note`.",
             "Each plural message item includes `source_singular`, `source_plural`, `plural_forms`, `plural_slots`, `translation`, and may also include `translation_plural_forms`, `context`, and `note`.",
         ),
         output_lines=(
             "Return only valid JSON, with no markdown or commentary.",
             "Keep each result `id` exactly the same as the input key.",
+            "Return one result for every input ID.",
             "Return an empty `issues` list when the translation is acceptable.",
             "Each issue must be an object with `code`, `message`, and `severity`.",
             f"Allowed issue codes: {', '.join(CHECK_ISSUE_CODES)}.",
@@ -326,28 +309,25 @@ def build_check_request_payload(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     translation_rules: str | None,
 ) -> dict[str, Any]:
     """Build the structured payload for a QA batch."""
-    return {
-        "project_type": "software_ui_localization_qa",
-        "source_lang": source_lang,
-        "target_lang": target_lang,
-        "vocabulary": vocabulary,
-        "translation_rules": translation_rules,
-        "messages": messages,
-    }
+    return build_localization_payload(
+        "software_ui_localization_qa", messages, source_lang, target_lang,
+        vocabulary=vocabulary,
+        translation_rules=translation_rules,
+    )
 
 
 def build_check_request_contents(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     translation_rules: str | None,
     *,
-    provider: TranslationProvider = DEFAULT_PROVIDER,
+    provider: TranslationProvider | None = DEFAULT_PROVIDER,
 ) -> Any:
     """Build provider-native request contents for a QA batch."""
     return build_task_request_contents(
@@ -368,19 +348,15 @@ def build_check_prompt(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    vocabulary: str | None,
+    vocabulary: Vocabulary,
     translation_rules: str | None,
 ) -> str:
     """Render the plain-text fallback prompt for one QA batch."""
-    return render_text_fallback_prompt(
-        task_spec=build_check_request_spec(),
-        payload=build_check_request_payload(
-            messages=messages,
-            source_lang=source_lang,
-            target_lang=target_lang,
-            vocabulary=vocabulary,
-            translation_rules=translation_rules,
-        ),
+    return build_check_request_contents(
+        messages, source_lang, target_lang,
+        vocabulary=vocabulary,
+        translation_rules=translation_rules,
+        provider=None,
     )
 
 
@@ -395,86 +371,53 @@ def build_check_message_payload(entry: Any) -> Dict[str, Any]:
 
 
 def build_deterministic_issues(entry: Any) -> List[CheckIssue]:
-    """Return non-model QA issues that can be checked exactly."""
-    plural_forms = get_translation_plural_forms(entry)
-    singular_source = str(getattr(entry, "msgid", "") or "")
-    plural_source = str(getattr(entry, "msgid_plural", "") or singular_source)
-
-    if plural_forms:
-        plural_map = getattr(entry, "msgstr_plural", None)
-        if isinstance(plural_map, dict) and plural_map:
-            plural_slots = [str(key) for key in sorted(plural_map.keys(), key=plural_key_sort_key)]
-        else:
-            plural_slots = [str(index) for index in range(len(plural_forms))]
-
-        bad_slots: List[str] = []
-        source_fragment = ""
-        translation_fragment = ""
-        for index, text in enumerate(plural_forms):
-            reference_source = singular_source if index == 0 else plural_source
-            if tags_preserved(reference_source, text):
+    """Check stored translations without normalizing away formatting errors."""
+    issues = []
+    forms = getattr(entry, "msgstr_plural", None) or {}
+    slots = sorted(forms, key=plural_key_sort_key) or [None]
+    for key in slots:
+        if key is None:
+            sources = (entry.msgid,)
+            text = get_entry_translation_text(entry)
+            if not text:
                 continue
-            bad_slots.append(plural_slots[index] if index < len(plural_slots) else str(index))
-            if not source_fragment:
-                source_fragment = reference_source
-                translation_fragment = text
-
-        if bad_slots:
-            return [
-                CheckIssue(
-                    code="check.tag",
-                    message=f"Tags are not preserved in plural translation slot(s): {', '.join(bad_slots)}.",
-                    severity="error",
-                    origin="deterministic",
-                    source_fragment=source_fragment,
-                    translation_fragment=translation_fragment,
-                )
-            ]
-        return []
-
-    translation = get_entry_translation_text(entry)
-    if not translation or tags_preserved(singular_source, translation):
-        return []
-    return [
-        CheckIssue(
-            code="check.tag",
-            message="Tags are not preserved in the translation.",
+        else:
+            sources = plural_sources_for_slot(entry, key, len(slots))
+            text = forms[key] or ""
+        _, issue = check_slot(sources, text, form_issue, normalize=False)
+        if not text.strip():
+            issue = "empty translation"
+        if not issue:
+            continue
+        if issue == "tags":
+            code = "check.tag"
+        elif "placeholder" in issue:
+            code = "check.placeholder"
+        elif issue == "mnemonic markers":
+            code = "check.accelerator"
+        elif issue == "empty translation" and key is not None:
+            code = "check.plural"
+        else:
+            code = "check.other"
+        location = f"plural slot {key}" if key is not None else "translation"
+        issues.append(CheckIssue(
+            code=code,
+            message=f"Check {location} for {issue}.",
             severity="error",
             origin="deterministic",
-            source_fragment=singular_source,
-            translation_fragment=translation,
-        )
-    ]
+            source_fragment=sources[0],
+            translation_fragment=text,
+        ))
+    return issues
 
 
 def parse_check_response(response_payload: Any) -> Dict[str, List[CheckIssue]]:
     """Normalize a provider response into issue lists keyed by item id."""
-    if isinstance(response_payload, dict):
-        payload = response_payload
-    elif isinstance(response_payload, str):
-        payload = json_load_maybe(response_payload)
-    else:
-        payload = getattr(response_payload, "parsed", None)
-        if payload is None:
-            payload = json_load_maybe(getattr(response_payload, "text", None) or "")
-
-    if not isinstance(payload, dict):
-        return {}
-
-    results = payload.get("results")
-    if not isinstance(results, list):
-        return {}
-
     parsed: Dict[str, List[CheckIssue]] = {}
-    for item in results:
-        if not isinstance(item, dict):
-            continue
-        item_id = str(item.get("id", "")).strip()
-        if not item_id:
-            continue
+    for item_id, item in indexed_response_rows(decode_model_response(response_payload), "results"):
         raw_issues = item.get("issues")
         if not isinstance(raw_issues, list):
-            raw_issues = []
+            continue
 
         issues: List[CheckIssue] = []
         for raw_issue in raw_issues:
@@ -489,7 +432,8 @@ def parse_check_response(response_payload: Any) -> Dict[str, List[CheckIssue]]:
             )
             if issue is not None:
                 issues.append(issue)
-        parsed[item_id] = dedupe_issues(issues)
+        if len(issues) == len(raw_issues):
+            parsed[item_id] = dedupe_issues(issues)
 
     return parsed
 
@@ -569,6 +513,7 @@ def run_from_args(args: argparse.Namespace) -> None:
     provider = runtime_context.provider
     client = runtime_context.client
     resource_context = runtime_context.resources
+    vocabulary = build_scoped_vocabulary_entries(resource_context.glossary_text)
 
     entries = load_entries_for_check(args.file, file_kind)
     try:
@@ -604,15 +549,12 @@ def run_from_args(args: argparse.Namespace) -> None:
     )
 
     print_startup_configuration(
-        ("Provider", provider.name),
-        ("Model", model_name),
-        ("Flex mode", "yes" if args.flex_mode and getattr(provider, "supports_flex_mode", False) else "no"),
-        ("Thinking level", args.thinking_level or "provider default"),
-        ("Seed", args.seed if args.seed is not None else "none"),
-        ("Parallel requests", parallel_requests),
-        ("Batch size", batch_size),
-        ("Limits mode", limits_mode),
+        *model_configuration(
+            provider, model_name, flex_mode=args.flex_mode, thinking_level=args.thinking_level,
+            seed=args.seed, parallel_requests=parallel_requests, batch_size=batch_size, limits_mode=limits_mode,
+        ),
         ("Glossary source", resource_context.glossary_source),
+        ("Scoped vocabulary entries", len(vocabulary)),
         ("Rules source", resource_context.rules_source or "none"),
         ("Probe limit", args.num_messages if args.num_messages is not None else "none"),
         ("Total translated entries", total),
@@ -622,18 +564,19 @@ def run_from_args(args: argparse.Namespace) -> None:
     async def run_checks() -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
         completed = 0
+        issue_count = 0
         base_index = 0
         batch_start_indices: Dict[int, int] = {}
         for idx, batch in enumerate(all_batches):
             batch_start_indices[idx] = base_index
             base_index += len(batch)
 
-        def build_contents(_batch_index: int, batch: List[UnifiedEntry]) -> Any:
+        def build_contents(messages: Messages, _retry: bool) -> Any:
             return build_check_request_contents(
-                messages=build_indexed_batch_map(batch, build_check_message_payload),
+                messages=messages,
                 source_lang=args.source_lang,
                 target_lang=args.target_lang,
-                vocabulary=resource_context.glossary_text,
+                vocabulary=None,
                 translation_rules=resource_context.project_rules,
                 provider=provider,
             )
@@ -643,13 +586,14 @@ def run_from_args(args: argparse.Namespace) -> None:
             batch: List[UnifiedEntry],
             model_issues_by_id: Dict[str, List[CheckIssue]],
         ) -> None:
-            nonlocal completed
+            nonlocal completed, issue_count
             start_index = batch_start_indices[batch_index]
 
             for i, entry in enumerate(batch):
                 item_id = str(i)
                 issues = dedupe_issues(model_issues_by_id.get(item_id, []) + build_deterministic_issues(entry))
-                if not issues and not args.include_ok:
+                reviewed = item_id in model_issues_by_id
+                if reviewed and not issues and not args.include_ok:
                     continue
 
                 result_payload = {
@@ -659,7 +603,7 @@ def run_from_args(args: argparse.Namespace) -> None:
                     "translation": get_entry_translation_text(entry),
                     "translation_plural_forms": get_translation_plural_forms(entry),
                     "flags": list(getattr(entry, "flags", []) or []),
-                    "verdict": "issues" if issues else "ok",
+                    "verdict": ("issues" if issues else "ok") if reviewed else "unreviewed",
                     "issues": [
                         serialize_task_issue(
                             issue,
@@ -670,9 +614,9 @@ def run_from_args(args: argparse.Namespace) -> None:
                     ],
                 }
                 results.append(result_payload)
+                issue_count += len(issues)
 
             completed += 1
-            issue_count = sum(len(item["issues"]) for item in results)
             print(
                 f"Progress: completed batches {completed}/{len(all_batches)} "
                 f"(latest: {batch_index + 1}/{len(all_batches)}), "
@@ -687,10 +631,14 @@ def run_from_args(args: argparse.Namespace) -> None:
             model=model_name,
             config=config,
             max_attempts=args.max_attempts,
+            build_message=build_check_message_payload,
+            vocabulary=vocabulary,
             build_contents=build_contents,
             parse_response=parse_check_response,
             on_batch_completed=on_batch_completed,
-            build_batch_label=lambda batch_index: f"check batch {batch_index + 1}/{len(all_batches)}",
+            label="check batch",
+            retries=retry_missing,
+            retry_max_attempts=min(3, args.max_attempts),
         )
 
         results.sort(key=lambda item: int(item["entry_index"]))
@@ -701,6 +649,8 @@ def run_from_args(args: argparse.Namespace) -> None:
     except RuntimeError as e:
         raise CliError(str(e)) from e
 
+    unreviewed = sum(item["verdict"] == "unreviewed" for item in results)
+    reviewed_with_issues = sum(item["verdict"] == "issues" for item in results)
     payload = {
         "source_file": args.file,
         "output_file": out_path,
@@ -714,15 +664,18 @@ def run_from_args(args: argparse.Namespace) -> None:
         "probe_limit": args.num_messages,
         "total_entries_checked": total,
         "entries_with_issues": sum(1 for item in results if item["issues"]),
-        "clean_entries": total - sum(1 for item in results if item["issues"]),
+        "unreviewed_entries": unreviewed,
+        "model_reviewed_entries": total - unreviewed,
+        "clean_entries": total - unreviewed - reviewed_with_issues,
         "issue_count": sum(len(item["issues"]) for item in results),
         "results": results,
     }
 
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    write_json_report(out_path, payload)
 
     print("\nTranslation QA complete.")
+    if unreviewed:
+        print(f"Warning: {unreviewed} entries have no valid model review after retry.")
     print(f"Saved report: {out_path}")
     print(f"Entries with issues: {payload['entries_with_issues']} / {total}")
     print(f"Total issues: {payload['issue_count']}")

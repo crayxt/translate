@@ -5,31 +5,25 @@ from __future__ import annotations
 import argparse
 import asyncio
 from datetime import datetime, timezone
-import json
 import math
 import os
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, Iterator, List, Sequence
 
 from core.cli_errors import CliError
 from core.entries import (
     TranslationResult,
     TranslationWarning,
     TRANSLATION_WARNING_CODES,
-    apply_translation_to_entry,
+    apply_translation_to_entry as _apply_translation_to_entry,
     build_entry_source_text,
     build_prompt_message_payload,
-    build_prompt_message_payload as _build_prompt_message_payload,
     get_entry_prompt_context_and_note,
     get_plural_form_count,
     is_non_empty_text as _is_non_empty_text,
     is_plural_entry,
-    json_load_maybe as _json_load_maybe,
-    normalize_model_escaped_text as _normalize_model_escaped_text,
     parse_response,
-    plural_key_sort_key as _plural_key_sort_key,
-    translation_result_has_tag_mismatch,
     translation_has_content,
 )
 from core.formats import (
@@ -42,7 +36,6 @@ from core.formats import (
     TRANSLATION_SCOPE_CHOICES,
     TRANSLATION_SCOPE_UNFINISHED,
     TRANSLATION_SCOPE_UNTRANSLATED,
-    StringsEntryAdapter,
     TSEntryAdapter,
     UnifiedEntry,
     build_output_path,
@@ -52,16 +45,14 @@ from core.formats import (
     load_paired_android_xml,
     load_po,
     load_resx,
+    load_single_file,
     load_strings,
     load_ts,
     load_txt,
     select_work_items,
 )
 from core.formats.base import _build_unified_entry as _core_build_unified_entry
-from core.formats.strings import (
-    _detect_text_encoding,
-    _write_text_with_encoding_fallback,
-)
+from core.formats.strings import _write_text_with_encoding_fallback
 from core.resources import (
     build_language_code_candidates,
     detect_default_text_resource,
@@ -74,7 +65,7 @@ from core.resources import (
     resolve_resource_path,
 )
 from core.providers import DEFAULT_PROVIDER, DEFAULT_PROVIDER_NAME, TranslationProvider
-from core.request_contents import TaskRequestSpec, build_task_request_contents, render_text_fallback_prompt
+from core.request_contents import TaskRequestSpec, build_task_request_contents
 from core.task_cli import (
     add_glossary_argument,
     add_language_arguments,
@@ -89,8 +80,16 @@ from core.runtime import (
     MIN_ITEMS_PER_WORKER,
     resolve_runtime_limits,
 )
-from core.task_batches import build_fixed_batches, run_parallel_batches
-from core.task_runtime import build_task_runtime_context, print_startup_configuration
+from core.translation_checks import form_issue, translation_issue
+from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, with_vocabulary
+from core.task_batches import BatchRetry, Messages, build_fixed_batches, retry_missing, run_model_batches
+from core.task_runtime import (
+    build_provider_generation_config,
+    build_task_runtime_context,
+    model_configuration,
+    print_startup_configuration,
+    write_json_report,
+)
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
@@ -99,9 +98,11 @@ from core.system_instructions import (
 )
 from core.term_extraction import (
     ScopedVocabularyEntry,
-    build_relevant_vocabulary,
     build_scoped_vocabulary_entries,
 )
+
+TRANSLATE_BATCH_SIZE = 75
+TRANSLATE_PARALLEL_REQUESTS = 4
 
 TRANSLATABLE_INPUT_EXTENSIONS = frozenset(
     {
@@ -140,20 +141,24 @@ TRANSLATION_SCAN_TOOLKIT_ROOT_EXCLUDED_DIRS = frozenset(
 TRANSLATION_SCAN_TOOLKIT_ROOT_EXCLUDED_FILENAMES = frozenset({"requirements.txt"})
 TOOLKIT_PROJECT_ROOT = os.path.normcase(os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir)))
 
-build_prompt_message_payload = _build_prompt_message_payload
-
 SYSTEM_INSTRUCTION = join_instruction_sections(
-    """
-    You are a professional software localization translator.
-
-    TRANSLATION REQUIREMENTS:
-    - Preserve source meaning exactly: do not add, remove, soften, intensify, or reinterpret
-    - Follow target-language punctuation and capitalization conventions where the source uses ordinary prose
-    - Preserve intentional ALL CAPS emphasis while keeping protected literals in their original case
-    - Translate ONLY the message text, not metadata
-    """,
+    "You are a professional software localization translator.",
+    render_instruction_section(
+        "TRANSLATION REQUIREMENTS",
+        "Preserve source meaning exactly: do not add, remove, soften, intensify, or reinterpret",
+        "Follow target-language punctuation and capitalization conventions, including converting English Title Case UI labels when the target language uses sentence case",
+        "Preserve intentional ALL CAPS emphasis while keeping protected literals in their original case",
+        "Translate ONLY the message text, not metadata",
+    ),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
+    render_instruction_section(
+        "UI WORDING AND TERMINOLOGY",
+        "Identify the UI role first. Distinguish commands, labels, ongoing actions, completed states, and instructions.",
+        "Write idiomatic UI text. Restructure clauses and word order as needed while preserving intent, negation, modality, and consequences.",
+        "Keep terminology consistent across related messages when the concept is the same.",
+        "Use approved equivalents in the grammatical form the sentence requires. Prefer a matching phrase as a whole over its individual words.",
+    ),
     render_instruction_section(
         "FORMATTING",
         "Preserve line-wrapping markers and explicit line breaks. Use natural wording that fits each line where practical",
@@ -172,7 +177,6 @@ TRANSLATION_WARNING_CODE_GUIDANCE: Dict[str, str] = {
     "translate.glossary_variant_choice": "multiple approved glossary variants existed and one was chosen",
     "translate.possible_untranslated_token": "a token may have been intentionally preserved or may still need review",
     "translate.placeholder_attention": "placeholders or protected tokens required extra care",
-    "translate.tag_mismatch": "source HTML/XML tags were not preserved exactly",
     "translate.length_or_ui_fit_risk": "the translation may be too long or risky for UI fit",
 }
 
@@ -213,20 +217,7 @@ def build_translation_message_payload(
     scoped_vocabulary_entries: List[ScopedVocabularyEntry],
 ) -> Dict[str, Any]:
     """Build one translation payload item with message-scoped glossary hints."""
-    payload = build_prompt_message_payload(entry)
-    source_for_vocabulary = payload.get("source")
-    if source_for_vocabulary is None:
-        source_parts = [
-            payload.get("source_singular"),
-            payload.get("source_plural"),
-        ]
-        source_for_vocabulary = " ".join(
-            part for part in source_parts if isinstance(part, str) and part.strip()
-        )
-    relevant_vocabulary = build_relevant_vocabulary(source_for_vocabulary, scoped_vocabulary_entries)
-    if relevant_vocabulary:
-        payload["relevant_vocabulary"] = relevant_vocabulary
-    return payload
+    return with_vocabulary(build_prompt_message_payload(entry), scoped_vocabulary_entries)
 
 
 def build_translation_generation_config(
@@ -238,16 +229,13 @@ def build_translation_generation_config(
     seed: int | None = None,
 ) -> Any:
     """Build the provider generation config for translation batches."""
-    config_kwargs: Dict[str, Any] = {
-        "thinking_level": thinking_level,
-        "json_schema": TRANSLATION_RESPONSE_SCHEMA,
-        "system_instruction": SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
-        "flex_mode": flex_mode,
-    }
-    if seed is not None:
-        config_kwargs["seed"] = seed
-    return provider.build_generation_config(
-        **config_kwargs,
+    return build_provider_generation_config(
+        provider=provider,
+        thinking_level=thinking_level,
+        json_schema=TRANSLATION_RESPONSE_SCHEMA,
+        system_instruction=SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        flex_mode=flex_mode,
+        seed=seed,
     )
 
 
@@ -255,8 +243,8 @@ def build_translation_request_spec(force_non_empty: bool = False) -> TaskRequest
     """Describe the structured contract for translation batches."""
     non_empty_block = (
         (
-            "Every translation must be non-empty.",
-            "Never return empty strings. If uncertain, provide your best translation.",
+            "Every non-plural translation and every plural slot must be non-empty.",
+            "Provide your best translation for every required form, even if uncertain.",
         )
         if force_non_empty
         else ()
@@ -268,15 +256,17 @@ def build_translation_request_spec(force_non_empty: bool = False) -> TaskRequest
             "Do not merge messages.",
         ),
         payload_lines=(
-            "The payload includes source language, target language, optional approved vocabulary/glossary, optional project translation rules/instructions, and a `messages` map.",
-            "Each non-plural message includes `source` and may also include `context`, `note`, and `relevant_vocabulary`.",
-            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, and `relevant_vocabulary`.",
-            "When present, `relevant_vocabulary` is a message-scoped list of approved term translations and may contain multiple variants for the same source term.",
+            "The payload includes source language, target language, optional project translation rules/instructions, and a `messages` map.",
+            "Each non-plural message includes `source` and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
+            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
+            VOCABULARY_HINTS,
         ),
         output_lines=(
             "Return only the corrected final JSON.",
             "Keep each translation item's `id` exactly the same as the input key.",
-            "Use `plural_texts` only for plural entries when you can provide explicit forms.",
+            "For non-plural entries put the translation in `text`.",
+            "For plural entries, set `text` to an empty string and return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
+            "Translate both `source_singular` and `source_plural` consistently; put forms in `plural_texts` only, not inside `text`.",
             "Use `warnings` only when a message has a real ambiguity, unclear meaning, risky glossary choice, or another review-worthy concern.",
             "Each warning must be an object with `code`, `message`, and `severity`.",
             f"Allowed warning codes: {', '.join(TRANSLATION_WARNING_CODES)}.",
@@ -288,10 +278,10 @@ def build_translation_request_spec(force_non_empty: bool = False) -> TaskRequest
             "Use severity `info` for notable but non-risk notes, such as preserved structure or a confident glossary choice worth surfacing.",
             "Keep each warning `message` short and specific to that message.",
             "Do not add warnings for routine confident translations.",
-            "For plural entries, return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
-            "Translate both `source_singular` and `source_plural` consistently; put forms in `plural_texts` only, not inside `text`.",
-            "When `relevant_vocabulary` is present for a message, prefer those entries; use `context` and `note` to select the best match.",
-            "Before returning each item, self-check that all source HTML/XML tags are present and that paired-tag segment order is preserved (do not swap content between different tag pairs).",
+            "Use message `context` and `note` together with each hint's `part_of_speech` and `context_note` to assess `relevant_vocabulary`. If no hint fits, follow the project rules and use natural, consistent terminology.",
+            "If a message includes `retry_instruction`, satisfy that exact structural requirement while keeping the translation natural and complete.",
+            "Check each translated form for completeness, natural grammar, terminology, exact placeholder counts and positional order, edge whitespace, escapes, line breaks, mnemonics, and protected literals.",
+            "Before returning each item, self-check that all source HTML/XML tags are present, well-formed, and keep their tagged segment ownership (do not swap content between different tag pairs).",
             *non_empty_block,
         ),
     )
@@ -301,30 +291,24 @@ def build_translation_request_payload(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    vocabulary: str | None,
     translation_rules: str | None,
     force_non_empty: bool = False,
 ) -> dict[str, Any]:
     """Build the structured payload for one translation batch."""
-    return {
-        "project_type": "software_ui_localization",
-        "source_lang": source_lang,
-        "target_lang": target_lang,
-        "vocabulary": vocabulary,
-        "translation_rules": translation_rules,
-        "force_non_empty": force_non_empty,
-        "messages": messages,
-    }
+    return build_localization_payload(
+        "software_ui_localization", messages, source_lang, target_lang,
+        translation_rules=translation_rules,
+        force_non_empty=force_non_empty,
+    )
 
 
 def build_translation_request_contents(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    vocabulary: str | None,
     translation_rules: str | None,
     *,
-    provider: TranslationProvider = DEFAULT_PROVIDER,
+    provider: TranslationProvider | None = DEFAULT_PROVIDER,
     force_non_empty: bool = False,
 ) -> Any:
     """Build provider-native request contents for a translation batch."""
@@ -333,7 +317,6 @@ def build_translation_request_contents(
         messages=messages,
         source_lang=source_lang,
         target_lang=target_lang,
-        vocabulary=vocabulary,
         translation_rules=translation_rules,
         force_non_empty=force_non_empty,
     )
@@ -349,22 +332,17 @@ def build_prompt(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    vocabulary: str | None,
     translation_rules: str | None,
     force_non_empty: bool = False,
 ) -> str:
     """Render the plain-text fallback prompt for one translation batch."""
-    return render_text_fallback_prompt(
-        task_spec=build_translation_request_spec(force_non_empty=force_non_empty),
-        payload=build_translation_request_payload(
-            messages=messages,
-            source_lang=source_lang,
-            target_lang=target_lang,
-            vocabulary=vocabulary,
-            translation_rules=translation_rules,
-            force_non_empty=force_non_empty,
-        ),
+    return build_translation_request_contents(
+        messages, source_lang, target_lang,
+        translation_rules=translation_rules,
+        force_non_empty=force_non_empty,
+        provider=None,
     )
+
 
 def _entry_status_from_legacy(entry: Any) -> EntryStatus:
     """Infer unified translation status from a legacy entry adapter."""
@@ -453,7 +431,9 @@ def configure_parser(parser: argparse.ArgumentParser) -> argparse.ArgumentParser
         default_provider_name=DEFAULT_PROVIDER_NAME,
         default_model=DEFAULT_PROVIDER.default_model,
     )
-    add_runtime_limit_arguments(parser)
+    add_runtime_limit_arguments(
+        parser, batch_size=TRANSLATE_BATCH_SIZE, parallel_requests=TRANSLATE_PARALLEL_REQUESTS,
+    )
     add_glossary_argument(parser)
     add_rules_arguments(
         parser,
@@ -675,8 +655,7 @@ def write_translation_warning_report(
     }
     if source_file:
         payload["paired_source_file"] = source_file
-    with open(out_path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, ensure_ascii=False, indent=2)
+    write_json_report(out_path, payload)
     return out_path
 
 
@@ -693,17 +672,15 @@ def load_entries_for_translation(file_path: str, source_file: str | None = None)
                 )
             entries, save_callback, output_path, warnings = load_paired_android_xml(source_file, file_path)
             return file_kind, entries, save_callback, output_path, warnings
-        if file_kind == FileKind.XLIFF:
-            return file_kind, *load_xliff(file_path), []
-        if file_kind == FileKind.TS:
-            return file_kind, *load_ts(file_path), []
-        if file_kind == FileKind.RESX:
-            return file_kind, *load_resx(file_path), []
-        if file_kind == FileKind.STRINGS:
-            return file_kind, *load_strings(file_path), []
-        if file_kind == FileKind.TXT:
-            return file_kind, *load_txt(file_path), []
-        return file_kind, *load_po(file_path), []
+        loaders = {
+            FileKind.PO: load_po,
+            FileKind.XLIFF: load_xliff,
+            FileKind.TS: load_ts,
+            FileKind.RESX: load_resx,
+            FileKind.STRINGS: load_strings,
+            FileKind.TXT: load_txt,
+        }
+        return file_kind, *load_single_file(file_path, file_kind, loaders=loaders), []
     except (OSError, ET.ParseError) as exc:
         raise ValueError(f"Failed to load translation input '{file_path}': {exc}") from exc
 
@@ -717,14 +694,14 @@ def validate_translation_files(file_paths: List[str], source_file: str | None = 
     """Validate translation inputs and ensure the run uses one compatible file kind."""
     file_paths = resolve_translation_input_paths(file_paths)
     expected_kind: FileKind | None = None
-    seen_inputs: set[str] = set()
-    seen_outputs: dict[str, str] = {}
+    seen_inputs: dict[str, str] = {}
+    seen_outputs: dict[str, tuple[str, str]] = {}
 
     for file_path in file_paths:
         normalized_input = _normalize_path(file_path)
         if normalized_input in seen_inputs:
             raise ValueError(f"Duplicate input file: {file_path}")
-        seen_inputs.add(normalized_input)
+        seen_inputs[normalized_input] = file_path
 
         file_kind = detect_file_kind(file_path)
         if expected_kind is None:
@@ -734,12 +711,19 @@ def validate_translation_files(file_paths: List[str], source_file: str | None = 
 
         output_path = build_output_path(file_path, file_kind)
         normalized_output = _normalize_path(output_path)
-        conflict_input = seen_outputs.get(normalized_output)
-        if conflict_input is not None:
+        conflict = seen_outputs.get(normalized_output)
+        if conflict is not None:
             raise ValueError(
-                f"Conflicting output path '{output_path}' for inputs '{conflict_input}' and '{file_path}'."
+                f"Conflicting output path '{output_path}' for inputs '{conflict[0]}' and '{file_path}'."
             )
-        seen_outputs[normalized_output] = file_path
+        seen_outputs[normalized_output] = (file_path, output_path)
+
+    for normalized_output, (source_input, output_path) in seen_outputs.items():
+        if normalized_output in seen_inputs:
+            target_input = seen_inputs[normalized_output]
+            raise ValueError(
+                f"Output path '{output_path}' for input '{source_input}' would overwrite input file '{target_input}'."
+            )
 
     if expected_kind is None:
         raise ValueError("At least one input file is required.")
@@ -802,7 +786,18 @@ def build_translation_queue(
     return queue
 
 
-def build_tag_mismatch_warning() -> TranslationWarning:
+def apply_translation_to_entry(entry: Any, result: TranslationResult) -> bool:
+    return _apply_translation_to_entry(entry, result, check_form=form_issue)
+
+
+def build_rejection_warning(issue: str) -> TranslationWarning:
+    if issue != "tags":
+        return TranslationWarning(
+            code="translate.placeholder_attention" if "placeholder" in issue else "translate.format_mismatch",
+            message=f"Translation rejected. Check {issue}.",
+            severity="warning",
+            origin="deterministic",
+        )
     return TranslationWarning(
         code="translate.tag_mismatch",
         message="Candidate translation was rejected because source HTML/XML tags were not preserved. Translation was not applied.",
@@ -820,8 +815,8 @@ def build_batches(
     total = len(work_items)
     all_batches: List[List[TranslationQueueItem]] = []
     small_file_threshold = parallel_requests * batch_size
-    if total < small_file_threshold:
-        worker_count = parallel_requests if total >= parallel_requests * MIN_ITEMS_PER_WORKER else total // MIN_ITEMS_PER_WORKER
+    if 0 < total < small_file_threshold:
+        worker_count = min(parallel_requests, max(math.ceil(total / batch_size), total // MIN_ITEMS_PER_WORKER))
         if worker_count < 2:
             print(f"Found {total} items to translate. Small file mode: using 1 batch (minimum items/worker not met).")
             return [work_items]
@@ -840,10 +835,57 @@ def build_batches(
         )
         return all_batches
 
-    batches = math.ceil(total / batch_size)
     all_batches = build_fixed_batches(work_items, batch_size)
     print(f"Found {total} items to translate. Running up to {parallel_requests} batch requests in parallel.")
     return all_batches
+
+
+def translation_retries(
+    batch: Sequence[TranslationQueueItem],
+    messages: Messages,
+    translations: Dict[str, TranslationResult],
+) -> Iterator[BatchRetry]:
+    def complete(item: TranslationQueueItem, result: TranslationResult) -> bool:
+        return translation_has_content(result) if is_plural_entry(item.entry) else _is_non_empty_text(result.text)
+
+    # Keep diagnostics for unusable answers without ever applying their text.
+    diagnostics = {}
+    for index, item in enumerate(batch):
+        key = str(index)
+        result = translations.get(key)
+        if result is None or complete(item, result):
+            continue
+        warnings = list(result.warnings)
+        if not is_plural_entry(item.entry) and translation_has_content(result):
+            warnings.append(build_rejection_warning("missing singular text"))
+        if warnings:
+            diagnostics[key] = TranslationResult(warnings=warnings)
+
+    yield from retry_missing(batch, messages, translations, complete=complete)
+    for key, diagnostic in diagnostics.items():
+        translations.setdefault(key, diagnostic)
+
+    # Include newly recovered translations in the structural pass.
+    issues = {}
+    for i, item in enumerate(batch):
+        result = translations.get(str(i))
+        if translation_has_content(result) and (issue := translation_issue(item.entry, result)):
+            issues[i] = issue
+    if not issues:
+        return
+
+    def accepted(index: int, result: TranslationResult) -> bool:
+        return complete(batch[index], result) and not translation_issue(batch[index].entry, result)
+
+    yield BatchRetry(
+        messages={
+            str(i): {**messages[str(i)], "retry_instruction": f"Preserve {issue} exactly."}
+            for i, issue in issues.items()
+        },
+        label="tag-rejections" if set(issues.values()) == {"tags"} else "structure-rejections",
+        reason="failed structural checks",
+        accept=accepted,
+    )
 
 
 async def run_translation_batches(
@@ -857,7 +899,6 @@ async def run_translation_batches(
     parallel_requests: int,
     source_lang: str,
     target_lang: str,
-    glossary_text: str | None,
     project_rules: str | None,
     scoped_vocabulary_entries: List[ScopedVocabularyEntry],
     warning_items_by_output_path: Dict[str, List[Dict[str, Any]]] | None = None,
@@ -869,109 +910,11 @@ async def run_translation_batches(
     completed_batches = 0
     touched_output_paths: set[str] = set()
 
-    async def process_batch(batch_index: int, batch: List[TranslationQueueItem]) -> Dict[str, TranslationResult]:
-        msg_map = {
-            str(i): build_translation_message_payload(item.entry, scoped_vocabulary_entries)
-            for i, item in enumerate(batch)
-        }
-        contents = build_translation_request_contents(
-            msg_map,
-            source_lang,
-            target_lang,
-            glossary_text,
-            project_rules,
-            provider=provider,
+    def build_contents(messages: Messages, retry: bool) -> Any:
+        return build_translation_request_contents(
+            messages, source_lang, target_lang, project_rules,
+            provider=provider, force_non_empty=retry,
         )
-        response = await provider.generate_with_retry(
-            client=client,
-            model=model,
-            contents=contents,
-            batch_label=f"batch {batch_index + 1}/{batches}",
-            max_attempts=5,
-            config=translation_config,
-        )
-        translations = parse_response(response)
-        missing_indices = [i for i in range(len(batch)) if not translation_has_content(translations.get(str(i)))]
-        if missing_indices:
-            print(
-                f"  Warning [batch {batch_index + 1}/{batches}]: "
-                f"{len(missing_indices)} items missing from response. Retrying them..."
-            )
-            retry_map = {
-                str(idx): build_translation_message_payload(batch[idx].entry, scoped_vocabulary_entries)
-                for idx in missing_indices
-            }
-            retry_contents = build_translation_request_contents(
-                retry_map,
-                source_lang,
-                target_lang,
-                glossary_text,
-                project_rules,
-                provider=provider,
-                force_non_empty=True,
-            )
-            try:
-                retry_resp = await provider.generate_with_retry(
-                    client=client,
-                    model=model,
-                    contents=retry_contents,
-                    batch_label=f"batch {batch_index + 1}/{batches} missing-items",
-                    max_attempts=3,
-                    config=translation_config,
-                )
-                translations.update(parse_response(retry_resp))
-            except Exception as exc:
-                print(f"  Retry failed [batch {batch_index + 1}/{batches}]: {exc}")
-
-        rejected_indices = [
-            i
-            for i in range(len(batch))
-            if (
-                (result := translations.get(str(i))) is not None
-                and translation_has_content(result)
-                and translation_result_has_tag_mismatch(batch[i].entry, result)
-            )
-        ]
-        if rejected_indices:
-            print(
-                f"  Warning [batch {batch_index + 1}/{batches}]: "
-                f"{len(rejected_indices)} items rejected by deterministic tag checks. Retrying them..."
-            )
-            retry_map = {
-                str(idx): build_translation_message_payload(batch[idx].entry, scoped_vocabulary_entries)
-                for idx in rejected_indices
-            }
-            retry_contents = build_translation_request_contents(
-                retry_map,
-                source_lang,
-                target_lang,
-                glossary_text,
-                project_rules,
-                provider=provider,
-                force_non_empty=True,
-            )
-            try:
-                retry_resp = await provider.generate_with_retry(
-                    client=client,
-                    model=model,
-                    contents=retry_contents,
-                    batch_label=f"batch {batch_index + 1}/{batches} tag-rejections",
-                    max_attempts=3,
-                    config=translation_config,
-                )
-                retry_translations = parse_response(retry_resp)
-                for idx in rejected_indices:
-                    retry_result = retry_translations.get(str(idx))
-                    if retry_result is None:
-                        continue
-                    if not translation_has_content(retry_result):
-                        continue
-                    if translation_result_has_tag_mismatch(batch[idx].entry, retry_result):
-                        continue
-                    translations[str(idx)] = retry_result
-            except Exception as exc:
-                print(f"  Retry failed [batch {batch_index + 1}/{batches} tag-rejections]: {exc}")
-        return translations
 
     def on_batch_completed(
         batch_index: int,
@@ -993,11 +936,11 @@ async def run_translation_batches(
                         warning_items_by_output_path.setdefault(item.job.output_path, []).append(
                             build_translation_warning_item(entry, result, scoped_vocabulary_entries)
                         )
-                elif translation_result_has_tag_mismatch(entry, result):
+                elif translation_has_content(result) and (issue := translation_issue(entry, result)):
                     rejected_result = TranslationResult(
                         text=result.text,
                         plural_texts=list(result.plural_texts),
-                        warnings=[*result.warnings, build_tag_mismatch_warning()],
+                        warnings=[*result.warnings, build_rejection_warning(issue)],
                     )
                     warning_items_by_output_path.setdefault(item.job.output_path, []).append(
                         build_translation_warning_item(
@@ -1009,7 +952,7 @@ async def run_translation_batches(
                     )
                 elif result.warnings:
                     warning_items_by_output_path.setdefault(item.job.output_path, []).append(
-                        build_translation_warning_item(entry, result, scoped_vocabulary_entries)
+                        build_translation_warning_item(entry, result, scoped_vocabulary_entries, applied=False)
                     )
             if applied:
                 if "fuzzy" not in entry.flags:
@@ -1030,10 +973,20 @@ async def run_translation_batches(
             if job.save_callback:
                 job.save_callback()
 
-    await run_parallel_batches(
+    await run_model_batches(
         batches=all_batches,
         parallel_requests=parallel_requests,
-        process_batch=process_batch,
+        provider=provider,
+        client=client,
+        model=model,
+        config=translation_config,
+        max_attempts=5,
+        label="batch",
+        build_message=lambda item: build_prompt_message_payload(item.entry),
+        vocabulary=scoped_vocabulary_entries,
+        build_contents=build_contents,
+        parse_response=parse_response,
+        retries=translation_retries,
         on_batch_completed=on_batch_completed,
     )
     return translated_count, touched_output_paths
@@ -1092,14 +1045,10 @@ def run_translation(config: TranslationRunConfig) -> None:
     print_startup_configuration(
         ("Input files", len(file_jobs)),
         ("File kind", file_kind.value),
-        ("Provider", provider.name),
-        ("Model", config.model),
-        ("Flex mode", "yes" if config.flex_mode and getattr(provider, "supports_flex_mode", False) else "no"),
-        ("Thinking level", config.thinking_level or "provider default"),
-        ("Seed", config.seed if config.seed is not None else "none"),
-        ("Parallel requests", parallel_requests),
-        ("Batch size", batch_size),
-        ("Limits mode", limits_mode),
+        *model_configuration(
+            provider, config.model, flex_mode=config.flex_mode, thinking_level=config.thinking_level,
+            seed=config.seed, parallel_requests=parallel_requests, batch_size=batch_size, limits_mode=limits_mode,
+        ),
         ("Translation scope", config.translation_scope),
         ("Warnings report", "yes" if config.warnings_report else "no"),
         ("Glossary source", resource_context.glossary_source),
@@ -1117,7 +1066,7 @@ def run_translation(config: TranslationRunConfig) -> None:
     )
 
     try:
-        _translated_count, touched_output_paths = asyncio.run(
+        translated_count, touched_output_paths = asyncio.run(
             run_translation_batches(
                 provider=provider,
                 client=client,
@@ -1128,7 +1077,6 @@ def run_translation(config: TranslationRunConfig) -> None:
                 parallel_requests=parallel_requests,
                 source_lang=config.source_lang,
                 target_lang=config.target_lang,
-                glossary_text=resource_context.glossary_text,
                 project_rules=resource_context.project_rules,
                 scoped_vocabulary_entries=scoped_vocabulary_entries,
                 warning_items_by_output_path=warning_items_by_output_path,
@@ -1162,7 +1110,10 @@ def run_translation(config: TranslationRunConfig) -> None:
                 )
             )
 
-    print("\nTranslation complete.")
+    if translated_count < total:
+        print(f"\nTranslation incomplete. {total - translated_count} of {total} entries were not applied.")
+    else:
+        print("\nTranslation complete.")
     skipped_without_work = len(file_jobs) - len(work_output_paths)
     if skipped_without_work > 0:
         label = "file" if skipped_without_work == 1 else "files"

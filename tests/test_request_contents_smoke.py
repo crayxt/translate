@@ -91,12 +91,12 @@ class RequestContentsSmokeTests(unittest.TestCase):
             messages={"0": {"source": "Open file"}},
             source_lang="en",
             target_lang="kk",
-            vocabulary="open - ashu",
             translation_rules="Use imperative tone.",
             provider=translate.DEFAULT_PROVIDER,
         )
 
         payload = contents[0].parts[1].function_response.response
+        self.assertNotIn("vocabulary", payload)
         self.assertEqual(contents[0].parts[1].function_response.name, "translation_batch")
         self.assertEqual(payload["source_lang"], "en")
         self.assertEqual(payload["messages"]["0"]["source"], "Open file")
@@ -117,7 +117,6 @@ class RequestContentsSmokeTests(unittest.TestCase):
             },
             source_lang="en",
             target_lang="kk",
-            vocabulary="start|бастау|verb|Start playback",
             translation_rules="Use imperative tone.",
             provider=translate.DEFAULT_PROVIDER,
         )
@@ -132,15 +131,15 @@ class RequestContentsSmokeTests(unittest.TestCase):
         spec = translate.build_translation_request_spec()
 
         self.assertIn(
-            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, and `relevant_vocabulary`.",
+            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
             spec.payload_lines,
         )
         self.assertIn(
-            "Each non-plural message includes `source` and may also include `context`, `note`, and `relevant_vocabulary`.",
+            "Each non-plural message includes `source` and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
             spec.payload_lines,
         )
         self.assertIn(
-            "When `relevant_vocabulary` is present for a message, prefer those entries; use `context` and `note` to select the best match.",
+            "Use message `context` and `note` together with each hint's `part_of_speech` and `context_note` to assess `relevant_vocabulary`. If no hint fits, follow the project rules and use natural, consistent terminology.",
             spec.output_lines,
         )
         self.assertIn(
@@ -152,7 +151,7 @@ class RequestContentsSmokeTests(unittest.TestCase):
             spec.output_lines,
         )
         self.assertIn(
-            "Allowed warning codes: translate.ambiguous_term, translate.unclear_source_meaning, translate.glossary_variant_choice, translate.possible_untranslated_token, translate.placeholder_attention, translate.tag_mismatch, translate.length_or_ui_fit_risk.",
+            "Allowed warning codes: translate.ambiguous_term, translate.unclear_source_meaning, translate.glossary_variant_choice, translate.possible_untranslated_token, translate.placeholder_attention, translate.length_or_ui_fit_risk.",
             spec.output_lines,
         )
         self.assertIn(
@@ -164,7 +163,7 @@ class RequestContentsSmokeTests(unittest.TestCase):
             spec.output_lines,
         )
         self.assertIn(
-            "For plural entries, return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
+            "For plural entries, set `text` to an empty string and return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
             spec.output_lines,
         )
         self.assertIn(
@@ -172,7 +171,7 @@ class RequestContentsSmokeTests(unittest.TestCase):
             spec.output_lines,
         )
         self.assertIn(
-            "Before returning each item, self-check that all source HTML/XML tags are present and that paired-tag segment order is preserved (do not swap content between different tag pairs).",
+            "Before returning each item, self-check that all source HTML/XML tags are present, well-formed, and keep their tagged segment ownership (do not swap content between different tag pairs).",
             spec.output_lines,
         )
 

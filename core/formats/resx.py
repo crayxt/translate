@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
-from typing import Any, Callable, List, Tuple
+from typing import Any, List, Tuple
 
 from core.entries import plural_key_sort_key
-from core.formats.base import EntryStatus, FileKind, UnifiedEntry, build_output_path, wrap_legacy_entries
+from core.formats.base import EntryStatus, FileKind, SaveFile, UnifiedEntry, build_output_path, wrap_legacy_entries
 
 
 class ResxEntryAdapter:
@@ -73,7 +73,7 @@ def _entry_status_from_legacy(entry: Any) -> EntryStatus:
     return EntryStatus.TRANSLATED if entry.translated() else EntryStatus.UNTRANSLATED
 
 
-def load_resx(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], str]:
+def load_resx(file_path: str) -> Tuple[list[UnifiedEntry], SaveFile, str]:
     print(f"Processing RESX file: {file_path}")
     tree = ET.parse(file_path)
     root = tree.getroot()
@@ -81,9 +81,9 @@ def load_resx(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], s
     entries = wrap_legacy_entries(legacy_entries, FileKind.RESX, _entry_status_from_legacy, plural_key_sort_key)
     output_path = build_output_path(file_path, FileKind.RESX)
 
-    def save_resx() -> None:
+    def save_resx(destination: str = output_path) -> None:
         for entry in entries:
             entry.commit()
-        tree.write(output_path, encoding="utf-8", xml_declaration=True)
+        tree.write(destination, encoding="utf-8", xml_declaration=True)
 
     return entries, save_resx, output_path

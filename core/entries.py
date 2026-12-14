@@ -4,7 +4,7 @@ import json
 import re
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Tuple
 
 from core.task_issues import TaskIssue, normalize_task_issue
 
@@ -18,7 +18,6 @@ TRANSLATION_WARNING_CODES: Tuple[str, ...] = (
     "translate.glossary_variant_choice",
     "translate.possible_untranslated_token",
     "translate.placeholder_attention",
-    "translate.tag_mismatch",
     "translate.length_or_ui_fit_risk",
 )
 DEFAULT_TRANSLATION_WARNING_CODE = "translate.unclear_source_meaning"
@@ -128,33 +127,57 @@ def json_load_maybe(text: str) -> Any:
         return None
 
 
+def decode_model_response(response: Any) -> Any:
+    """Unwrap native provider responses or decode plain and fenced JSON."""
+    if not isinstance(response, (dict, list, str)):
+        parsed = getattr(response, "parsed", None)
+        response = parsed if parsed is not None else getattr(response, "text", None)
+    return json_load_maybe(response) if isinstance(response, str) else response
+
+
+def response_rows(payload: Any, field: str) -> Iterator[dict[str, Any]]:
+    rows = payload.get(field) if isinstance(payload, dict) else None
+    if isinstance(rows, list):
+        yield from (row for row in rows if isinstance(row, dict))
+
+
+def indexed_response_rows(payload: Any, field: str) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Omit every occurrence of ambiguous IDs so selective retries can recover them."""
+    rows: dict[str, dict[str, Any] | None] = {}
+    for row in response_rows(payload, field):
+        key = row.get("id")
+        if type(key) in (str, int) and (item_id := str(key).strip()):
+            rows[item_id] = None if item_id in rows else row
+    for item_id, row in rows.items():
+        if row is not None:
+            yield item_id, row
+
+
+def model_text_fields(item: dict[str, Any]) -> tuple[str, list[str]] | None:
+    """Allow omitted or nullable fields, but never stringify malformed model data."""
+    text = item.get("text")
+    forms = item.get("plural_texts")
+    if text is None:
+        text = ""
+    if forms is None:
+        forms = []
+    if not isinstance(text, str) or not isinstance(forms, list):
+        return None
+    # Reject the entire row instead of shifting later slots or triggering text fallback.
+    if any(not isinstance(form, str) for form in forms):
+        return None
+    return sanitize_model_text(text), [sanitize_model_text(form) for form in forms]
+
+
 def _normalize_translation_payload(payload: Any) -> Dict[str, TranslationResult]:
     results: Dict[str, TranslationResult] = {}
     if isinstance(payload, dict):
         if "translations" in payload:
-            items = payload.get("translations")
-            if not isinstance(items, list):
-                return results
-            for item in items:
-                if not isinstance(item, dict):
+            for msg_id, item in indexed_response_rows(payload, "translations"):
+                fields = model_text_fields(item)
+                if fields is None:
                     continue
-                msg_id = item.get("id")
-                if msg_id is None:
-                    continue
-                text = item.get("text")
-                if text is None:
-                    text = ""
-                if not isinstance(text, str):
-                    text = str(text)
-                text = sanitize_model_text(text)
-                plural_texts_raw = item.get("plural_texts")
-                plural_texts: List[str] = []
-                if isinstance(plural_texts_raw, list):
-                    for value in plural_texts_raw:
-                        if value is None:
-                            continue
-                        normalized_value = value if isinstance(value, str) else str(value)
-                        plural_texts.append(sanitize_model_text(normalized_value))
+                text, plural_texts = fields
                 warnings_raw = item.get("warnings")
                 warnings: List[TaskIssue] = []
                 if isinstance(warnings_raw, list):
@@ -198,15 +221,7 @@ def normalize_translation_warning(value: Any) -> TaskIssue | None:
 
 
 def parse_response(response_payload: Any) -> Dict[str, TranslationResult]:
-    if isinstance(response_payload, (dict, list)):
-        return _normalize_translation_payload(response_payload)
-    if isinstance(response_payload, str):
-        return _normalize_translation_payload(json_load_maybe(response_payload))
-    parsed_payload = getattr(response_payload, "parsed", None)
-    if parsed_payload is not None:
-        return _normalize_translation_payload(parsed_payload)
-    text_payload = getattr(response_payload, "text", None) or ""
-    return _normalize_translation_payload(json_load_maybe(text_payload))
+    return _normalize_translation_payload(decode_model_response(response_payload))
 
 
 def is_non_empty_text(value: str | None) -> bool:
@@ -289,90 +304,97 @@ def build_entry_source_text(entry: Any) -> str:
     return entry.msgid
 
 
+def plural_sources_for_slot(entry: Any, key: PluralKey, count: int) -> tuple[str, ...]:
+    """Choose the same source patterns for translation, QA and revision."""
+    named_sources = getattr(entry, "plural_sources", {})
+    if key in named_sources:
+        return (named_sources[key],)
+    if str(key) == "0" and count > 1:
+        # Some locales use the counted form even in the first slot.
+        return (entry.msgid, entry.msgid_plural)
+    # A single numeric slot must cover every count.
+    return (entry.msgid_plural,)
+
+
+
+def check_slot(
+    sources: tuple[str, ...],
+    text: str,
+    check_form: Callable[[str, str], str | None] | None = None,
+    *,
+    normalize: bool = True,
+) -> tuple[str, str | None]:
+    """Accept a form only when one source matches both its tags and its placeholders."""
+    issue = "tags"
+    for source in sources:
+        candidate = normalize_model_escaped_text(source, text) if normalize else text
+        if tags_preserved(source, candidate):
+            issue = check_form(source, candidate) if check_form else None
+            if issue is None:
+                return candidate, None
+    return text, issue
+
+
+def prepare_plural_forms(
+    entry: Any,
+    result: TranslationResult,
+    check_form: Callable[[str, str], str | None] | None = None,
+) -> tuple[dict[PluralKey, str], str | None]:
+    """Validate every slot against one complete source before changing any slot."""
+    keys = sorted(entry.msgstr_plural, key=plural_key_sort_key) or list(range(get_plural_form_count(entry)))
+    forms = result.plural_texts
+    if not any(is_non_empty_text(text) for text in forms):
+        text = result.text
+        if not is_non_empty_text(text) or ("singular:" in text.lower() and "plural:" in text.lower()):
+            return {}, "plural slot alignment"
+        forms = [text] * len(keys)
+    elif len(forms) == 1 and entry.msgid == entry.msgid_plural:
+        # Qt numerus entries have a single source pattern.
+        forms = forms * len(keys)
+    if len(forms) != len(keys) or not all(is_non_empty_text(text) for text in forms):
+        return {}, "plural slot alignment"
+
+    prepared = {}
+    for key, text in zip(keys, forms):
+        sources = plural_sources_for_slot(entry, key, len(keys))
+        candidate, issue = check_slot(sources, text, check_form)
+        if issue:
+            return {}, issue
+        prepared[key] = candidate
+    return prepared, None
+
+
 def translation_result_has_tag_mismatch(entry: Any, result: TranslationResult) -> bool:
-    source_text = build_entry_source_text(entry)
-    singular_source_text = str(getattr(entry, "msgid", "") or "")
-    plural_source_text = str(getattr(entry, "msgid_plural", "") or "")
-
     if is_plural_entry(entry):
-        usable_forms = [
-            normalize_model_escaped_text(source_text, text)
-            for text in result.plural_texts
-            if is_non_empty_text(text)
-        ]
-        if usable_forms:
-            for idx, text in enumerate(usable_forms):
-                reference_source = singular_source_text if idx == 0 else plural_source_text
-                if not tags_preserved(reference_source, text):
-                    return True
-            return False
-
-        if is_non_empty_text(result.text):
-            lowered_text = result.text.lower()
-            if "singular:" in lowered_text and "plural:" in lowered_text:
-                return False
-            normalized_text = normalize_model_escaped_text(source_text, result.text)
-            return (
-                not tags_preserved(singular_source_text, normalized_text)
-                or not tags_preserved(plural_source_text, normalized_text)
-            )
-        return False
-
-    if not result.text:
-        return False
-    normalized_text = normalize_model_escaped_text(source_text, result.text)
-    return not tags_preserved(source_text, normalized_text)
+        return prepare_plural_forms(entry, result)[1] == "tags"
+    source = build_entry_source_text(entry)
+    return bool(result.text) and not tags_preserved(source, normalize_model_escaped_text(source, result.text))
 
 
-def apply_translation_to_entry(entry: Any, result: TranslationResult) -> bool:
-    source_text = build_entry_source_text(entry)
-    singular_source_text = str(getattr(entry, "msgid", "") or "")
-    plural_source_text = str(getattr(entry, "msgid_plural", "") or "")
-
+def apply_translation_to_entry(
+    entry: Any,
+    result: TranslationResult,
+    *,
+    check_form: Callable[[str, str], str | None] | None = None,
+) -> bool:
     if is_plural_entry(entry):
         plural_map = getattr(entry, "msgstr_plural", None)
         if not isinstance(plural_map, dict):
             return False
-        usable_forms = [
-            normalize_model_escaped_text(source_text, text)
-            for text in result.plural_texts
-            if is_non_empty_text(text)
-        ]
-        plural_keys = sorted(plural_map.keys(), key=plural_key_sort_key)
-        if not plural_keys:
-            target_count = max(get_plural_form_count(entry), len(usable_forms), 1)
-            plural_keys = list(range(target_count))
-        if usable_forms:
-            for idx, text in enumerate(usable_forms):
-                reference_source = singular_source_text if idx == 0 else plural_source_text
-                if not tags_preserved(reference_source, text):
-                    return False
-            for idx, key in enumerate(plural_keys):
-                plural_map[key] = usable_forms[idx] if idx < len(usable_forms) else usable_forms[-1]
-            if hasattr(entry, "mark_translated"):
-                entry.mark_translated()
-            return True
+        prepared, issue = prepare_plural_forms(entry, result, check_form)
+        if issue:
+            return False
+        for key, text in prepared.items():
+            plural_map[key] = text
+        if hasattr(entry, "mark_translated"):
+            entry.mark_translated()
+        return True
 
-        if is_non_empty_text(result.text):
-            lowered_text = result.text.lower()
-            if "singular:" in lowered_text and "plural:" in lowered_text:
-                return False
-            normalized_text = normalize_model_escaped_text(source_text, result.text)
-            if not tags_preserved(singular_source_text, normalized_text):
-                return False
-            if not tags_preserved(plural_source_text, normalized_text):
-                return False
-            for key in plural_keys:
-                plural_map[key] = normalized_text
-            if hasattr(entry, "mark_translated"):
-                entry.mark_translated()
-            return True
-        return False
-
+    source_text = build_entry_source_text(entry)
     if not result.text:
         return False
-    normalized_text = normalize_model_escaped_text(source_text, result.text)
-    if not tags_preserved(source_text, normalized_text):
+    normalized_text, issue = check_slot((source_text,), result.text, check_form)
+    if issue:
         return False
     entry.msgstr = normalized_text
     if hasattr(entry, "mark_translated"):
@@ -458,6 +480,11 @@ def build_prompt_message_payload(entry: Any) -> Dict[str, Any]:
             " | for target languages with no plural difference (for example Kazakh),"
             " repeat the consistent wording in all required plural slots"
         )
+        if payload["plural_slots"] == ["0"]:
+            plural_note = (
+                "plural forms required: 1 | use source_plural for the single slot covering all counts,"
+                " retaining its count placeholders and markup"
+            )
         note = f"{note} | {plural_note}" if note else plural_note
         payload["note"] = note
     return payload
@@ -475,10 +502,17 @@ __all__ = [
     "get_plural_slot_ids",
     "is_non_empty_text",
     "is_plural_entry",
+    "decode_model_response",
+    "indexed_response_rows",
+    "model_text_fields",
+    "response_rows",
     "json_load_maybe",
     "normalize_model_escaped_text",
     "parse_response",
     "plural_key_sort_key",
+    "prepare_plural_forms",
+    "plural_sources_for_slot",
+    "check_slot",
     "translation_result_has_tag_mismatch",
     "translation_has_content",
 ]

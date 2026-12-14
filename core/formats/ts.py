@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
-from typing import Any, Callable, List, Tuple
+from typing import Any, List, Tuple
 
 from core.entries import plural_key_sort_key
-from core.formats.base import EntryStatus, FileKind, UnifiedEntry, build_output_path, wrap_legacy_entries
+from core.formats.base import EntryStatus, FileKind, SaveFile, UnifiedEntry, build_output_path, wrap_legacy_entries
 
 
 class TSEntryAdapter:
@@ -165,7 +165,7 @@ def _entry_status_from_legacy(entry: Any) -> EntryStatus:
     return EntryStatus.TRANSLATED if entry.translated() else EntryStatus.UNTRANSLATED
 
 
-def load_ts(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], str]:
+def load_ts(file_path: str) -> Tuple[list[UnifiedEntry], SaveFile, str]:
     print(f"Processing TS file: {file_path}")
     tree = ET.parse(file_path)
     root = tree.getroot()
@@ -185,9 +185,9 @@ def load_ts(file_path: str) -> Tuple[list[UnifiedEntry], Callable[[], None], str
     entries = wrap_legacy_entries(legacy_entries, FileKind.TS, _entry_status_from_legacy, plural_key_sort_key)
     output_path = build_output_path(file_path, FileKind.TS)
 
-    def save_ts() -> None:
+    def save_ts(destination: str = output_path) -> None:
         for entry in entries:
             entry.commit()
-        tree.write(output_path, encoding="utf-8", xml_declaration=True)
+        tree.write(destination, encoding="utf-8", xml_declaration=True)
 
     return entries, save_ts, output_path

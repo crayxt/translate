@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 import os
@@ -32,7 +33,7 @@ class ProcessSmokeTests(unittest.TestCase):
         self.assertIn("line-wrapping markers", process.SYSTEM_INSTRUCTION)
         self.assertIn("Determine the intended sense of the source text", process.SYSTEM_INSTRUCTION)
         self.assertIn("Do not rely on source-token overlap alone", process.SYSTEM_INSTRUCTION)
-        self.assertIn("keep tagged segment ownership and pair order", process.SYSTEM_INSTRUCTION)
+        self.assertIn("keep tagged segment ownership and valid nesting", process.SYSTEM_INSTRUCTION)
 
     def test_merge_project_rules_combines_file_and_inline(self):
         merged = process.merge_project_rules("Rule A", "Rule B")
@@ -55,7 +56,6 @@ class ProcessSmokeTests(unittest.TestCase):
             messages={"0": {"source": "Open file", "context": "menu action"}},
             source_lang="en",
             target_lang="kk",
-            vocabulary="open - ashy",
             translation_rules="Use imperative tone.",
         )
         self.assertIn("project translation rules/instructions", prompt.lower())
@@ -64,6 +64,7 @@ class ProcessSmokeTests(unittest.TestCase):
         self.assertIn("Return only the corrected final JSON.", prompt)
         self.assertIn("consistently", prompt.lower())
         self.assertIn("relevant_vocabulary", prompt)
+        self.assertNotIn('"vocabulary":', prompt)
 
     def test_build_scoped_vocabulary_entries_parses_rich_glossary_text(self):
         entries = process.build_scoped_vocabulary_entries(
@@ -143,6 +144,7 @@ class ProcessSmokeTests(unittest.TestCase):
         )
         self.assertIn("professional software localization translator", config.system_instruction)
 
+    @patch.dict(os.environ, {"GOOGLE_GENAI_USE_VERTEXAI": "true"})
     def test_build_translation_generation_config_includes_flex_model_selection(self):
         config = process.build_translation_generation_config("minimal", flex_mode=True)
         self.assertEqual(
@@ -155,7 +157,6 @@ class ProcessSmokeTests(unittest.TestCase):
             messages={"0": {"source": "Open file"}},
             source_lang="en",
             target_lang="kk",
-            vocabulary=None,
             translation_rules=None,
         )
         self.assertNotIn("You are a professional software localization translator.", prompt)
@@ -1140,7 +1141,6 @@ class ProcessSmokeTests(unittest.TestCase):
                 parallel_requests=1,
                 source_lang="en",
                 target_lang="kk",
-                glossary_text=None,
                 project_rules=None,
                 scoped_vocabulary_entries=[],
             )
@@ -1195,7 +1195,6 @@ class ProcessSmokeTests(unittest.TestCase):
                 parallel_requests=1,
                 source_lang="en",
                 target_lang="kk",
-                glossary_text=None,
                 project_rules=None,
                 scoped_vocabulary_entries=[],
                 warning_items_by_output_path=warning_items_by_output_path,
@@ -1265,7 +1264,6 @@ class ProcessSmokeTests(unittest.TestCase):
                 parallel_requests=1,
                 source_lang="en",
                 target_lang="kk",
-                glossary_text=None,
                 project_rules=None,
                 scoped_vocabulary_entries=[],
                 warning_items_by_output_path=warning_items_by_output_path,
@@ -1319,7 +1317,7 @@ class ProcessSmokeTests(unittest.TestCase):
 
             self.assertEqual(written_path, report_path)
             with open(report_path, "r", encoding="utf-8") as handle:
-                payload = process.json.load(handle)
+                payload = json.load(handle)
 
             self.assertEqual(payload["output_file"], output_path)
             self.assertEqual(payload["warning_message_count"], 1)
@@ -1607,13 +1605,13 @@ class ProcessSmokeTests(unittest.TestCase):
 
             process.apply_translation_to_entry(
                 entries[0],
-                process.TranslationResult(text='A "quoted" line'),
+                process.TranslationResult(text='A "quoted"\\nline'),
             )
             save_callback()
 
             with open(out_path, "r", encoding="utf-8") as f:
                 out_text = f.read()
-            self.assertIn('"quote\\\\\\"key" = "A \\"quoted\\" line";', out_text)
+            self.assertIn('"quote\\\\\\"key" = "A \\"quoted\\"\\\\nline";', out_text)
         finally:
             for path in (in_path, out_path):
                 if os.path.exists(path):
@@ -1731,14 +1729,14 @@ class ProcessSmokeTests(unittest.TestCase):
 
         self.assertEqual(resolved, os.path.join("data", "locales", "fr_CA", "rules.md"))
 
-    def test_detect_default_text_resource_does_not_fall_back_to_base_language(self):
+    def test_detect_default_text_resource_falls_back_to_base_language(self):
         with patch("core.resources.os.path.isfile") as mocked_exists:
             mocked_exists.side_effect = lambda path: path in {
                 os.path.join("data", "locales", "fr", "rules.md")
             }
             resolved = process.detect_default_text_resource("rules", "md", "fr_CA")
 
-        self.assertIsNone(resolved)
+        self.assertEqual(resolved, os.path.join("data", "locales", "fr", "rules.md"))
 
     def test_detect_default_text_resource_ignores_legacy_root_path(self):
         with patch("core.resources.os.path.isfile") as mocked_exists:

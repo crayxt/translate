@@ -5,7 +5,7 @@ from core.task_batches import (
     build_fixed_batches,
     build_indexed_batch_map,
     find_missing_index_keys,
-    merge_mapping_results,
+    retry_missing,
     run_model_batches,
     run_parallel_batches,
 )
@@ -34,10 +34,6 @@ class TaskBatchesSmokeTests(unittest.TestCase):
 
     def test_find_missing_index_keys_detects_missing_string_ids(self):
         self.assertEqual(find_missing_index_keys(4, {"0": "x", "2": "y"}), [1, 3])
-
-    def test_merge_mapping_results_updates_existing_keys(self):
-        merged = merge_mapping_results({"0": "A", "1": "B"}, {"1": "B2", "2": "C"})
-        self.assertEqual(merged, {"0": "A", "1": "B2", "2": "C"})
 
     def test_run_parallel_batches_processes_all_batches(self):
         observed: list[tuple[int, list[int], list[int]]] = []
@@ -75,12 +71,11 @@ class TaskBatchesSmokeTests(unittest.TestCase):
 
     def test_run_model_batches_retries_missing_items_and_merges_results(self):
         observed: list[dict[str, str]] = []
-        missing_events: list[list[int]] = []
-        retry_errors: list[str] = []
+        requests = []
         provider = _DummyProvider(
             {
                 "batch 1/1": {"0": "A"},
-                "batch 1/1 missing-items": {"1": "B"},
+                "batch 1/1 missing-items": {"0": "overwrite", "1": "B", "2": "extra"},
             }
         )
 
@@ -100,24 +95,19 @@ class TaskBatchesSmokeTests(unittest.TestCase):
                 model="test-model",
                 config=object(),
                 max_attempts=5,
-                build_contents=lambda _batch_index, batch: {"items": batch},
+                build_message=lambda item: {"source": item},
+                build_contents=lambda messages, retry: requests.append((messages, retry)),
                 parse_response=lambda response: response,
                 on_batch_completed=on_batch_completed,
-                build_batch_label=lambda _batch_index: "batch 1/1",
-                find_missing_indices=lambda batch, result: find_missing_index_keys(len(batch), result),
-                build_retry_contents=lambda _batch_index, batch, missing_indices: {
-                    "missing": [batch[index] for index in missing_indices]
-                },
-                build_retry_label=lambda _batch_index: "batch 1/1 missing-items",
-                retry_max_attempts=3,
-                merge_retry_result=merge_mapping_results,
-                on_missing_indices=lambda _batch_index, _batch, missing_indices: missing_events.append(missing_indices),
-                on_retry_error=lambda _batch_index, _batch, _missing_indices, exc: retry_errors.append(str(exc)),
+                label="batch",
+                retries=retry_missing,
             )
         )
 
-        self.assertEqual(missing_events, [[1]])
-        self.assertEqual(retry_errors, [])
+        self.assertEqual(requests, [
+            ({"0": {"source": "first"}, "1": {"source": "second"}}, False),
+            ({"1": {"source": "second"}}, True),
+        ])
         self.assertEqual(observed, [{"0": "A", "1": "B"}])
 
 

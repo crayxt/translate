@@ -17,7 +17,7 @@ SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "Move intact named or indexed placeholders only when the format allows it, such as `%(name)s`, `%1$s`, Qt `%1`, and Fluent `{ $name }`",
     "Preserve the exact spelling and casing of protected literals such as brand names, code identifiers, command flags, paths, and file suffixes such as `.pdf`",
     "HTML/XML tags must be preserved exactly and remain well-formed",
-    "For paired tags, keep tagged segment ownership and pair order (do not swap text between different tag pairs such as `<b>...</b>` and `<i>...</i>`)",
+    "For paired tags, keep tagged segment ownership and valid nesting (do not swap text between different tag pairs such as `<b>...</b>` and `<i>...</i>`; keep relative order only when sibling tags have identical markup)",
     "Preserve explicit keyboard shortcuts and the format's mnemonic marker syntax (`_`, `&`). Place a mnemonic marker on a usable letter in the translated label when the format allows reassignment",
     "Leading and trailing spaces must be preserved exactly",
     "Escapes, entities, and meaningful punctuation must be preserved when they carry formatting or structure",

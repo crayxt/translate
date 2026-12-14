@@ -373,6 +373,7 @@ def _load_glossary_records_from_path(
     *,
     pofile_loader: Callable[..., Any] | None = None,
     target_lang: str | None = None,
+    catalog: polib.POFile | None = None,
 ) -> List[Tuple[str, str, str, str]]:
     lowered_path = path.lower()
     if lowered_path.endswith(".tbx"):
@@ -392,6 +393,10 @@ def _load_glossary_records_from_path(
         print(f"Warning: {label} file '{path}' not found.")
         return []
 
+    if catalog is not None:
+        catalog.metadata.update(glossary.metadata)
+        catalog.header = glossary.header
+
     records: List[Tuple[str, str, str, str]] = []
     for entry in glossary:
         if not _is_translated_glossary_entry(entry):
@@ -407,6 +412,8 @@ def _load_glossary_records_from_path(
             context_note = _normalize_glossary_cell(getattr(entry, "tcomment", ""))
         if not source_term or not target_term:
             continue
+        if catalog is not None:
+            catalog.append(entry)
         records.append((source_term, target_term, part_of_speech, context_note))
 
     if not records:
@@ -420,23 +427,37 @@ def _load_glossary_records(
     *,
     pofile_loader: Callable[..., Any] | None = None,
     target_lang: str | None = None,
+    catalog: polib.POFile | None = None,
 ) -> List[Tuple[str, str, str, str]]:
     records: List[Tuple[str, str, str, str]] = []
     seen_indices: Dict[str, int] = {}
     for source_path in _resolve_glossary_source_paths(path, label):
-        for source_term, target_term, part_of_speech, context_note in _load_glossary_records_from_path(
-            source_path,
-            label,
-            pofile_loader=pofile_loader,
-            target_lang=target_lang,
-        ):
+        source_catalog = polib.POFile() if catalog is not None else None
+        source_records = _load_glossary_records_from_path(
+            source_path, label, pofile_loader=pofile_loader, target_lang=target_lang, catalog=source_catalog,
+        )
+        if catalog is not None and source_catalog is not None:
+            catalog.metadata.update(source_catalog.metadata)
+            if source_catalog.header:
+                catalog.header = source_catalog.header
+        for index, record in enumerate(source_records):
+            source_term, target_term, part_of_speech, context_note = record
             key = build_glossary_identity_key(source_term, part_of_speech, context_note)
-            record = (source_term, target_term, part_of_speech, context_note)
-            if key in seen_indices:
-                records[seen_indices[key]] = record
-                continue
-            seen_indices[key] = len(records)
-            records.append(record)
+            pos = seen_indices.setdefault(key, len(records))
+            if pos == len(records):
+                records.append(record)
+            else:
+                records[pos] = record
+            if catalog is not None:
+                # Keep PO metadata intact. TBX has no original PO entry.
+                entry = source_catalog[index] if source_catalog else polib.POEntry(
+                    msgid=source_term, msgstr=target_term, msgctxt=context_note or None,
+                    comment=f"POS: {part_of_speech}" if part_of_speech else "",
+                )
+                if pos == len(catalog):
+                    catalog.append(entry)
+                else:
+                    catalog[pos] = entry
     return records
 
 
@@ -464,12 +485,14 @@ def read_optional_glossary_file(
     *,
     pofile_loader: Callable[..., Any] | None = None,
     target_lang: str | None = None,
+    catalog: polib.POFile | None = None,
 ) -> str | None:
     records = _load_glossary_records(
         path,
         label,
         pofile_loader=pofile_loader,
         target_lang=target_lang,
+        catalog=catalog,
     )
     if not records:
         return None
@@ -506,6 +529,22 @@ def build_language_code_candidates(target_lang: str) -> List[str]:
     return results
 
 
+def resource_language_candidates(target_lang: str) -> List[str]:
+    """Try exact locale spellings before compatible script and language defaults."""
+    candidates = build_language_code_candidates(target_lang)
+    parts = _normalize_language_code(target_lang).split("-")
+    if len(parts) < 2:
+        return candidates
+    language, qualifier = parts[:2]
+    if len(qualifier) == 4 and qualifier.isalpha():
+        if len(parts) > 2:
+            candidates.extend(build_language_code_candidates(f"{language}-{qualifier.title()}"))
+        if (language, qualifier) != ("kk", "cyrl"):
+            return candidates
+    candidates.append(language)
+    return candidates
+
+
 def detect_default_text_resource(
     prefix: str,
     extension: str,
@@ -532,7 +571,7 @@ def detect_default_text_resource(
 
     candidate_specs = iter_candidate_specs()
 
-    for lang_code in build_language_code_candidates(target_lang):
+    for lang_code in resource_language_candidates(target_lang):
         for candidate_prefix, candidate_extension, is_dir in candidate_specs:
             if is_dir:
                 candidate_dir = build_candidate("data", "locales", lang_code, candidate_prefix)

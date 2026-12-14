@@ -51,7 +51,7 @@ class GeminiProviderSmokeTests(unittest.TestCase):
         self.assertEqual(client_cls.call_args.kwargs["api_key"], "vertex-key")
         self.assertNotIn("location", client_cls.call_args.kwargs)
         self.assertEqual(client_cls.call_args.kwargs["http_options"].api_version, "v1")
-        self.assertEqual(client_cls.call_args.kwargs["http_options"].timeout, provider.flex_timeout_seconds)
+        self.assertEqual(client_cls.call_args.kwargs["http_options"].timeout, provider.flex_timeout_seconds * 1000)
 
     def test_create_client_from_env_requires_api_key_in_vertex_mode(self):
         provider = GeminiTranslationProvider()

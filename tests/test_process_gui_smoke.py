@@ -62,7 +62,7 @@ class ProcessGuiSmokeTests(unittest.TestCase):
         preview = process_gui.build_system_prompt_preview("process", "kk")
         self.assertIn("professional software localization translator", preview)
         self.assertIn("MANDATORY LOCALIZATION INVARIANTS", preview)
-        self.assertIn("Placeholders must be preserved exactly", preview)
+        self.assertIn("Preserve the exact characters and occurrence count of each placeholder", preview)
 
     def test_build_system_prompt_preview_for_check_uses_target_script_guidance(self):
         preview = process_gui.build_system_prompt_preview("check", "kk")
@@ -429,9 +429,7 @@ class ProcessGuiSmokeTests(unittest.TestCase):
                     "--seed",
                     "42",
                     "--gemini-backend",
-                    "vertex",
-                    "--google-cloud-location",
-                    "global",
+                    "studio",
                     "--batch-size",
                     "50",
                     "--parallel-requests",
@@ -594,13 +592,11 @@ class ProcessGuiSmokeTests(unittest.TestCase):
                     "--model",
                     "gemini-test",
                     "--gemini-backend",
-                    "vertex",
-                    "--google-cloud-location",
-                    "global",
+                    "studio",
                     "--batch-size",
-                    "50",
+                    "75",
                     "--parallel-requests",
-                    "1",
+                    "4",
                 ],
             )
         finally:
@@ -815,9 +811,7 @@ class ProcessGuiSmokeTests(unittest.TestCase):
                     "--thinking-level",
                     "minimal",
                     "--gemini-backend",
-                    "vertex",
-                    "--google-cloud-location",
-                    "global",
+                    "studio",
                     "--batch-size",
                     "80",
                     "--parallel-requests",
@@ -1159,9 +1153,7 @@ class ProcessGuiSmokeTests(unittest.TestCase):
                     "--thinking-level",
                     "high",
                     "--gemini-backend",
-                    "vertex",
-                    "--google-cloud-location",
-                    "global",
+                    "studio",
                     "--batch-size",
                     "60",
                     "--parallel-requests",
@@ -1307,9 +1299,7 @@ class ProcessGuiSmokeTests(unittest.TestCase):
                     "--thinking-level",
                     "medium",
                     "--gemini-backend",
-                    "vertex",
-                    "--google-cloud-location",
-                    "global",
+                    "studio",
                     "--batch-size",
                     "40",
                     "--parallel-requests",
