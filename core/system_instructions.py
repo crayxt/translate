@@ -23,7 +23,7 @@ SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "Escapes, entities, and meaningful punctuation must be preserved when they carry formatting or structure",
     "Literal escape sequences such as `\\n` and `\\t` must remain literal backslash sequences when the source uses them",
     "Never output NUL bytes or hidden control characters in translated text",
-    "Approved vocabulary and project rules are mandatory when supplied",
+    "Approved vocabulary is mandatory when its sense matches the message; project rules are mandatory when supplied",
     "Use message context and notes to disambiguate meaning, UI role, and terminology whenever they are present",
 )
 
@@ -43,9 +43,21 @@ def join_instruction_sections(*sections: str) -> str:
     return "\n\n".join(section.strip() for section in sections if str(section or "").strip())
 
 
+def append_project_rules(system_instruction: str, project_rules: str | None) -> str:
+    """Append optional project translation rules to a system instruction."""
+    cleaned_rules = str(project_rules or "").strip()
+    if not cleaned_rules:
+        return str(system_instruction or "").strip()
+    return join_instruction_sections(
+        system_instruction,
+        f"PROJECT TRANSLATION RULES:\n{cleaned_rules}",
+    )
+
+
 __all__ = [
     "render_instruction_section",
     "SHARED_LOCALIZATION_INVARIANTS",
     "SHARED_GLOSSARY_SENSE_RULES",
     "join_instruction_sections",
+    "append_project_rules",
 ]

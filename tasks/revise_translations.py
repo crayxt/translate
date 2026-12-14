@@ -198,6 +198,7 @@ def build_revision_generation_config(
     *,
     provider: TranslationProvider = DEFAULT_PROVIDER,
     system_instruction: str | None = None,
+    project_rules: str | None = None,
     flex_mode: bool = False,
     seed: int | None = None,
 ) -> Any:
@@ -207,6 +208,7 @@ def build_revision_generation_config(
         thinking_level=thinking_level,
         json_schema=REVISION_RESPONSE_SCHEMA,
         system_instruction=REVISION_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        project_rules=project_rules,
         flex_mode=flex_mode,
         seed=seed,
     )
@@ -327,7 +329,7 @@ def build_revision_request_spec() -> TaskRequestSpec:
         payload_lines=(
             VOCABULARY_HINTS,
             "Plural items include `source_singular`, `source_plural`, `plural_slots`, and `current_plural_texts` in slot order.",
-            "The payload contains the user instruction, source language, target language, optional project translation rules/instructions, and an `items` map.",
+            "The payload contains the user instruction, source language, target language, and an `items` map.",
         ),
         output_lines=(
             "Return only valid JSON, with no markdown or commentary.",
@@ -357,15 +359,17 @@ def build_revision_request_payload(
     target_lang: str,
     instruction: str,
     vocabulary: Vocabulary,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
 ) -> dict[str, Any]:
     """Build the structured payload for a revision batch."""
+    extra_fields: Dict[str, Any] = {"instruction": instruction}
+    if translation_rules and str(translation_rules).strip():
+        extra_fields["translation_rules"] = translation_rules
     return build_localization_payload(
         "software_ui_revision", messages, source_lang, target_lang,
-        instruction=instruction,
         vocabulary=vocabulary,
-        translation_rules=translation_rules,
         items_key="items",
+        **extra_fields,
     )
 
 
@@ -375,7 +379,7 @@ def build_revision_request_contents(
     target_lang: str,
     instruction: str,
     vocabulary: Vocabulary,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
     *,
     provider: TranslationProvider | None = DEFAULT_PROVIDER,
 ) -> Any:
@@ -401,7 +405,7 @@ def build_revision_prompt(
     target_lang: str,
     instruction: str,
     vocabulary: Vocabulary,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
 ) -> str:
     """Render the plain-text fallback prompt for one revision batch."""
     return build_revision_request_contents(
@@ -801,6 +805,7 @@ def run_from_args(args: argparse.Namespace) -> None:
         args.thinking_level,
         provider=provider,
         system_instruction=build_revision_system_instruction(args.target_lang),
+        project_rules=resource_context.project_rules,
         flex_mode=args.flex_mode,
         seed=args.seed,
     )
@@ -843,7 +848,7 @@ def run_from_args(args: argparse.Namespace) -> None:
                 target_lang=args.target_lang,
                 instruction=args.instruction,
                 vocabulary=None,
-                translation_rules=resource_context.project_rules,
+                translation_rules=None,
                 provider=provider,
             )
 

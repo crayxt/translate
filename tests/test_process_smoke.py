@@ -58,10 +58,10 @@ class ProcessSmokeTests(unittest.TestCase):
             target_lang="kk",
             translation_rules="Use imperative tone.",
         )
-        self.assertIn("project translation rules/instructions", prompt.lower())
+        self.assertIn("source language, target language, and a `messages` map", prompt.lower())
         self.assertIn("Use imperative tone.", prompt)
         self.assertIn('"context": "menu action"', prompt)
-        self.assertIn("Return only the corrected final JSON.", prompt)
+        self.assertIn("Return only the final JSON.", prompt)
         self.assertIn("consistently", prompt.lower())
         self.assertIn("relevant_vocabulary", prompt)
         self.assertNotIn('"vocabulary":', prompt)

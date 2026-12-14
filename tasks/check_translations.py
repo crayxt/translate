@@ -167,6 +167,7 @@ def build_check_generation_config(
     *,
     provider: TranslationProvider = DEFAULT_PROVIDER,
     system_instruction: str | None = None,
+    project_rules: str | None = None,
     flex_mode: bool = False,
     seed: int | None = None,
 ) -> Any:
@@ -176,6 +177,7 @@ def build_check_generation_config(
         thinking_level=thinking_level,
         json_schema=CHECK_RESPONSE_SCHEMA,
         system_instruction=CHECK_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        project_rules=project_rules,
         flex_mode=flex_mode,
         seed=seed,
     )
@@ -279,7 +281,7 @@ def build_check_request_spec() -> TaskRequestSpec:
         ),
         payload_lines=(
             VOCABULARY_HINTS,
-            "The payload contains source language, target language, optional project translation rules/instructions, and a `messages` map.",
+            "The payload contains source language, target language, and a `messages` map.",
             "Each non-plural message item includes `source` and `translation`, and may also include `context` and `note`.",
             "Each plural message item includes `source_singular`, `source_plural`, `plural_forms`, `plural_slots`, `translation`, and may also include `translation_plural_forms`, `context`, and `note`.",
         ),
@@ -310,13 +312,16 @@ def build_check_request_payload(
     source_lang: str,
     target_lang: str,
     vocabulary: Vocabulary,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
 ) -> dict[str, Any]:
     """Build the structured payload for a QA batch."""
+    extra_fields: Dict[str, Any] = {}
+    if translation_rules and str(translation_rules).strip():
+        extra_fields["translation_rules"] = translation_rules
     return build_localization_payload(
         "software_ui_localization_qa", messages, source_lang, target_lang,
         vocabulary=vocabulary,
-        translation_rules=translation_rules,
+        **extra_fields,
     )
 
 
@@ -325,7 +330,7 @@ def build_check_request_contents(
     source_lang: str,
     target_lang: str,
     vocabulary: Vocabulary,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
     *,
     provider: TranslationProvider | None = DEFAULT_PROVIDER,
 ) -> Any:
@@ -349,7 +354,7 @@ def build_check_prompt(
     source_lang: str,
     target_lang: str,
     vocabulary: Vocabulary,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
 ) -> str:
     """Render the plain-text fallback prompt for one QA batch."""
     return build_check_request_contents(
@@ -544,6 +549,7 @@ def run_from_args(args: argparse.Namespace) -> None:
         args.thinking_level,
         provider=provider,
         system_instruction=build_check_system_instruction(args.target_lang),
+        project_rules=resource_context.project_rules,
         flex_mode=args.flex_mode,
         seed=args.seed,
     )
@@ -577,7 +583,7 @@ def run_from_args(args: argparse.Namespace) -> None:
                 source_lang=args.source_lang,
                 target_lang=args.target_lang,
                 vocabulary=None,
-                translation_rules=resource_context.project_rules,
+                translation_rules=None,
                 provider=provider,
             )
 

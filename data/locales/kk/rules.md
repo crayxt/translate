@@ -2,7 +2,7 @@
 
 Use these rules for Kazakh software UI localization.
 These rules govern Kazakh wording, grammar, register, and typography.
-System MUST rules control structural constraints such as placeholders, tags, protected tokens, escapes, and formatting markers.
+System MANDATORY LOCALIZATION INVARIANTS control structural constraints such as placeholders, tags, protected tokens, escapes, and formatting markers.
 Approved glossary terms are mandatory. Apply these rules around approved terms, not instead of them.
 
 ## Priority Order

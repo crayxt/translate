@@ -232,6 +232,7 @@ def build_translation_generation_config(
     *,
     provider: TranslationProvider = DEFAULT_PROVIDER,
     system_instruction: str | None = None,
+    project_rules: str | None = None,
     flex_mode: bool = False,
     seed: int | None = None,
 ) -> Any:
@@ -241,6 +242,7 @@ def build_translation_generation_config(
         thinking_level=thinking_level,
         json_schema=TRANSLATION_RESPONSE_SCHEMA,
         system_instruction=SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        project_rules=project_rules,
         flex_mode=flex_mode,
         seed=seed,
     )
@@ -263,13 +265,13 @@ def build_translation_request_spec(force_non_empty: bool = False) -> TaskRequest
             "Do not merge messages.",
         ),
         payload_lines=(
-            "The payload includes source language, target language, optional project translation rules/instructions, and a `messages` map.",
+            "The payload includes source language, target language, and a `messages` map.",
             "Each non-plural message includes `source` and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
             "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
             VOCABULARY_HINTS,
         ),
         output_lines=(
-            "Return only the corrected final JSON.",
+            "Return only the final JSON.",
             "Keep each translation item's `id` exactly the same as the input key.",
             "For non-plural entries put the translation in `text`.",
             "For plural entries, set `text` to an empty string and return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
@@ -298,14 +300,16 @@ def build_translation_request_payload(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
     force_non_empty: bool = False,
 ) -> dict[str, Any]:
     """Build the structured payload for one translation batch."""
+    extra_fields: Dict[str, Any] = {"force_non_empty": force_non_empty}
+    if translation_rules and str(translation_rules).strip():
+        extra_fields["translation_rules"] = translation_rules
     return build_localization_payload(
         "software_ui_localization", messages, source_lang, target_lang,
-        translation_rules=translation_rules,
-        force_non_empty=force_non_empty,
+        **extra_fields,
     )
 
 
@@ -313,7 +317,7 @@ def build_translation_request_contents(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
     *,
     provider: TranslationProvider | None = DEFAULT_PROVIDER,
     force_non_empty: bool = False,
@@ -339,7 +343,7 @@ def build_prompt(
     messages: Dict[str, Dict[str, Any]],
     source_lang: str,
     target_lang: str,
-    translation_rules: str | None,
+    translation_rules: str | None = None,
     force_non_empty: bool = False,
 ) -> str:
     """Render the plain-text fallback prompt for one translation batch."""
@@ -1120,6 +1124,7 @@ def run_translation(config: TranslationRunConfig) -> None:
     translation_config = build_translation_generation_config(
         config.thinking_level,
         provider=provider,
+        project_rules=resource_context.project_rules,
         flex_mode=config.flex_mode,
         seed=config.seed,
     )
@@ -1153,7 +1158,7 @@ def run_translation(config: TranslationRunConfig) -> None:
             source_lang=config.source_lang,
             target_lang=config.target_lang,
             translation_scope=config.translation_scope,
-            project_rules=resource_context.project_rules,
+            project_rules=None,
             scoped_vocabulary_entries=scoped_vocabulary_entries,
         )
         print(f"\nSaved prepared HTTP request(s) (without API key) to: {saved_dump_path}")
@@ -1179,7 +1184,7 @@ def run_translation(config: TranslationRunConfig) -> None:
                 parallel_requests=parallel_requests,
                 source_lang=config.source_lang,
                 target_lang=config.target_lang,
-                project_rules=resource_context.project_rules,
+                project_rules=None,
                 scoped_vocabulary_entries=scoped_vocabulary_entries,
                 warning_items_by_output_path=warning_items_by_output_path,
             )

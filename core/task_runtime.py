@@ -6,6 +6,7 @@ import sys
 from typing import Any, Callable, Dict
 
 from core.providers import DEFAULT_PROVIDER, TranslationProvider, get_translation_provider, validate_provider_seed
+from core.system_instructions import append_project_rules
 from core.task_resources import TaskResourceContext, load_task_resource_context
 
 
@@ -55,14 +56,15 @@ def build_provider_generation_config(
     thinking_level: str | None = None,
     json_schema: dict[str, Any],
     system_instruction: str,
+    project_rules: str | None = None,
     flex_mode: bool = False,
     seed: int | None = None,
 ) -> Any:
-    """Build a provider generation config with optional seed forwarding."""
+    """Build a provider generation config with optional project rules and seed forwarding."""
     config_kwargs: Dict[str, Any] = {
         "thinking_level": thinking_level,
         "json_schema": json_schema,
-        "system_instruction": system_instruction,
+        "system_instruction": append_project_rules(system_instruction, project_rules),
         "flex_mode": flex_mode,
     }
     if seed is not None:

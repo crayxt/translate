@@ -103,6 +103,9 @@ class TranslateDumpRequestTests(unittest.TestCase):
         self.assertNotIn("x-goog-api-key", {k.lower() for k in req["headers"]})
         self.assertIn("contents", req["body"])
         self.assertIn("systemInstruction", req["body"])
+        self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["systemInstruction"]["parts"][0]["text"])
+        self.assertIn("Keep UI concise.", req["body"]["systemInstruction"]["parts"][0]["text"])
+        self.assertNotIn("translation_rules", json.dumps(req["body"]["contents"]))
         self.assertIn("generationConfig", req["body"])
 
     def test_dump_request_gemini_vertex_flex(self):
@@ -126,6 +129,9 @@ class TranslateDumpRequestTests(unittest.TestCase):
         self.assertEqual(req["body"]["model"], "gpt-5-mini")
         self.assertIn("input", req["body"])
         self.assertIn("instructions", req["body"])
+        self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["instructions"])
+        self.assertIn("Keep UI concise.", req["body"]["instructions"])
+        self.assertNotIn("translation_rules", req["body"]["input"])
         self.assertIn("text", req["body"])
 
     def test_dump_request_deepseek(self):
@@ -136,6 +142,9 @@ class TranslateDumpRequestTests(unittest.TestCase):
         self.assertNotIn("authorization", {k.lower() for k in req["headers"]})
         self.assertEqual(req["body"]["model"], "deepseek-v4-flash")
         self.assertIn("messages", req["body"])
+        self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["messages"][0]["content"])
+        self.assertIn("Keep UI concise.", req["body"]["messages"][0]["content"])
+        self.assertNotIn("translation_rules", req["body"]["messages"][1]["content"])
         self.assertEqual(req["body"]["response_format"], {"type": "json_object"})
 
     def test_dump_request_anthropic(self):
@@ -147,7 +156,32 @@ class TranslateDumpRequestTests(unittest.TestCase):
         self.assertEqual(req["body"]["model"], "claude-sonnet-4-20250514")
         self.assertIn("messages", req["body"])
         self.assertIn("system", req["body"])
+        self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["system"])
+        self.assertIn("Keep UI concise.", req["body"]["system"])
+        self.assertNotIn("translation_rules", json.dumps(req["body"]["messages"]))
         self.assertIn("tools", req["body"])
+
+    def test_generation_configs_include_project_rules_for_translate_check_revise(self):
+        from tasks import check_translations as check_task
+        from tasks import revise_translations as revise_task
+        from core.providers import get_translation_provider
+
+        openai_provider = get_translation_provider("openai")
+        for cfg in (
+            translate_task.build_translation_generation_config(
+                provider=openai_provider,
+                project_rules="Keep labels concise.",
+            ),
+            check_task.build_check_generation_config(
+                provider=openai_provider,
+                project_rules="Keep labels concise.",
+            ),
+            revise_task.build_revision_generation_config(
+                provider=openai_provider,
+                project_rules="Keep labels concise.",
+            ),
+        ):
+            self.assertIn("PROJECT TRANSLATION RULES:\nKeep labels concise.", cfg["instructions"])
 
 
 class GuiDebugRequestTests(unittest.TestCase):

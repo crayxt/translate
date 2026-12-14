@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Glossary\n"
-"POT-Creation-Date: 2026-04-23 02:15+0000\n"
-"PO-Revision-Date: 2026-04-23 02:15+0000\n"
+"POT-Creation-Date: 2026-12-15 11:21+0000\n"
+"PO-Revision-Date: 2026-12-15 11:21+0000\n"
 "Language: kk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -172,6 +172,13 @@ msgctxt "active window or state"
 msgid "active"
 msgstr "белсенді"
 
+#. ID: ad-blocker.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "advertisement blocking tool"
+msgid "ad blocker"
+msgstr "жарнама бұғаттаушысы"
+
 #. ID: adapt.verb.text
 #. POS: verb
 #. Sense: text
@@ -192,6 +199,13 @@ msgstr "адаптер"
 msgctxt "add bookmark or item"
 msgid "add"
 msgstr "қосу"
+
+#. ID: add-on.noun.extension
+#. POS: noun
+#. Sense: extension
+msgctxt "software add-on or browser extension"
+msgid "add-on"
+msgstr "қосымша"
 
 #. ID: added.adjective.already
 #. POS: adjective
@@ -235,6 +249,13 @@ msgstr "адрес"
 msgctxt "browser field where the user enters or sees a web address"
 msgid "address bar"
 msgstr "адрес жолағы"
+
+#. ID: address-book.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "contacts address book"
+msgid "address book"
+msgstr "адрестік кітапша"
 
 #. ID: addressee.noun.envelope
 #. POS: noun
@@ -285,6 +306,13 @@ msgctxt "agenda wizard or document type"
 msgid "agenda"
 msgstr "күн тәртібі"
 
+#. ID: agenda-view.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "list-style agenda calendar view"
+msgid "agenda view"
+msgstr "күн тәртібі көрінісі"
+
 #. ID: aggregate.noun.function
 #. POS: noun
 #. Sense: function
@@ -319,6 +347,20 @@ msgstr "көмекші құралдар"
 msgctxt "airbrush painting tool"
 msgid "airbrush"
 msgstr "аэрограф"
+
+#. ID: airplane-mode.noun.system
+#. POS: noun
+#. Sense: system
+msgctxt "mode disabling wireless radios"
+msgid "airplane mode"
+msgstr "ұшақ режимі"
+
+#. ID: alarm.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "timed alert or alarm"
+msgid "alarm"
+msgstr "дабыл"
 
 #. ID: album.noun.audio
 #. POS: noun
@@ -369,6 +411,27 @@ msgctxt "text or cell alignment"
 msgid "alignment"
 msgstr "туралау"
 
+#. ID: all-mail.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "view showing all email messages"
+msgid "all mail"
+msgstr "барлық пошта"
+
+#. ID: all-day.adjective.calendar
+#. POS: adjective
+#. Sense: calendar
+msgctxt "lasting the entire day"
+msgid "all-day"
+msgstr "күні бойы"
+
+#. ID: all-day-event.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "calendar event spanning an entire day"
+msgid "all-day event"
+msgstr "күні бойғы оқиға"
+
 #. ID: allow.verb.browsing
 #. POS: verb
 #. Sense: browsing
@@ -382,6 +445,13 @@ msgstr "рұқсат ету"
 msgctxt "allowed operation"
 msgid "allowed"
 msgstr "рұқсат етілген"
+
+#. ID: allowlist.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "list of allowed senders or items"
+msgid "allowlist"
+msgstr "рұқсат етілгендер тізімі"
 
 #. ID: alpha.noun.cli
 #. POS: noun
@@ -404,12 +474,12 @@ msgctxt "alphanumeric sorting or input"
 msgid "alphanumeric"
 msgstr "әріптік-сандық"
 
-#. ID: already.adverb.exists
-#. POS: adverb
-#. Sense: exists
-msgctxt "already exists"
-msgid "already"
-msgstr "әлдеқашан"
+#. ID: alt-text.noun.accessibility
+#. POS: noun
+#. Sense: accessibility
+msgctxt "alternative text description for an image"
+msgid "alt text"
+msgstr "балама мәтін"
 
 #. ID: alternate.adjective.row
 #. POS: adjective
@@ -495,6 +565,13 @@ msgctxt "animated graphic or text animation"
 msgid "animation"
 msgstr "анимация"
 
+#. ID: anniversary.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "annual anniversary event"
+msgid "anniversary"
+msgstr "мерейтой"
+
 #. ID: annotation.noun.map
 #. POS: noun
 #. Sense: map
@@ -509,12 +586,19 @@ msgctxt "“marching ants” selection border animation"
 msgid "ants"
 msgstr "құмырсқалар"
 
-#. ID: any.determiner.item
-#. POS: determiner
-#. Sense: item
-msgctxt "any item or value"
-msgid "any"
-msgstr "кез келген"
+#. ID: api.noun.dev
+#. POS: noun
+#. Sense: dev
+msgctxt "Application Programming Interface"
+msgid "API"
+msgstr "API"
+
+#. ID: api-key.noun.dev
+#. POS: noun
+#. Sense: dev
+msgctxt "API authentication key"
+msgid "API key"
+msgstr "API кілті"
 
 #. ID: app.noun.application
 #. POS: noun
@@ -537,13 +621,6 @@ msgctxt "software application"
 msgid "application"
 msgstr "қолданба"
 
-#. ID: applied.verb.changes
-#. POS: verb
-#. Sense: changes
-msgctxt "changes or updates applied"
-msgid "applied"
-msgstr "қолданылды"
-
 #. ID: apply.verb.changes
 #. POS: verb
 #. Sense: changes
@@ -557,6 +634,13 @@ msgstr "қолдану"
 msgctxt "apply or implement a method"
 msgid "apply"
 msgstr "іске асыру"
+
+#. ID: appointment.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "scheduled appointment"
+msgid "appointment"
+msgstr "белгіленген кездесу"
 
 #. ID: arabic.adjective.numerals
 #. POS: adjective
@@ -727,12 +811,26 @@ msgctxt "attach device"
 msgid "attach"
 msgstr "тіркеу"
 
+#. ID: attach-file.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "attach a file to a message"
+msgid "attach file"
+msgstr "файл тіркеу"
+
 #. ID: attachment.noun.file
 #. POS: noun
 #. Sense: file
 msgctxt "file attachment"
 msgid "attachment"
 msgstr "тіркеме"
+
+#. ID: attendee.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "invited meeting attendee"
+msgid "attendee"
+msgstr "қатысушы"
 
 #. ID: attribute.noun.object
 #. POS: noun
@@ -800,7 +898,7 @@ msgstr "авторизация"
 #. ID: auto.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "auto attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "auto"
 msgstr "авто"
 
@@ -810,6 +908,13 @@ msgstr "авто"
 msgctxt "automatic redaction feature"
 msgid "auto-redact"
 msgstr "автобүркемелеу"
+
+#. ID: auto-reply.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "automatic reply message"
+msgid "auto-reply"
+msgstr "автожауап"
 
 #. ID: autoabstract.noun.automatic
 #. POS: noun
@@ -831,6 +936,13 @@ msgstr "автоматты түрде қабылдау"
 msgctxt "automatic caption feature"
 msgid "autocaption"
 msgstr "автотақырыптама"
+
+#. ID: autocomplete.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "automatic text completion"
+msgid "autocomplete"
+msgstr "автотолтыру"
 
 #. ID: autocorrect.noun.command
 #. POS: noun
@@ -877,14 +989,14 @@ msgstr "автожасыру"
 #. ID: automatic.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "automatic attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "automatic"
-msgstr "автоматты түрде"
+msgstr "автоматты"
 
 #. ID: automatically.adverb.default
 #. POS: adverb
 #. Sense: default
-msgctxt "automatically manner or direction in UI or technical behavior"
+msgctxt "UI adverb"
 msgid "automatically"
 msgstr "автоматты түрде"
 
@@ -902,6 +1014,13 @@ msgctxt "feature to automatically create an outline of data"
 msgid "autooutline"
 msgstr "автоқұрылым"
 
+#. ID: autosave.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "automatic periodic saving"
+msgid "autosave"
+msgstr "автосақтау"
+
 #. ID: autosize.noun.automatic
 #. POS: noun
 #. Sense: automatic
@@ -916,6 +1035,13 @@ msgctxt "AutoText entry or glossary item"
 msgid "autotext"
 msgstr "автомәтін"
 
+#. ID: availability.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "user free/busy schedule availability"
+msgid "availability"
+msgstr "қолжетімділік"
+
 #. ID: available.adjective.availability
 #. POS: adjective
 #. Sense: availability
@@ -923,6 +1049,13 @@ msgstr "автомәтін"
 msgctxt "item, feature, service, or update that is available for use"
 msgid "available"
 msgstr "қолжетімді"
+
+#. ID: avatar.noun.profile
+#. POS: noun
+#. Sense: profile
+msgctxt "user profile picture"
+msgid "avatar"
+msgstr "аватар"
 
 #. ID: average.noun.value
 #. POS: noun
@@ -937,6 +1070,13 @@ msgstr "орташа"
 msgctxt "avoid links or footnotes"
 msgid "avoid"
 msgstr "болдырмау"
+
+#. ID: awaiting-response.phrase.calendar
+#. POS: phrase
+#. Sense: calendar
+msgctxt "invitation awaiting attendee reply"
+msgid "awaiting response"
+msgstr "жауап күтілуде"
 
 #. ID: away.adjective.presence
 #. POS: adjective
@@ -966,10 +1106,17 @@ msgctxt "chart axis"
 msgid "axis"
 msgstr "ось"
 
+#. ID: back.adverb.navigation
+#. POS: adverb
+#. Sense: navigation
+msgctxt "navigate to the previous screen or page"
+msgid "back"
+msgstr "артқа"
+
 #. ID: background.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "background as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "background"
 msgstr "фон"
 
@@ -997,16 +1144,23 @@ msgstr "кері қадағалау"
 #. ID: backup.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "backup as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "backup"
 msgstr "сақтық көшірме"
 
 #. ID: backward.adverb.default
 #. POS: adverb
 #. Sense: default
-msgctxt "backward manner or direction in UI or technical behavior"
+msgctxt "UI adverb"
 msgid "backward"
 msgstr "артқа"
+
+#. ID: badge.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "small status or count badge"
+msgid "badge"
+msgstr "белгіше"
 
 #. ID: balance.noun.audio
 #. POS: noun
@@ -1018,14 +1172,14 @@ msgstr "теңгерім"
 #. ID: band.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "band as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "band"
 msgstr "жолақ"
 
 #. ID: bandwidth.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "bandwidth as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "bandwidth"
 msgstr "өткізу жолағы"
 
@@ -1113,40 +1267,19 @@ msgctxt "Bengali language or Bengali characters"
 msgid "bengali"
 msgstr "бенгал"
 
-#. ID: between.preposition.separator
-#. POS: preposition
-#. Sense: separator
-msgctxt "separator or position between marks or categories"
-msgid "between"
-msgstr "арасында"
-
 #. ID: bevel.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "bevel as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "bevel"
 msgstr "бедер"
 
 #. ID: bibliography.noun.entries
 #. POS: noun
 #. Sense: entries
-msgctxt "bibliography entries"
+msgctxt "bibliography entry or table"
 msgid "bibliography"
 msgstr "библиография"
-
-#. ID: bibliography.noun.table
-#. POS: noun
-#. Sense: table
-msgctxt "bibliography table or entry"
-msgid "bibliography"
-msgstr "библиография"
-
-#. ID: big.adjective.regular
-#. POS: adjective
-#. Sense: regular
-msgctxt "regular expression too big"
-msgid "big"
-msgstr "үлкен"
 
 #. ID: binary.adjective.package
 #. POS: adjective
@@ -1162,10 +1295,24 @@ msgctxt "binding space or page layout binding"
 msgid "binding"
 msgstr "түптеу"
 
+#. ID: biometrics.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "biometric authentication such as fingerprint or face"
+msgid "biometrics"
+msgstr "биометрия"
+
+#. ID: birthday.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "birthday calendar event"
+msgid "birthday"
+msgstr "туған күн"
+
 #. ID: bit.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "bit as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "bit"
 msgstr "бит"
 
@@ -1179,16 +1326,30 @@ msgstr "биттік кескін"
 #. ID: bitrate.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "bitrate as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "bitrate"
 msgstr "битрейт"
+
+#. ID: biweekly.adverb.recurrence
+#. POS: adverb
+#. Sense: recurrence
+msgctxt "repeating every two weeks"
+msgid "biweekly"
+msgstr "екі апта сайын"
 
 #. ID: black.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "black appearance, style, or display option"
+msgctxt "display option"
 msgid "black"
 msgstr "қара"
+
+#. ID: blacklist.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "list of blocked or banned senders"
+msgid "blacklist"
+msgstr "бұғатталғандар тізімі"
 
 #. ID: blank.adjective.paragraph
 #. POS: adjective
@@ -1226,12 +1387,33 @@ msgctxt "prevent content, network traffic, or a sender from getting through"
 msgid "block"
 msgstr "бұғаттау"
 
+#. ID: block-sender.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "block future messages from a sender"
+msgid "block sender"
+msgstr "жіберушіні бұғаттау"
+
+#. ID: blocklist.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "list of blocked senders or items"
+msgid "blocklist"
+msgstr "бұғатталғандар тізімі"
+
 #. ID: blue.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "blue appearance, style, or display option"
+msgctxt "display option"
 msgid "blue"
 msgstr "көк"
+
+#. ID: bluetooth.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "Bluetooth wireless technology"
+msgid "Bluetooth"
+msgstr "Bluetooth"
 
 #. ID: blur.verb.filter
 #. POS: verb
@@ -1250,7 +1432,7 @@ msgstr "негізгі мәтін"
 #. ID: bold.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "bold appearance, style, or display option"
+msgctxt "display option"
 msgid "bold"
 msgstr "жуан"
 
@@ -1264,9 +1446,16 @@ msgstr "кітап"
 #. ID: bookmark.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "bookmark as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "bookmark"
 msgstr "бетбелгі"
+
+#. ID: bookmarks-bar.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "browser bookmarks toolbar"
+msgid "bookmarks bar"
+msgstr "бетбелгілер панелі"
 
 #. ID: bool.noun.boolean
 #. POS: noun
@@ -1278,7 +1467,7 @@ msgstr "логикалық"
 #. ID: boolean.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "boolean attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "boolean"
 msgstr "логикалық"
 
@@ -1292,7 +1481,7 @@ msgstr "шекара"
 #. ID: bottom.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "bottom attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "bottom"
 msgstr "төменгі"
 
@@ -1320,7 +1509,7 @@ msgstr "жақшалар"
 #. ID: branch.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "branch as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "branch"
 msgstr "тармақ"
 
@@ -1330,6 +1519,13 @@ msgstr "тармақ"
 msgctxt "paper brand or label stock brand"
 msgid "brand"
 msgstr "марка"
+
+#. ID: breadcrumb.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "hierarchical navigation breadcrumb trail"
+msgid "breadcrumb"
+msgstr "навигация тізбегі"
 
 #. ID: break.noun.line
 #. POS: noun
@@ -1348,7 +1544,7 @@ msgstr "тоқтату нүктесі"
 #. ID: brightness.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "brightness as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "brightness"
 msgstr "жарықтық"
 
@@ -1365,13 +1561,6 @@ msgstr "жарықтық пен контраст"
 msgctxt "brochure printing mode"
 msgid "brochure"
 msgstr "брошюра"
-
-#. ID: broke.verb.operation
-#. POS: verb
-#. Sense: operation
-msgctxt "operation broke something"
-msgid "broke"
-msgstr "бұзды"
 
 #. ID: broken.adjective.link
 #. POS: adjective
@@ -1390,14 +1579,14 @@ msgstr "қоңыр"
 #. ID: browse.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to browse in the UI or technical workflow"
+msgctxt "UI action"
 msgid "browse"
 msgstr "шолу"
 
 #. ID: browser.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "browser as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "browser"
 msgstr "браузер"
 
@@ -1412,7 +1601,7 @@ msgstr "бет"
 #. ID: brush.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "brush as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "brush"
 msgstr "қылқалам"
 
@@ -1440,7 +1629,7 @@ msgstr "контакт"
 #. ID: buffer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "buffer as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "buffer"
 msgstr "буфер"
 
@@ -1454,7 +1643,7 @@ msgstr "ақаулар"
 #. ID: build.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to build in the UI or technical workflow"
+msgctxt "UI action"
 msgid "build"
 msgstr "құрастыру"
 
@@ -1500,17 +1689,24 @@ msgctxt "business card or business contact field"
 msgid "business"
 msgstr "іскерлік"
 
+#. ID: busy.adjective.calendar
+#. POS: adjective
+#. Sense: calendar
+msgctxt "unavailable or busy schedule status"
+msgid "busy"
+msgstr "бос емес"
+
 #. ID: button.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "button as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "button"
 msgstr "батырма"
 
 #. ID: byte.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "byte as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "byte"
 msgstr "байт"
 
@@ -1524,16 +1720,9 @@ msgstr "кэш"
 #. ID: caching.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "caching as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "caching"
 msgstr "кэштеу"
-
-#. ID: calc.noun.libreoffice
-#. POS: noun
-#. Sense: libreoffice
-msgctxt "LibreOffice Calc module"
-msgid "calc"
-msgstr "Calc"
 
 #. ID: calculate.verb.values
 #. POS: verb
@@ -1555,6 +1744,13 @@ msgstr "есептеу"
 msgctxt "calendar app or source"
 msgid "calendar"
 msgstr "күнтізбе"
+
+#. ID: calendar-feed.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "subscribable calendar feed (iCalendar)"
+msgid "calendar feed"
+msgstr "күнтізбе арнасы"
 
 #. ID: calibrate.verb.device
 #. POS: verb
@@ -1587,7 +1783,7 @@ msgstr "камера"
 #. ID: cancel.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to cancel in the UI or technical workflow"
+msgctxt "UI action"
 msgid "cancel"
 msgstr "бас тарту"
 
@@ -1636,7 +1832,7 @@ msgstr "жазулар"
 #. ID: capture.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to capture in the UI or technical workflow"
+msgctxt "UI action"
 msgid "capture"
 msgstr "түсіру"
 
@@ -1675,6 +1871,13 @@ msgctxt "character case or match-case option"
 msgid "case"
 msgstr "регистр"
 
+#. ID: case-sensitive.adjective.search
+#. POS: adjective
+#. Sense: search
+msgctxt "distinguishing uppercase and lowercase letters"
+msgid "case-sensitive"
+msgstr "регистрді ескеретін"
+
 #. ID: cast.verb.shadow
 #. POS: verb
 #. Sense: shadow
@@ -1696,13 +1899,6 @@ msgctxt "category field or value class"
 msgid "category"
 msgstr "санат"
 
-#. ID: caused.verb.error
-#. POS: verb
-#. Sense: error
-msgctxt "error or action caused issue"
-msgid "caused"
-msgstr "себеп болды"
-
 #. ID: cc.noun.carbon
 #. POS: noun
 #. Sense: carbon
@@ -1720,7 +1916,7 @@ msgstr "ұяшық"
 #. ID: center.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "center as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "center"
 msgstr "орта"
 
@@ -1748,9 +1944,16 @@ msgstr "сертификат"
 #. ID: change.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to change in the UI or technical workflow"
+msgctxt "UI action"
 msgid "change"
 msgstr "өзгерту"
+
+#. ID: change-password.verb-phrase.auth
+#. POS: verb phrase
+#. Sense: auth
+msgctxt "update an account password"
+msgid "change password"
+msgstr "парольді өзгерту"
 
 #. ID: changed.adjective.value
 #. POS: adjective
@@ -1769,14 +1972,14 @@ msgstr "өзгерістер журналы"
 #. ID: channel.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "channel as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "channel"
 msgstr "арна"
 
 #. ID: chapter.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "chapter as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "chapter"
 msgstr "тарау"
 
@@ -1822,6 +2025,13 @@ msgctxt "check validity or status"
 msgid "check"
 msgstr "тексеру"
 
+#. ID: check-box.noun.control
+#. POS: noun
+#. Sense: control
+msgctxt "checkbox UI control"
+msgid "check box"
+msgstr "құсбелгі"
+
 #. ID: check-for-updates.verb-phrase.software
 #. POS: verb phrase
 #. Sense: software
@@ -1851,19 +2061,26 @@ msgctxt "automatic spell checking"
 msgid "checking"
 msgstr "тексеру"
 
+#. ID: checklist.noun.tasks
+#. POS: noun
+#. Sense: tasks
+msgctxt "checkable list of items"
+msgid "checklist"
+msgstr "тексеру тізімі"
+
 #. ID: checksum.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "checksum as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "checksum"
 msgstr "бақылау сомасы"
 
 #. ID: child.noun.process
 #. POS: noun
 #. Sense: process
-msgctxt "process"
+msgctxt "child process"
 msgid "child"
-msgstr "еншілес (процесс)"
+msgstr "еншілес"
 
 #. ID: chinese.noun.language
 #. POS: noun
@@ -1875,14 +2092,7 @@ msgstr "қытай"
 #. ID: circle.noun.brush
 #. POS: noun
 #. Sense: brush
-msgctxt "circle brush or circular shape"
-msgid "circle"
-msgstr "шеңбер"
-
-#. ID: circle.noun.circular
-#. POS: noun
-#. Sense: circular
-msgctxt "circular control or shape"
+msgctxt "circle shape or circular brush"
 msgid "circle"
 msgstr "шеңбер"
 
@@ -1952,7 +2162,7 @@ msgstr "тазарту"
 #. ID: click.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to click in the UI or application workflow"
+msgctxt "UI action"
 msgid "click"
 msgstr "шерту"
 
@@ -2005,6 +2215,13 @@ msgctxt "close window or dialog"
 msgid "close"
 msgstr "жабу"
 
+#. ID: closed-captions.noun.accessibility
+#. POS: noun
+#. Sense: accessibility
+msgctxt "closed captions including audio descriptions"
+msgid "closed captions"
+msgstr "жасырын субтитрлер"
+
 #. ID: closing.noun.file
 #. POS: noun
 #. Sense: file
@@ -2019,6 +2236,13 @@ msgctxt "cloud or point cloud"
 msgid "cloud"
 msgstr "бұлт"
 
+#. ID: cloud-storage.noun.storage
+#. POS: noun
+#. Sense: storage
+msgctxt "online cloud storage service"
+msgid "cloud storage"
+msgstr "бұлттық қойма"
+
 #. ID: code.noun.expression
 #. POS: noun
 #. Sense: expression
@@ -2029,7 +2253,7 @@ msgstr "код"
 #. ID: codec.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "codec as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "codec"
 msgstr "кодек"
 
@@ -2071,14 +2295,14 @@ msgstr "қос нүкте"
 #. ID: color.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "color as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "color"
 msgstr "түс"
 
 #. ID: colored.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "colored appearance, style, or display option"
+msgctxt "display option"
 msgid "colored"
 msgstr "түрлі-түсті"
 
@@ -2099,7 +2323,7 @@ msgstr "түстер картасы"
 #. ID: column.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "column as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "column"
 msgstr "баған"
 
@@ -2131,6 +2355,13 @@ msgctxt "combo box control"
 msgid "combo"
 msgstr "құрама өріс"
 
+#. ID: combo-box.noun.control
+#. POS: noun
+#. Sense: control
+msgctxt "editable drop-down list control"
+msgid "combo box"
+msgstr "құрама тізім"
+
 #. ID: comma.noun.separated
 #. POS: noun
 #. Sense: separated
@@ -2141,7 +2372,7 @@ msgstr "үтір"
 #. ID: command.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "command as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "command"
 msgstr "команда"
 
@@ -2158,6 +2389,13 @@ msgstr "командалық жол"
 msgctxt "table or field comment"
 msgid "comment"
 msgstr "түсініктеме"
+
+#. ID: commit.noun.git
+#. POS: noun
+#. Sense: git
+msgctxt "version-control commit"
+msgid "commit"
+msgstr "коммит"
 
 #. ID: compact.adjective.interface
 #. POS: adjective
@@ -2208,6 +2446,13 @@ msgctxt "completed state"
 msgid "complete"
 msgstr "аяқталды"
 
+#. ID: completed.adjective.tasks
+#. POS: adjective
+#. Sense: tasks
+msgctxt "finished or completed task state"
+msgid "completed"
+msgstr "аяқталған"
+
 #. ID: completely.adverb.complete
 #. POS: adverb
 #. Sense: complete
@@ -2232,9 +2477,16 @@ msgstr "күрделі"
 #. ID: component.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "component as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "component"
 msgstr "компонент"
+
+#. ID: compose.verb.email
+#. POS: verb
+#. Sense: email
+msgctxt "write a new email message"
+msgid "compose"
+msgstr "хат жазу"
 
 #. ID: composite.noun.mode
 #. POS: noun
@@ -2274,7 +2526,7 @@ msgstr "сығылуда"
 #. ID: compression.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "compression as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "compression"
 msgstr "сығу"
 
@@ -2414,7 +2666,7 @@ msgstr "қосылуда"
 #. ID: connection.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "connection as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "connection"
 msgstr "қосылым"
 
@@ -2424,6 +2676,13 @@ msgstr "қосылым"
 msgctxt "line"
 msgid "connector"
 msgstr "байланыстыратын сызық"
+
+#. ID: console.noun.cli
+#. POS: noun
+#. Sense: cli
+msgctxt "developer or system console"
+msgid "console"
+msgstr "консоль"
 
 #. ID: consolidate.verb.combine
 #. POS: verb
@@ -2452,6 +2711,13 @@ msgstr "шектеу"
 msgctxt "contacts source"
 msgid "contact"
 msgstr "контакт"
+
+#. ID: contact-group.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "group of contacts"
+msgid "contact group"
+msgstr "контактілер тобы"
 
 #. ID: contact-support.verb-phrase.support
 #. POS: verb phrase
@@ -2489,6 +2755,13 @@ msgctxt "context menu or action context"
 msgid "context"
 msgstr "контекст"
 
+#. ID: context-menu.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "right-click context menu"
+msgid "context menu"
+msgstr "контекстік мәзір"
+
 #. ID: contextual.adjective.toolbar
 #. POS: adjective
 #. Sense: toolbar
@@ -2499,7 +2772,7 @@ msgstr "контексттік"
 #. ID: continue.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to continue in the UI or technical workflow"
+msgctxt "UI action"
 msgid "continue"
 msgstr "жалғастыру"
 
@@ -2527,7 +2800,7 @@ msgstr "контраст"
 #. ID: control.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "control as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "control"
 msgstr "басқару"
 
@@ -2559,10 +2832,17 @@ msgctxt "format or unit converter"
 msgid "converter"
 msgstr "түрлендіргіш"
 
+#. ID: cookie.noun.web
+#. POS: noun
+#. Sense: web
+msgctxt "browser HTTP cookie"
+msgid "cookie"
+msgstr "cookie"
+
 #. ID: coordinate.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "coordinate as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "coordinate"
 msgstr "координата"
 
@@ -2598,9 +2878,16 @@ msgstr "көшірме"
 #. ID: copy.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to copy in the UI or technical workflow"
+msgctxt "UI action"
 msgid "copy"
 msgstr "көшіру"
+
+#. ID: copy-link.verb-phrase.action
+#. POS: verb phrase
+#. Sense: action
+msgctxt "copy a URL or hyperlink to the clipboard"
+msgid "copy link"
+msgstr "сілтемені көшіру"
 
 #. ID: copying.adjective.progress
 #. POS: adjective
@@ -2668,7 +2955,7 @@ msgstr "санау"
 #. ID: countdown.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "countdown as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "countdown"
 msgstr "кері санау"
 
@@ -2703,7 +2990,7 @@ msgstr "қаптама"
 #. ID: create.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to create in the UI or technical workflow"
+msgctxt "UI action"
 msgid "create"
 msgstr "жасау"
 
@@ -2745,14 +3032,14 @@ msgstr "критерийлер"
 #. ID: critical.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "critical attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "critical"
 msgstr "критикалық"
 
 #. ID: crop.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to crop in the UI or technical workflow"
+msgctxt "UI action"
 msgid "crop"
 msgstr "қиып жіберу"
 
@@ -2808,16 +3095,16 @@ msgstr "валюта"
 #. ID: cursor.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "cursor as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "cursor"
 msgstr "курсор"
 
 #. ID: curve.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "curve as a visual style, graphics, or display term"
+msgctxt "curve line or graphic shape"
 msgid "curve"
-msgstr "қисық (сызық)"
+msgstr "қисық"
 
 #. ID: curved.adjective.segment
 #. POS: adjective
@@ -2829,7 +3116,7 @@ msgstr "қисық"
 #. ID: custom.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "custom attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "custom"
 msgstr "пайдаланушылық"
 
@@ -2871,7 +3158,7 @@ msgstr "көгілдір"
 #. ID: cycle.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to cycle in the UI or technical workflow"
+msgctxt "UI action"
 msgid "cycle"
 msgstr "ауыстырып өту"
 
@@ -2885,9 +3172,16 @@ msgstr "цилиндр"
 #. ID: daemon.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "daemon as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "daemon"
 msgstr "қызмет"
+
+#. ID: daily.adverb.recurrence
+#. POS: adverb
+#. Sense: recurrence
+msgctxt "repeating every day"
+msgid "daily"
+msgstr "күн сайын"
 
 #. ID: dark.adjective.color
 #. POS: adjective
@@ -2895,6 +3189,13 @@ msgstr "қызмет"
 msgctxt "dark color scheme or dark variant"
 msgid "dark"
 msgstr "қою"
+
+#. ID: dark-mode.noun.theme
+#. POS: noun
+#. Sense: theme
+msgctxt "dark UI color scheme"
+msgid "dark mode"
+msgstr "қою режим"
 
 #. ID: dash.noun.line
 #. POS: noun
@@ -2913,14 +3214,14 @@ msgstr "бақылау тақтасы"
 #. ID: data.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "data as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "data"
 msgstr "деректер"
 
 #. ID: database.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "database as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "database"
 msgstr "дерекқор"
 
@@ -2945,6 +3246,13 @@ msgctxt "date filter or file date"
 msgid "date"
 msgstr "күн"
 
+#. ID: date-format.noun.locale
+#. POS: noun
+#. Sense: locale
+msgctxt "formatting pattern for dates"
+msgid "date format"
+msgstr "күн пішімі"
+
 #. ID: datetime.noun.datetime
 #. POS: noun
 #. Sense: datetime
@@ -2958,6 +3266,13 @@ msgstr "күн мен уақыт"
 msgctxt "time unit"
 msgid "day"
 msgstr "күн"
+
+#. ID: day-view.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "single-day calendar view"
+msgid "day view"
+msgstr "күн көрінісі"
 
 #. ID: dbase.noun.database
 #. POS: noun
@@ -2973,12 +3288,26 @@ msgctxt "feature or hyphenation deactivated"
 msgid "deactivated"
 msgstr "белсенді емес етілген"
 
+#. ID: deadline.noun.tasks
+#. POS: noun
+#. Sense: tasks
+msgctxt "final deadline for a task"
+msgid "deadline"
+msgstr "соңғы мерзім"
+
 #. ID: debug.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to debug in the UI or technical workflow"
+msgctxt "UI action"
 msgid "debug"
 msgstr "жөндеу"
+
+#. ID: debugger.noun.dev
+#. POS: noun
+#. Sense: dev
+msgctxt "software debugging tool"
+msgid "debugger"
+msgstr "жөндеуші"
 
 #. ID: debugging.noun.output
 #. POS: noun
@@ -3001,19 +3330,33 @@ msgctxt "sidebar deck or styles deck"
 msgid "deck"
 msgstr "панель"
 
+#. ID: decline.verb.calendar
+#. POS: verb
+#. Sense: calendar
+msgctxt "decline an invitation or request"
+msgid "decline"
+msgstr "бас тарту"
+
 #. ID: decode.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to decode files, data, media, or application state"
+msgctxt "UI action"
 msgid "decode"
 msgstr "декодтау"
 
 #. ID: decoder.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "decoder as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "decoder"
 msgstr "декодер"
+
+#. ID: decompress.verb.files
+#. POS: verb
+#. Sense: files
+msgctxt "decompress an archive or compressed data"
+msgid "decompress"
+msgstr "тарқату"
 
 #. ID: decorative.adjective.object
 #. POS: adjective
@@ -3081,21 +3424,21 @@ msgstr "градус"
 #. ID: deinterlace.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to deinterlace in the UI or technical workflow"
+msgctxt "UI action"
 msgid "deinterlace"
 msgstr "деинтерлейстеу"
 
 #. ID: delay.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "delay as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "delay"
 msgstr "кідіріс"
 
 #. ID: delete.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to delete in the UI or technical workflow"
+msgctxt "UI action"
 msgid "delete"
 msgstr "өшіру"
 
@@ -3105,6 +3448,13 @@ msgstr "өшіру"
 msgctxt "deleted item"
 msgid "deleted"
 msgstr "өшірілген"
+
+#. ID: deleted-items.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "folder of deleted messages or items"
+msgid "deleted items"
+msgstr "өшірілгендер"
 
 #. ID: deleting.adjective.progress
 #. POS: adjective
@@ -3127,12 +3477,26 @@ msgctxt "field or text delimiter"
 msgid "delimiter"
 msgstr "бөлгіш"
 
+#. ID: delivered.adjective.email
+#. POS: adjective
+#. Sense: email
+msgctxt "message successfully delivered"
+msgid "delivered"
+msgstr "жеткізілді"
+
 #. ID: delivery.noun.mail
 #. POS: noun
 #. Sense: mail
 msgctxt "mail delivery settings"
 msgid "delivery"
 msgstr "жеткізу"
+
+#. ID: delivery-receipt.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "confirmation that an email was delivered"
+msgid "delivery receipt"
+msgstr "жеткізілу растамасы"
 
 #. ID: demote.verb.outline
 #. POS: verb
@@ -3144,7 +3508,7 @@ msgstr "деңгейді түсіру"
 #. ID: demuxer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "demuxer as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "demuxer"
 msgstr "демультиплексор"
 
@@ -3207,7 +3571,7 @@ msgstr "кему ретімен"
 #. ID: description.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "description as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "description"
 msgstr "сипаттама"
 
@@ -3249,9 +3613,16 @@ msgstr "мақсатты орын"
 #. ID: destroy.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to destroy in the UI or technical workflow"
+msgctxt "UI action"
 msgid "destroy"
 msgstr "жою"
+
+#. ID: detach.verb.ui
+#. POS: verb
+#. Sense: ui
+msgctxt "detach a tab, panel, or attachment"
+msgid "detach"
+msgstr "ажырату"
 
 #. ID: detailed.adjective.type
 #. POS: adjective
@@ -3281,13 +3652,6 @@ msgctxt "automatically detected value"
 msgid "detected"
 msgstr "анықталған"
 
-#. ID: detective.noun.calc
-#. POS: noun
-#. Sense: calc
-msgctxt "Calc detective auditing tool"
-msgid "detective"
-msgstr "детектив"
-
 #. ID: determine.verb.type
 #. POS: verb
 #. Sense: type
@@ -3298,21 +3662,21 @@ msgstr "анықтау"
 #. ID: develop.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to develop in the UI or technical workflow"
+msgctxt "UI action"
 msgid "develop"
 msgstr "әзірлеу"
 
 #. ID: developer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "developer as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "developer"
 msgstr "әзірлеуші"
 
 #. ID: device.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "device as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "device"
 msgstr "құрылғы"
 
@@ -3326,8 +3690,15 @@ msgstr "диагностика"
 #. ID: dialog.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "dialog as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "dialog"
+msgstr "сұхбат терезесі"
+
+#. ID: dialog-box.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "dialog window"
+msgid "dialog box"
 msgstr "сұхбат терезесі"
 
 #. ID: diamond.noun.brush
@@ -3343,6 +3714,13 @@ msgstr "ромб"
 msgctxt "spellcheck or custom dictionary"
 msgid "dictionary"
 msgstr "сөздік"
+
+#. ID: diff.noun.dev
+#. POS: noun
+#. Sense: dev
+msgctxt "difference comparison between files or revisions"
+msgid "diff"
+msgstr "айырмашылық"
 
 #. ID: difference.noun.mode
 #. POS: noun
@@ -3371,6 +3749,13 @@ msgstr "цифр"
 msgctxt "digital object identifier or digital content"
 msgid "digital"
 msgstr "цифрлық"
+
+#. ID: digital-signature.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "cryptographic digital signature"
+msgid "digital signature"
+msgstr "цифрлық қолтаңба"
 
 #. ID: dimension.noun.image
 #. POS: noun
@@ -3403,44 +3788,44 @@ msgstr "директива"
 #. ID: directly.adverb.default
 #. POS: adverb
 #. Sense: default
-msgctxt "directly manner or direction in UI or technical behavior"
+msgctxt "UI adverb"
 msgid "directly"
 msgstr "тікелей"
 
 #. ID: directory.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "directory as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "directory"
 msgstr "бума"
 
 #. ID: disable.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to disable in the UI or technical workflow"
+msgctxt "UI action"
 msgid "disable"
 msgstr "сөндіру"
 
 #. ID: disabled.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "disabled attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "disabled"
 msgstr "сөндірілген"
-
-#. ID: disappeared.verb.file
-#. POS: verb
-#. Sense: file
-msgctxt "file or package disappeared"
-msgid "disappeared"
-msgstr "жоғалып кетті"
 
 #. ID: disc.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "disc as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "disc"
 msgstr "диск"
+
+#. ID: discard.verb.action
+#. POS: verb
+#. Sense: action
+msgctxt "discard unsaved changes or draft"
+msgid "discard"
+msgstr "елемеу"
 
 #. ID: disconnect.verb.network
 #. POS: verb
@@ -3469,6 +3854,13 @@ msgstr "дискретті"
 msgctxt "disk space or storage"
 msgid "disk"
 msgstr "диск"
+
+#. ID: dismiss.verb.ui
+#. POS: verb
+#. Sense: ui
+msgctxt "dismiss a notification, banner, or prompt"
+msgid "dismiss"
+msgstr "жабу"
 
 #. ID: display.verb.file
 #. POS: verb
@@ -3501,7 +3893,7 @@ msgstr "біріктірілген"
 #. ID: distance.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "distance as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "distance"
 msgstr "қашықтық"
 
@@ -3547,6 +3939,13 @@ msgctxt "statistical distribution or software distribution"
 msgid "distribution"
 msgstr "үлестірім"
 
+#. ID: distribution-list.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "email distribution list"
+msgid "distribution list"
+msgstr "тарату тізімі"
+
 #. ID: divide.verb.split
 #. POS: verb
 #. Sense: split
@@ -3560,6 +3959,13 @@ msgstr "бөлу"
 msgctxt "arithmetic division operation"
 msgid "division"
 msgstr "бөлу"
+
+#. ID: dns.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "Domain Name System"
+msgid "DNS"
+msgstr "DNS"
 
 #. ID: dock.noun.macos
 #. POS: noun
@@ -3593,7 +3999,7 @@ msgstr "бекіту"
 #. ID: document.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "document as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "document"
 msgstr "құжат"
 
@@ -3614,7 +4020,7 @@ msgstr "домен"
 #. ID: donate.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to donate in the UI or technical workflow"
+msgctxt "UI action"
 msgid "donate"
 msgstr "демеушілік ету"
 
@@ -3677,7 +4083,7 @@ msgstr "екі жақты"
 #. ID: down.adverb.default
 #. POS: adverb
 #. Sense: default
-msgctxt "down manner or direction in UI or technical behavior"
+msgctxt "UI adverb"
 msgid "down"
 msgstr "төмен"
 
@@ -3705,7 +4111,7 @@ msgstr "нұсқасы төмендетілуде"
 #. ID: download.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to download files, data, media, or application state"
+msgctxt "UI action"
 msgid "download"
 msgstr "жүктеп алу"
 
@@ -3731,6 +4137,13 @@ msgctxt "drag operation"
 msgid "drag"
 msgstr "сүйреу"
 
+#. ID: drag-and-drop.verb-phrase.interaction
+#. POS: verb phrase
+#. Sense: interaction
+msgctxt "drag an item and drop it onto a target"
+msgid "drag and drop"
+msgstr "сүйреп апару"
+
 #. ID: draw.noun.libreoffice
 #. POS: noun
 #. Sense: libreoffice
@@ -3751,6 +4164,13 @@ msgstr "сурет салу"
 msgctxt "drawable layer, item, or target object"
 msgid "drawable"
 msgstr "сызылатын нысан"
+
+#. ID: drawer.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "slide-out navigation or content drawer"
+msgid "drawer"
+msgstr "жылжымалы панель"
 
 #. ID: drawing.noun.geometry
 #. POS: noun
@@ -3801,17 +4221,24 @@ msgctxt "dropped image or text"
 msgid "dropped"
 msgstr "тасталған"
 
+#. ID: due-date.noun.tasks
+#. POS: noun
+#. Sense: tasks
+msgctxt "target completion date for a task"
+msgid "due date"
+msgstr "орындау мерзімі"
+
 #. ID: dummy.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "dummy attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "dummy"
 msgstr "бос"
 
 #. ID: dump.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "dump as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "dump"
 msgstr "дамп"
 
@@ -3832,7 +4259,7 @@ msgstr "көшірмесі жасалған"
 #. ID: duration.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "duration as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "duration"
 msgstr "ұзақтық"
 
@@ -3842,13 +4269,6 @@ msgstr "ұзақтық"
 msgctxt "dynamic behavior or dynamic setting"
 msgid "dynamic"
 msgstr "динамикалық"
-
-#. ID: each.determiner.search
-#. POS: determiner
-#. Sense: search
-msgctxt "search each file"
-msgid "each"
-msgstr "әрбір"
 
 #. ID: east.noun.direction
 #. POS: noun
@@ -3874,7 +4294,7 @@ msgstr "қабырға"
 #. ID: edit.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to edit in the UI or technical workflow"
+msgctxt "UI action"
 msgid "edit"
 msgstr "түзету"
 
@@ -3897,7 +4317,7 @@ msgstr "түзетілген"
 #. Sense: document
 msgctxt "document or file editing"
 msgid "editing"
-msgstr "өңдеу"
+msgstr "түзету"
 
 #. ID: editor.noun.window
 #. POS: noun
@@ -3909,7 +4329,7 @@ msgstr "өңдегіш"
 #. ID: effect.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "effect as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "effect"
 msgstr "эффект"
 
@@ -3962,6 +4382,41 @@ msgctxt "send by email"
 msgid "email"
 msgstr "эл. пошта"
 
+#. ID: email-address.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "electronic mail address"
+msgid "email address"
+msgstr "эл. пошта адресі"
+
+#. ID: email-alias.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "alternate email address alias"
+msgid "email alias"
+msgstr "эл. пошта бүркеншік аты"
+
+#. ID: email-client.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "email desktop or mobile application"
+msgid "email client"
+msgstr "пошта клиенті"
+
+#. ID: email-header.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "technical header lines of an email message"
+msgid "email header"
+msgstr "хат тақырыптамасы"
+
+#. ID: email-signature.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "footer signature appended to outgoing emails"
+msgid "email signature"
+msgstr "эл. пошта қолтаңбасы"
+
 #. ID: embed.verb.object
 #. POS: verb
 #. Sense: object
@@ -3979,9 +4434,9 @@ msgstr "ендірілген"
 #. ID: emboss.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to emboss in the UI or technical workflow"
+msgctxt "UI action"
 msgid "emboss"
-msgstr "барельеф"
+msgstr "бедерлеу"
 
 #. ID: embossed.adjective.text
 #. POS: adjective
@@ -4004,17 +4459,31 @@ msgctxt "empty name or empty folder"
 msgid "empty"
 msgstr "бос"
 
+#. ID: empty-spam.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "permanently delete all messages in Spam"
+msgid "empty spam"
+msgstr "спамды тазарту"
+
+#. ID: empty-trash.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "permanently delete all items in Trash"
+msgid "empty trash"
+msgstr "қоқыс шелегін тазарту"
+
 #. ID: enable.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to enable in the UI or technical workflow"
+msgctxt "UI action"
 msgid "enable"
 msgstr "іске қосу"
 
 #. ID: enabled.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "enabled attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "enabled"
 msgstr "іске қосылған"
 
@@ -4035,28 +4504,28 @@ msgstr "ішіндегі"
 #. ID: encoder.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "encoder as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "encoder"
 msgstr "кодтаушы"
 
 #. ID: encoding.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "encoding as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "encoding"
 msgstr "кодтау"
 
 #. ID: encrypted.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "encrypted attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "encrypted"
 msgstr "шифрленген"
 
 #. ID: encryption.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "encryption as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "encryption"
 msgstr "шифрлеу"
 
@@ -4067,10 +4536,31 @@ msgctxt "end point or range end"
 msgid "end"
 msgstr "соңы"
 
+#. ID: end-date.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event or task end date"
+msgid "end date"
+msgstr "аяқталу күні"
+
+#. ID: end-time.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event or task end time"
+msgid "end time"
+msgstr "аяқталу уақыты"
+
+#. ID: end-to-end-encryption.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "end-to-end message encryption"
+msgid "end-to-end encryption"
+msgstr "өтпелі шифрлеу"
+
 #. ID: endnote.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "endnote as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "endnote"
 msgstr "соңдық нұсқама"
 
@@ -4126,7 +4616,7 @@ msgstr "тіркеу"
 #. ID: enter.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to enter in the UI or technical workflow"
+msgctxt "UI action"
 msgid "enter"
 msgstr "енгізу"
 
@@ -4203,7 +4693,7 @@ msgstr "өшіру"
 #. ID: error.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "error as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "error"
 msgstr "қате"
 
@@ -4220,6 +4710,13 @@ msgstr "экрандау"
 msgctxt "essential package"
 msgid "essential"
 msgstr "міндетті"
+
+#. ID: ethernet.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "wired Ethernet network"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 #. ID: event.noun.dashboard
 #. POS: noun
@@ -4248,13 +4745,6 @@ msgstr "дәл"
 msgctxt "examples label in help text"
 msgid "examples"
 msgstr "мысалдар"
-
-#. ID: exceeded.verb.limit
-#. POS: verb
-#. Sense: limit
-msgctxt "limit exceeded"
-msgid "exceeded"
-msgstr "асып кетті"
 
 #. ID: exception.noun.spellcheck
 #. POS: noun
@@ -4372,7 +4862,7 @@ msgstr "экспоненциалды"
 #. ID: export.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to export in the UI or technical workflow"
+msgctxt "UI action"
 msgid "export"
 msgstr "экспорттау"
 
@@ -4393,7 +4883,7 @@ msgstr "экспорттау"
 #. ID: expression.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "expression as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "expression"
 msgstr "өрнек"
 
@@ -4429,7 +4919,7 @@ msgstr "кеңейтім"
 #. ID: extent.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "extent as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "extent"
 msgstr "қамту аймағы"
 
@@ -4485,7 +4975,7 @@ msgstr "бет"
 #. ID: factor.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "factor as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "factor"
 msgstr "коэффициент"
 
@@ -4506,7 +4996,7 @@ msgstr "сәтсіз аяқталу"
 #. ID: failed.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "failed attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "failed"
 msgstr "сәтсіз аяқталды"
 
@@ -4541,7 +5031,7 @@ msgstr "фарси"
 #. ID: fast.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "fast attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "fast"
 msgstr "жылдам"
 
@@ -4551,6 +5041,13 @@ msgstr "жылдам"
 msgctxt "favorite places or characters"
 msgid "favorite"
 msgstr "таңдаулы"
+
+#. ID: favorites.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "favorite or starred items list"
+msgid "favorites"
+msgstr "таңдаулылар"
 
 #. ID: fax.noun.field
 #. POS: noun
@@ -4618,7 +5115,7 @@ msgstr "азырақ"
 #. ID: field.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "field as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "field"
 msgstr "өріс"
 
@@ -4632,14 +5129,35 @@ msgstr "сурет"
 #. ID: file.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "file as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "file"
 msgstr "файл"
+
+#. ID: file-path.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "filesystem path to a file"
+msgid "file path"
+msgstr "файл жолы"
+
+#. ID: file-size.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "size of a file in bytes"
+msgid "file size"
+msgstr "файл өлшемі"
+
+#. ID: file-type.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "file format or MIME type"
+msgid "file type"
+msgstr "файл түрі"
 
 #. ID: filename.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "filename as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "filename"
 msgstr "файл атауы"
 
@@ -4667,14 +5185,14 @@ msgstr "толтырылған"
 #. ID: filter.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "filter as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "filter"
 msgstr "сүзгі"
 
 #. ID: filter.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to filter in the UI or technical workflow"
+msgctxt "UI action"
 msgid "filter"
 msgstr "сүзгілеу"
 
@@ -4706,6 +5224,13 @@ msgctxt "find files and folders"
 msgid "find"
 msgstr "табу"
 
+#. ID: find-and-replace.verb-phrase.editing
+#. POS: verb phrase
+#. Sense: editing
+msgctxt "search and replace text"
+msgid "find and replace"
+msgstr "табу және алмастыру"
+
 #. ID: fingerprint.noun.authentication
 #. POS: noun
 #. Sense: authentication
@@ -4719,6 +5244,13 @@ msgstr "саусақ ізі"
 msgctxt "finish operation"
 msgid "finish"
 msgstr "аяқтау"
+
+#. ID: firewall.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "network firewall"
+msgid "firewall"
+msgstr "желіаралық экран"
 
 #. ID: firmware.noun.device
 #. POS: noun
@@ -4747,6 +5279,13 @@ msgstr "ені бекітілген"
 msgctxt "command-line flag or switch"
 msgid "flag"
 msgstr "жалауша"
+
+#. ID: flagged.adjective.email
+#. POS: adjective
+#. Sense: email
+msgctxt "marked with a flag for follow-up"
+msgid "flagged"
+msgstr "жалаушамен белгіленген"
 
 #. ID: flat.adjective.terrain
 #. POS: adjective
@@ -4814,7 +5353,7 @@ msgstr "фокус"
 #. ID: folder.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "folder as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "folder"
 msgstr "бума"
 
@@ -4835,7 +5374,7 @@ msgstr "ізімен жүру"
 #. ID: font.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "font as a visual style, graphics, or display term"
+msgctxt "visual style"
 msgid "font"
 msgstr "қаріп"
 
@@ -4849,21 +5388,21 @@ msgstr "Fontwork"
 #. ID: footer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "footer as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "footer"
 msgstr "төменгі колонтитул"
 
 #. ID: footnote.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "footnote as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "footnote"
 msgstr "нұсқама"
 
 #. ID: force.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to force in the UI or technical workflow"
+msgctxt "UI action"
 msgid "force"
 msgstr "мәжбүрлеу"
 
@@ -4881,17 +5420,24 @@ msgctxt "forget network"
 msgid "forget"
 msgstr "ұмыту"
 
+#. ID: forgot-password.verb-phrase.auth
+#. POS: verb phrase
+#. Sense: auth
+msgctxt "password recovery link or prompt"
+msgid "forgot password"
+msgstr "парольді ұмыттым"
+
 #. ID: form.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "form as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "form"
 msgstr "форма"
 
 #. ID: format.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "format as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "format"
 msgstr "пішім"
 
@@ -4905,13 +5451,6 @@ msgstr "пішімделген"
 #. ID: formatting.noun.text
 #. POS: noun
 #. Sense: text
-msgctxt "text or object formatting"
-msgid "formatting"
-msgstr "пішімдеу"
-
-#. ID: formatting.noun.text-2
-#. POS: noun
-#. Sense: text-2
 msgctxt "text, table, or style formatting"
 msgid "formatting"
 msgstr "пішімдеу"
@@ -4926,9 +5465,16 @@ msgstr "формула"
 #. ID: forward.adverb.default
 #. POS: adverb
 #. Sense: default
-msgctxt "forward manner or direction in UI or technical behavior"
+msgctxt "UI adverb"
 msgid "forward"
 msgstr "алға"
+
+#. ID: forward.verb.email
+#. POS: verb
+#. Sense: email
+msgctxt "forward an email message to another recipient"
+msgid "forward"
+msgstr "қайта жіберу"
 
 #. ID: found.adjective.not
 #. POS: adjective
@@ -4954,7 +5500,7 @@ msgstr "бөлшек"
 #. ID: frame.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "frame as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "frame"
 msgstr "кадр"
 
@@ -4965,17 +5511,17 @@ msgctxt "available free space"
 msgid "free"
 msgstr "бос"
 
-#. ID: freed.verb.disk
-#. POS: verb
-#. Sense: disk
-msgctxt "disk space freed"
-msgid "freed"
-msgstr "босатылды"
+#. ID: free-busy.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "free/busy availability status"
+msgid "free/busy"
+msgstr "бос/бос емес"
 
 #. ID: frequency.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "frequency as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "frequency"
 msgstr "жиілік"
 
@@ -5007,6 +5553,13 @@ msgctxt "full text search"
 msgid "full"
 msgstr "толық"
 
+#. ID: full-screen.noun.display
+#. POS: noun
+#. Sense: display
+msgctxt "full-screen display mode"
+msgid "full screen"
+msgstr "толық экран"
+
 #. ID: full-width.adjective.characters
 #. POS: adjective
 #. Sense: characters
@@ -5017,7 +5570,7 @@ msgstr "толық енді"
 #. ID: fullscreen.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "fullscreen appearance, style, or display option"
+msgctxt "display option"
 msgid "fullscreen"
 msgstr "толық экран"
 
@@ -5031,7 +5584,7 @@ msgstr "толық енді"
 #. ID: function.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "function as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "function"
 msgstr "функция"
 
@@ -5045,14 +5598,14 @@ msgstr "қосымша"
 #. ID: fuzzy.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "fuzzy attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "fuzzy"
 msgstr "дәлсіз"
 
 #. ID: gain.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "gain as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "gain"
 msgstr "күшейту"
 
@@ -5087,7 +5640,7 @@ msgstr "жыныс"
 #. ID: general.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "general attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "general"
 msgstr "жалпы"
 
@@ -5122,9 +5675,16 @@ msgstr "геодезиялық"
 #. ID: geometry.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "geometry as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "geometry"
 msgstr "геометрия"
+
+#. ID: get-started.verb-phrase.onboarding
+#. POS: verb phrase
+#. Sense: onboarding
+msgctxt "begin initial setup or onboarding"
+msgid "get started"
+msgstr "бастау"
 
 #. ID: gigantic.adjective.preview
 #. POS: adjective
@@ -5150,7 +5710,7 @@ msgstr "глоб үлгісі"
 #. ID: global.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "global attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "global"
 msgstr "глобалды"
 
@@ -5167,6 +5727,13 @@ msgstr "глоссарий"
 msgctxt "go to location or go back"
 msgid "go"
 msgstr "өту"
+
+#. ID: go-back.verb-phrase.navigation
+#. POS: verb phrase
+#. Sense: navigation
+msgctxt "return to the previous screen or page"
+msgid "go back"
+msgstr "артқа қайту"
 
 #. ID: grade.noun.school
 #. POS: noun
@@ -5185,14 +5752,7 @@ msgstr "сынып"
 #. ID: gradient.noun.fill
 #. POS: noun
 #. Sense: fill
-msgctxt "fill gradient or gradient style"
-msgid "gradient"
-msgstr "градиент"
-
-#. ID: gradient.noun.tool
-#. POS: noun
-#. Sense: tool
-msgctxt "gradient tool, gradient type, or gradient threshold"
+msgctxt "color or fill gradient"
 msgid "gradient"
 msgstr "градиент"
 
@@ -5209,13 +5769,6 @@ msgstr "грамматика"
 msgctxt "graphics hardware or profile"
 msgid "graphics"
 msgstr "графика"
-
-#. ID: grass.noun.gis
-#. POS: noun
-#. Sense: gis
-msgctxt "GRASS GIS name"
-msgid "grass"
-msgstr "GRASS"
 
 #. ID: gray.adjective.channel
 #. POS: adjective
@@ -5262,14 +5815,14 @@ msgstr "grep"
 #. ID: grid.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "grid as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "grid"
 msgstr "тор"
 
 #. ID: group.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "group as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "group"
 msgstr "топ"
 
@@ -5279,6 +5832,13 @@ msgstr "топ"
 msgctxt "process of combining data or objects"
 msgid "grouping"
 msgstr "топтастыру"
+
+#. ID: guest.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "invited event guest"
+msgid "guest"
+msgstr "қонақ"
 
 #. ID: guide.noun.documentation
 #. POS: noun
@@ -5395,7 +5955,7 @@ msgstr "штрихтау"
 #. ID: header.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "header as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "header"
 msgstr "жоғарғы колонтитул"
 
@@ -5412,6 +5972,13 @@ msgstr "тақырыптама"
 msgctxt "document heading or heading level"
 msgid "heading"
 msgstr "тақырып"
+
+#. ID: headphones.noun.hardware
+#. POS: noun
+#. Sense: hardware
+msgctxt "audio headphones"
+msgid "headphones"
+msgstr "құлаққап"
 
 #. ID: heap.noun.pcre
 #. POS: noun
@@ -5444,7 +6011,7 @@ msgstr "гектар"
 #. ID: height.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "height as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "height"
 msgstr "биіктігі"
 
@@ -5455,17 +6022,10 @@ msgctxt "package held back from change"
 msgid "held"
 msgstr "ұсталған"
 
-#. ID: hello.noun.example
-#. POS: noun
-#. Sense: example
-msgctxt "example pattern token; keep literal"
-msgid "hello"
-msgstr "hello"
-
 #. ID: help.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "help as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "help"
 msgstr "көмек"
 
@@ -5529,9 +6089,16 @@ msgstr "иерархия"
 #. ID: high.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "high attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "high"
 msgstr "жоғары"
+
+#. ID: high-contrast.noun.accessibility
+#. POS: noun
+#. Sense: accessibility
+msgctxt "high-contrast accessibility theme"
+msgid "high contrast"
+msgstr "жоғары контраст"
 
 #. ID: higher.adjective.index
 #. POS: adjective
@@ -5543,7 +6110,7 @@ msgstr "жоғарырақ"
 #. ID: highlight.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to highlight in the UI or technical workflow"
+msgctxt "UI action"
 msgid "highlight"
 msgstr "түспен ерекшелеу"
 
@@ -5564,7 +6131,7 @@ msgstr "гистограмма"
 #. ID: history.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "history as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "history"
 msgstr "тарих"
 
@@ -5574,6 +6141,13 @@ msgstr "тарих"
 msgctxt "mark package on hold"
 msgid "hold"
 msgstr "ұстап тұру"
+
+#. ID: holiday.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "holiday date"
+msgid "holiday"
+msgstr "мереке"
 
 #. ID: home.noun.directory
 #. POS: noun
@@ -5600,7 +6174,7 @@ msgstr "басты бет"
 #. ID: horizontal.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "horizontal attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "horizontal"
 msgstr "горизонталды"
 
@@ -5614,7 +6188,7 @@ msgstr "горизонталды"
 #. ID: host.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "host as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "host"
 msgstr "хост"
 
@@ -5628,7 +6202,7 @@ msgstr "хост атауы"
 #. ID: hotkey.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "hotkey as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "hotkey"
 msgstr "жедел перне"
 
@@ -5645,13 +6219,6 @@ msgstr "кіру нүктесі"
 msgctxt "time unit"
 msgid "hour"
 msgstr "сағат"
-
-#. ID: however.conjunction.default
-#. POS: conjunction
-#. Sense: default
-msgctxt "however as a connective term in UI or technical text"
-msgid "however"
-msgstr "алайда"
 
 #. ID: hue.noun.component
 #. POS: noun
@@ -5712,7 +6279,7 @@ msgstr "тасымалдау"
 #. ID: icon.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "icon as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "icon"
 msgstr "таңбаша"
 
@@ -5758,13 +6325,6 @@ msgctxt "ignore word, instance, or spacing"
 msgid "ignore"
 msgstr "елемеу"
 
-#. ID: ignoring.verb.ignore
-#. POS: verb
-#. Sense: ignore
-msgctxt "ignore error or option"
-msgid "ignoring"
-msgstr "елемеу"
-
 #. ID: illumination.noun.3d
 #. POS: noun
 #. Sense: 3d
@@ -5775,7 +6335,7 @@ msgstr "жарықтандыру"
 #. ID: image.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "image as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "image"
 msgstr "сурет"
 
@@ -5799,6 +6359,13 @@ msgstr "сенсорлық сурет"
 msgctxt "imaginary part of a complex number"
 msgid "imaginary"
 msgstr "жорамал"
+
+#. ID: imap.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "Internet Message Access Protocol"
+msgid "IMAP"
+msgstr "IMAP"
 
 #. ID: import.verb.file
 #. POS: verb
@@ -5828,12 +6395,19 @@ msgctxt "import operation"
 msgid "importing"
 msgstr "импорттау"
 
-#. ID: impress.noun.libreoffice
+#. ID: in-progress.phrase.tasks
+#. POS: phrase
+#. Sense: tasks
+msgctxt "currently underway task status"
+msgid "in progress"
+msgstr "орындалуда"
+
+#. ID: inbox.noun.email
 #. POS: noun
-#. Sense: libreoffice
-msgctxt "LibreOffice Impress module"
-msgid "impress"
-msgstr "Impress"
+#. Sense: email
+msgctxt "incoming mail folder"
+msgid "inbox"
+msgstr "кіріс"
 
 #. ID: inches.noun.imperial
 #. POS: noun
@@ -5848,6 +6422,20 @@ msgstr "дюйм"
 msgctxt "include hidden cells or selected range"
 msgid "include"
 msgstr "қамту"
+
+#. ID: incognito.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "incognito or private browsing mode"
+msgid "incognito"
+msgstr "инкогнито"
+
+#. ID: incoming-server.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "incoming mail server (IMAP/POP3)"
+msgid "incoming server"
+msgstr "кіріс сервері"
 
 #. ID: incompatible.adjective.format
 #. POS: adjective
@@ -5866,7 +6454,7 @@ msgstr "қате"
 #. ID: increase.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to increase in the UI or technical workflow"
+msgctxt "UI action"
 msgid "increase"
 msgstr "арттыру"
 
@@ -5882,6 +6470,13 @@ msgstr "өсу"
 #. Sense: paragraph
 msgctxt "paragraph, left, right, or first-line indent"
 msgid "indent"
+msgstr "шегініс"
+
+#. ID: indentation.noun.editor
+#. POS: noun
+#. Sense: editor
+msgctxt "leading whitespace indentation of lines"
+msgid "indentation"
 msgstr "шегініс"
 
 #. ID: indented.adjective.body
@@ -5901,14 +6496,14 @@ msgstr "индекс"
 #. ID: index.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "index as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "index"
 msgstr "нұсқағыш"
 
 #. ID: indexed.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "indexed attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "indexed"
 msgstr "индекстелген"
 
@@ -5918,13 +6513,6 @@ msgstr "индекстелген"
 msgctxt "cursor or break indicated by marker"
 msgid "indicated"
 msgstr "көрсетілген"
-
-#. ID: indicates.verb.error
-#. POS: verb
-#. Sense: error
-msgctxt "error message indicates a cause"
-msgid "indicates"
-msgstr "көрсетеді"
 
 #. ID: individual.adjective.item
 #. POS: adjective
@@ -5971,14 +6559,21 @@ msgstr "ішкі"
 #. ID: input.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "input as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "input"
 msgstr "кіріс"
+
+#. ID: input-field.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "form input field"
+msgid "input field"
+msgstr "енгізу өрісі"
 
 #. ID: insert.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to insert in the UI or technical workflow"
+msgctxt "UI action"
 msgid "insert"
 msgstr "кірістіру"
 
@@ -6006,7 +6601,7 @@ msgstr "кірістіру"
 #. ID: install.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to install in the UI or technical workflow"
+msgctxt "UI action"
 msgid "install"
 msgstr "орнату"
 
@@ -6052,13 +6647,6 @@ msgctxt "instance of a running program"
 msgid "instance"
 msgstr "дана"
 
-#. ID: instead.adverb.alternative
-#. POS: adverb
-#. Sense: alternative
-msgctxt "alternative action or tool"
-msgid "instead"
-msgstr "орнына"
-
 #. ID: integer.noun.value
 #. POS: noun
 #. Sense: value
@@ -6097,7 +6685,7 @@ msgstr "интерактивті"
 #. ID: interface.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "interface as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "interface"
 msgstr "интерфейс"
 
@@ -6185,6 +6773,27 @@ msgctxt "invisible content or hidden marker"
 msgid "invisible"
 msgstr "көрінбейтін"
 
+#. ID: invitation.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event or meeting invitation"
+msgid "invitation"
+msgstr "шақыру"
+
+#. ID: invite.verb.calendar
+#. POS: verb
+#. Sense: calendar
+msgctxt "invite someone to an event or meeting"
+msgid "invite"
+msgstr "шақыру"
+
+#. ID: ip-address.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "Internet Protocol address"
+msgid "IP address"
+msgstr "IP-адрес"
+
 #. ID: italic.noun.character
 #. POS: noun
 #. Sense: character
@@ -6241,13 +6850,6 @@ msgctxt "join domain or network"
 msgid "join"
 msgstr "қосылу"
 
-#. ID: joined.verb.participant
-#. POS: verb
-#. Sense: participant
-msgctxt "participant or channel joined"
-msgid "joined"
-msgstr "қосылды"
-
 #. ID: journal.noun.reference
 #. POS: noun
 #. Sense: reference
@@ -6268,6 +6870,13 @@ msgstr "өту"
 msgctxt "junk packages or data"
 msgid "junk"
 msgstr "қалдық"
+
+#. ID: junk-mail.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "unwanted junk email"
+msgid "junk mail"
+msgstr "қалаусыз пошта"
 
 #. ID: justified.adjective.paragraph
 #. POS: adjective
@@ -6335,14 +6944,21 @@ msgstr "кілт"
 #. ID: keyboard.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "keyboard as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "keyboard"
 msgstr "пернетақта"
+
+#. ID: keyboard-navigation.noun.accessibility
+#. POS: noun
+#. Sense: accessibility
+msgctxt "navigating UI with the keyboard"
+msgid "keyboard navigation"
+msgstr "пернетақтамен шарлау"
 
 #. ID: keyring.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "keyring as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "keyring"
 msgstr "кілттер бауы"
 
@@ -6384,7 +7000,7 @@ msgstr "кәріс"
 #. ID: label.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "label as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "label"
 msgstr "жапсырма"
 
@@ -6412,7 +7028,7 @@ msgstr "жатық"
 #. ID: language.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "language as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "language"
 msgstr "тіл"
 
@@ -6440,14 +7056,14 @@ msgstr "іске қосу"
 #. ID: layer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "layer as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "layer"
 msgstr "қабат"
 
 #. ID: layout.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "layout as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "layout"
 msgstr "жайма"
 
@@ -6483,7 +7099,7 @@ msgstr "ескі"
 #. ID: legend.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "legend as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "legend"
 msgstr "аңыз"
 
@@ -6518,7 +7134,7 @@ msgstr "деңгей"
 #. ID: library.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "library as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "library"
 msgstr "кітапхана"
 
@@ -6532,16 +7148,16 @@ msgstr "лицензия"
 #. ID: light.adjective.check
 #. POS: adjective
 #. Sense: check
-msgctxt "light check style, light padding, or light color"
+msgctxt "light color or light theme variant"
 msgid "light"
 msgstr "ашық"
 
-#. ID: light.adjective.color
-#. POS: adjective
-#. Sense: color
-msgctxt "light color scheme or light variant"
-msgid "light"
-msgstr "ашық"
+#. ID: light-mode.noun.theme
+#. POS: noun
+#. Sense: theme
+msgctxt "light UI color scheme"
+msgid "light mode"
+msgstr "ашық режим"
 
 #. ID: lighting.noun.settings
 #. POS: noun
@@ -6556,20 +7172,6 @@ msgstr "жарықтандыру"
 msgctxt "lightness criterion or lightness component"
 msgid "lightness"
 msgstr "ашықтық"
-
-#. ID: like.preposition.sql
-#. POS: preposition
-#. Sense: sql
-msgctxt "SQL LIKE operator or comparison"
-msgid "like"
-msgstr "сияқты"
-
-#. ID: likewise.adverb.same
-#. POS: adverb
-#. Sense: same
-msgctxt "same behavior as previous option"
-msgid "likewise"
-msgstr "сол сияқты"
 
 #. ID: limit.noun.upper
 #. POS: noun
@@ -6598,6 +7200,13 @@ msgstr "сызық"
 msgctxt "text line or line in a file"
 msgid "line"
 msgstr "жол"
+
+#. ID: line-wrap.noun.editor
+#. POS: noun
+#. Sense: editor
+msgctxt "automatic wrapping of long lines"
+msgid "line wrap"
+msgstr "жолдарды тасымалдау"
 
 #. ID: line-spacing.noun.setting
 #. POS: noun
@@ -6651,7 +7260,7 @@ msgstr "байланыстыру"
 #. ID: list.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "list as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "list"
 msgstr "тізім"
 
@@ -6686,9 +7295,16 @@ msgstr "жүктелуде"
 #. ID: local.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "local attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "local"
 msgstr "жергілікті"
+
+#. ID: local-storage.noun.storage
+#. POS: noun
+#. Sense: storage
+msgctxt "on-device local storage"
+msgid "local storage"
+msgstr "жергілікті қойма"
 
 #. ID: locale.noun.setting
 #. POS: noun
@@ -6714,7 +7330,7 @@ msgstr "орналасу"
 #. ID: lock.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to lock in the UI or technical workflow"
+msgctxt "UI action"
 msgid "lock"
 msgstr "құлыптау"
 
@@ -6731,6 +7347,27 @@ msgstr "құлыпталған"
 msgctxt "lock file or directory handling"
 msgid "locking"
 msgstr "құлыптау"
+
+#. ID: log.noun.system
+#. POS: noun
+#. Sense: system
+msgctxt "application or system event log"
+msgid "log"
+msgstr "журнал"
+
+#. ID: log-in.verb-phrase.session
+#. POS: verb phrase
+#. Sense: session
+msgctxt "start an authenticated user session"
+msgid "log in"
+msgstr "кіру"
+
+#. ID: log-out.verb-phrase.session
+#. POS: verb phrase
+#. Sense: session
+msgctxt "end an authenticated user session"
+msgid "log out"
+msgstr "шығу"
 
 #. ID: logical.adjective.search
 #. POS: adjective
@@ -6749,7 +7386,7 @@ msgstr "кіру"
 #. ID: logo.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "logo as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "logo"
 msgstr "логотип"
 
@@ -6767,26 +7404,12 @@ msgctxt "long-click action on touch UI"
 msgid "long-click"
 msgstr "ұзақ шерту"
 
-#. ID: longer.adverb.no
-#. POS: adverb
-#. Sense: no
-msgctxt "no longer or longer duration"
-msgid "longer"
-msgstr "ұзағырақ"
-
 #. ID: loop.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "loop as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "loop"
 msgstr "цикл"
-
-#. ID: low.adjective.quality
-#. POS: adjective
-#. Sense: quality
-msgctxt "low quality or low level"
-msgid "low"
-msgstr "төмен"
 
 #. ID: lower.adjective.bound
 #. POS: adjective
@@ -6843,6 +7466,41 @@ msgstr "үлкейткіш"
 msgctxt "mail app or account"
 msgid "mail"
 msgstr "пошта"
+
+#. ID: mail-filter.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "rule-based email message filter"
+msgid "mail filter"
+msgstr "пошта сүзгісі"
+
+#. ID: mail-folder.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "email message folder"
+msgid "mail folder"
+msgstr "пошта бумасы"
+
+#. ID: mail-server.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "email transport or storage server"
+msgid "mail server"
+msgstr "пошта сервері"
+
+#. ID: mailbox.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "user email mailbox"
+msgid "mailbox"
+msgstr "пошта жәшігі"
+
+#. ID: mailing-list.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "group email mailing list"
+msgid "mailing list"
+msgstr "тарату тізімі"
 
 #. ID: main.adjective.index
 #. POS: adjective
@@ -6931,7 +7589,7 @@ msgstr "карта"
 #. ID: mapping.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mapping as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mapping"
 msgstr "сәйкестендіру"
 
@@ -6962,6 +7620,34 @@ msgstr "шетжазбалар"
 msgctxt "mark package state"
 msgid "mark"
 msgstr "белгілеу"
+
+#. ID: mark-as-completed.verb-phrase.tasks
+#. POS: verb phrase
+#. Sense: tasks
+msgctxt "mark a task or to-do item as done"
+msgid "mark as completed"
+msgstr "аяқталған деп белгілеу"
+
+#. ID: mark-as-read.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "mark a message as read"
+msgid "mark as read"
+msgstr "оқылған деп белгілеу"
+
+#. ID: mark-as-spam.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "classify a message as spam"
+msgid "mark as spam"
+msgstr "спам деп белгілеу"
+
+#. ID: mark-as-unread.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "mark a message as unread"
+msgid "mark as unread"
+msgstr "оқылмаған деп белгілеу"
 
 #. ID: marked.adjective.package
 #. POS: adjective
@@ -7001,7 +7687,7 @@ msgstr "белгілеу тілі"
 #. ID: mask.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mask as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mask"
 msgstr "маска"
 
@@ -7018,6 +7704,13 @@ msgstr "үлгі"
 msgctxt "full text match"
 msgid "match"
 msgstr "сәйкестік"
+
+#. ID: match-case.verb-phrase.search
+#. POS: verb phrase
+#. Sense: search
+msgctxt "search option to match letter case"
+msgid "match case"
+msgstr "регистрді ескеру"
 
 #. ID: matcher.noun.selected
 #. POS: noun
@@ -7040,17 +7733,10 @@ msgctxt "3D material or material properties"
 msgid "material"
 msgstr "материал"
 
-#. ID: math.noun.libreoffice
-#. POS: noun
-#. Sense: libreoffice
-msgctxt "LibreOffice Math module"
-msgid "math"
-msgstr "Math"
-
 #. ID: matrix.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "matrix as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "matrix"
 msgstr "матрица"
 
@@ -7060,6 +7746,13 @@ msgstr "матрица"
 msgctxt "maximum value shorthand"
 msgid "max"
 msgstr "макс."
+
+#. ID: maximize.verb.window
+#. POS: verb
+#. Sense: window
+msgctxt "maximize a window to fill the screen"
+msgid "maximize"
+msgstr "жаю"
 
 #. ID: maximum.adjective.allowed
 #. POS: adjective
@@ -7071,7 +7764,7 @@ msgstr "максимум"
 #. ID: mean.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mean as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mean"
 msgstr "орташа мән"
 
@@ -7092,16 +7785,37 @@ msgstr "өлшем"
 #. ID: media.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "media as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "media"
 msgstr "медиа"
 
 #. ID: medium.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "medium attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "medium"
 msgstr "орташа"
+
+#. ID: meeting.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "scheduled meeting"
+msgid "meeting"
+msgstr "кездесу"
+
+#. ID: meeting-link.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "URL link to join a meeting"
+msgid "meeting link"
+msgstr "кездесу сілтемесі"
+
+#. ID: meeting-room.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "physical or virtual meeting room"
+msgid "meeting room"
+msgstr "кездесу бөлмесі"
 
 #. ID: member.noun.set
 #. POS: noun
@@ -7120,9 +7834,16 @@ msgstr "жады"
 #. ID: menu.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "menu as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "menu"
 msgstr "мәзір"
+
+#. ID: menu-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "application menu bar"
+msgid "menu bar"
+msgstr "мәзір жолағы"
 
 #. ID: menubar.noun.application
 #. POS: noun
@@ -7130,13 +7851,6 @@ msgstr "мәзір"
 msgctxt "application menubar"
 msgid "menubar"
 msgstr "мәзір жолағы"
-
-#. ID: menus.noun.application
-#. POS: noun
-#. Sense: application
-msgctxt "application or context menus"
-msgid "menus"
-msgstr "мәзірлер"
 
 #. ID: merge.verb.folders
 #. POS: verb
@@ -7155,14 +7869,14 @@ msgstr "біріктірілген"
 #. ID: mesh.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mesh as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mesh"
 msgstr "жүйесіз тор"
 
 #. ID: message.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "message as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "message"
 msgstr "хабарлама"
 
@@ -7183,7 +7897,7 @@ msgstr "мета"
 #. ID: metadata.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "metadata as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "metadata"
 msgstr "метадеректер"
 
@@ -7222,6 +7936,13 @@ msgctxt "imperial distance unit"
 msgid "mile"
 msgstr "миля"
 
+#. ID: milestone.noun.project
+#. POS: noun
+#. Sense: project
+msgctxt "project or schedule milestone"
+msgid "milestone"
+msgstr "кезең"
+
 #. ID: millimeter.noun.metric
 #. POS: noun
 #. Sense: metric
@@ -7235,6 +7956,13 @@ msgstr "миллиметр"
 msgctxt "minimum value shorthand"
 msgid "min"
 msgstr "мин."
+
+#. ID: minimize.verb.window
+#. POS: verb
+#. Sense: window
+msgctxt "minimize a window to the taskbar or dock"
+msgid "minimize"
+msgstr "қайыру"
 
 #. ID: minimum.adjective.allowed
 #. POS: adjective
@@ -7313,10 +8041,17 @@ msgctxt "mobile broadband or telephony"
 msgid "mobile"
 msgstr "мобильді"
 
+#. ID: modal.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "modal dialog overlay"
+msgid "modal"
+msgstr "модальды терезе"
+
 #. ID: mode.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mode as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mode"
 msgstr "режим"
 
@@ -7344,7 +8079,7 @@ msgstr "орташа"
 #. ID: modern.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "modern attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "modern"
 msgstr "заманауи"
 
@@ -7372,7 +8107,7 @@ msgstr "өзгертілген"
 #. ID: modifier.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "modifier as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "modifier"
 msgstr "модификатор"
 
@@ -7414,7 +8149,7 @@ msgstr "монитор"
 #. ID: monospace.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "monospace attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "monospace"
 msgstr "ені біркелкі"
 
@@ -7425,17 +8160,31 @@ msgctxt "calendar month or date scale"
 msgid "month"
 msgstr "ай"
 
+#. ID: month-view.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "monthly calendar view"
+msgid "month view"
+msgstr "ай көрінісі"
+
+#. ID: monthly.adverb.recurrence
+#. POS: adverb
+#. Sense: recurrence
+msgctxt "repeating every month"
+msgid "monthly"
+msgstr "ай сайын"
+
 #. ID: mosaic.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mosaic as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mosaic"
 msgstr "мозаика"
 
 #. ID: motion.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "motion as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "motion"
 msgstr "қозғалыс"
 
@@ -7456,14 +8205,14 @@ msgstr "тіркелген"
 #. ID: mouse.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "mouse as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "mouse"
 msgstr "тышқан"
 
 #. ID: move.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to move in the UI or technical workflow"
+msgctxt "UI action"
 msgid "move"
 msgstr "жылжыту"
 
@@ -7554,21 +8303,21 @@ msgstr "музыка"
 #. ID: mute.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to mute in the UI or technical workflow"
+msgctxt "UI action"
 msgid "mute"
 msgstr "дыбысты сөндіру"
 
 #. ID: muxer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "muxer as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "muxer"
 msgstr "мультиплексор"
 
 #. ID: name.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "name as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "name"
 msgstr "ат"
 
@@ -7600,6 +8349,13 @@ msgctxt "window or list navigation"
 msgid "navigation"
 msgstr "навигация"
 
+#. ID: navigation-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "bar with navigation controls"
+msgid "navigation bar"
+msgstr "навигация панелі"
+
 #. ID: navigator.noun.panel
 #. POS: noun
 #. Sense: panel
@@ -7620,13 +8376,6 @@ msgstr "ең жақын"
 msgctxt "required dependency or action"
 msgid "needed"
 msgstr "қажет"
-
-#. ID: needs.verb.package
-#. POS: verb
-#. Sense: package
-msgctxt "package or action requires something"
-msgid "needs"
-msgstr "қажет етеді"
 
 #. ID: negative.adjective.value
 #. POS: adjective
@@ -7652,7 +8401,7 @@ msgstr "желі маскасы"
 #. ID: network.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "network as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "network"
 msgstr "желі"
 
@@ -7662,6 +8411,13 @@ msgstr "желі"
 msgctxt "setting value"
 msgid "never"
 msgstr "ешқашан"
+
+#. ID: new-message.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "compose a new email or chat message"
+msgid "new message"
+msgstr "жаңа хабарлама"
 
 #. ID: newest.adjective.available
 #. POS: adjective
@@ -7677,13 +8433,34 @@ msgctxt "newline character"
 msgid "newline"
 msgstr "жаңа жол"
 
+#. ID: newsletter.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "periodic email newsletter"
+msgid "newsletter"
+msgstr "ақпараттық таратылым"
+
+#. ID: next.adjective.navigation
+#. POS: adjective
+#. Sense: navigation
+msgctxt "next step, page, or item"
+msgid "next"
+msgstr "келесі"
+
+#. ID: no-response.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "no reply received to an invitation"
+msgid "no response"
+msgstr "жауап жоқ"
+
 #. ID: no-results-found.phrase.search
 #. POS: phrase
 #. Sense: search
 #. Example: No results found
 msgctxt "empty search results status"
 msgid "no results found"
-msgstr "нәтиже табылмады"
+msgstr "нәтижелер табылмады"
 
 #. ID: nodata.noun.raster
 #. POS: noun
@@ -7695,14 +8472,14 @@ msgstr "NoData"
 #. ID: node.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "node as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "node"
 msgstr "түйін"
 
 #. ID: noise.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "noise as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "noise"
 msgstr "шу"
 
@@ -7730,14 +8507,7 @@ msgstr "сәйкес келмейтін"
 #. ID: none.adjective.no
 #. POS: adjective
 #. Sense: no
-msgctxt "no tag, no repeat, or unset option"
-msgid "none"
-msgstr "жоқ"
-
-#. ID: none.adjective.no-2
-#. POS: adjective
-#. Sense: no-2
-msgctxt "no value or disabled option"
+msgctxt "no value or unset option"
 msgid "none"
 msgstr "жоқ"
 
@@ -7758,9 +8528,16 @@ msgstr "басып шығарылмайтын"
 #. ID: normal.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "normal attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "normal"
 msgstr "қалыпты"
+
+#. ID: not-spam.phrase.email
+#. POS: phrase
+#. Sense: email
+msgctxt "mark a message as legitimate, not spam"
+msgid "not spam"
+msgstr "спам емес"
 
 #. ID: notation.noun.scientific
 #. POS: noun
@@ -7797,6 +8574,13 @@ msgctxt "system notification"
 msgid "notification"
 msgstr "хабарландыру"
 
+#. ID: notify.verb.ui
+#. POS: verb
+#. Sense: ui
+msgctxt "send a notification or alert"
+msgid "notify"
+msgstr "хабарлау"
+
 #. ID: null.keyword.database
 #. POS: keyword
 #. Sense: database
@@ -7807,7 +8591,7 @@ msgstr "null"
 #. ID: number.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "number as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "number"
 msgstr "сан"
 
@@ -7849,7 +8633,7 @@ msgstr "сандық"
 #. ID: object.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "object as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "object"
 msgstr "объект"
 
@@ -7874,13 +8658,6 @@ msgctxt "package obsoletes another package"
 msgid "obsoletes"
 msgstr "ескіргенін алмастырады"
 
-#. ID: occurred.verb.error
-#. POS: verb
-#. Sense: error
-msgctxt "error occurred"
-msgid "occurred"
-msgstr "орын алды"
-
 #. ID: occurrence.noun.search
 #. POS: noun
 #. Sense: search
@@ -7888,26 +8665,12 @@ msgctxt "search occurrence"
 msgid "occurrence"
 msgstr "кездесу"
 
-#. ID: occurs.verb.error
-#. POS: verb
-#. Sense: error
-msgctxt "error occurs"
-msgid "occurs"
-msgstr "орын алады"
-
 #. ID: odia.noun.script
 #. POS: noun
 #. Sense: script
 msgctxt "Odia script or language"
 msgid "odia"
 msgstr "одия"
-
-#. ID: off.adjective.state
-#. POS: adjective
-#. Sense: state
-msgctxt "off state or disabled toggle option"
-msgid "off"
-msgstr "сөндірулі"
 
 #. ID: office.noun.suite
 #. POS: noun
@@ -7926,17 +8689,9 @@ msgstr "офлайн"
 #. ID: offset.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "offset as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "offset"
 msgstr "ығысу"
-
-#. ID: on.adjective.toggle
-#. POS: adjective
-#. Sense: toggle
-#. Example: On
-msgctxt "enabled state of a switch or setting"
-msgid "on"
-msgstr "қосулы"
 
 #. ID: on-screen.adjective.keyboard
 #. POS: adjective
@@ -7952,10 +8707,17 @@ msgctxt "online source or repository"
 msgid "online"
 msgstr "онлайн"
 
+#. ID: online-meeting.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "remote online meeting"
+msgid "online meeting"
+msgstr "онлайн кездесу"
+
 #. ID: opacity.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "opacity as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "opacity"
 msgstr "мөлдір еместік"
 
@@ -7969,9 +8731,23 @@ msgstr "мөлдір емес"
 #. ID: open.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to open in the UI or technical workflow"
+msgctxt "UI action"
 msgid "open"
 msgstr "ашу"
+
+#. ID: open-in-new-tab.verb-phrase.browser
+#. POS: verb phrase
+#. Sense: browser
+msgctxt "open a link in a new browser tab"
+msgid "open in new tab"
+msgstr "жаңа бетте ашу"
+
+#. ID: open-in-new-window.verb-phrase.browser
+#. POS: verb phrase
+#. Sense: browser
+msgctxt "open a link in a new window"
+msgid "open in new window"
+msgstr "жаңа терезеде ашу"
 
 #. ID: opened.adjective.state
 #. POS: adjective
@@ -8011,7 +8787,7 @@ msgstr "оптималды"
 #. ID: option.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "option as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "option"
 msgstr "опция"
 
@@ -8100,18 +8876,18 @@ msgctxt "author credit or remaining contributors"
 msgid "others"
 msgstr "басқалар"
 
-#. ID: otherwise.adverb.exit
-#. POS: adverb
-#. Sense: exit
-msgctxt "otherwise exit status"
-msgid "otherwise"
-msgstr "әйтпесе"
+#. ID: out-of-office.phrase.calendar
+#. POS: phrase
+#. Sense: calendar
+msgctxt "away or out-of-office status"
+msgid "out of office"
+msgstr "кеңседен тыс"
 
-#. ID: out.noun.output
+#. ID: outbox.noun.email
 #. POS: noun
-#. Sense: output
-msgctxt "output or module suffix"
-msgid "out"
+#. Sense: email
+msgctxt "outgoing mail queue folder"
+msgid "outbox"
 msgstr "шығыс"
 
 #. ID: outer.adjective.margin
@@ -8128,6 +8904,13 @@ msgctxt "outgoing mail server"
 msgid "outgoing"
 msgstr "шығыс"
 
+#. ID: outgoing-server.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "outgoing mail server (SMTP)"
+msgid "outgoing server"
+msgstr "шығыс сервері"
+
 #. ID: outline.noun.geometry
 #. POS: noun
 #. Sense: geometry
@@ -8138,7 +8921,7 @@ msgstr "құрылым"
 #. ID: output.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "output as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "output"
 msgstr "шығыс"
 
@@ -8148,6 +8931,13 @@ msgstr "шығыс"
 msgctxt "accessibility audio boost"
 msgid "overamplification"
 msgstr "шамадан тыс күшейту"
+
+#. ID: overdue.adjective.tasks
+#. POS: adjective
+#. Sense: tasks
+msgctxt "past the due date or deadline"
+msgid "overdue"
+msgstr "мерзімі өткен"
 
 #. ID: overflow.noun.stack
 #. POS: noun
@@ -8166,7 +8956,7 @@ msgstr "қабаттасу"
 #. ID: overlay.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "overlay as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "overlay"
 msgstr "қабаттастыру"
 
@@ -8222,7 +9012,7 @@ msgstr "иесі"
 #. ID: package.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "package as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "package"
 msgstr "десте"
 
@@ -8243,7 +9033,7 @@ msgstr "дестелеу"
 #. ID: packetizer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "packetizer as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "packetizer"
 msgstr "пакеттеуші"
 
@@ -8274,6 +9064,13 @@ msgstr "PageDown"
 msgctxt "key to scroll up one page"
 msgid "pageup"
 msgstr "PageUp"
+
+#. ID: pagination.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "page navigation controls for lists"
+msgid "pagination"
+msgstr "беттеу"
 
 #. ID: paint.verb.operation
 #. POS: verb
@@ -8320,7 +9117,7 @@ msgstr "қағаз"
 #. ID: paragraph.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "paragraph as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "paragraph"
 msgstr "абзац"
 
@@ -8334,21 +9131,21 @@ msgstr "параллель"
 #. ID: parameter.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "parameter as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "parameter"
 msgstr "параметр"
 
 #. ID: parent.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "parent as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "parent"
 msgstr "ата-ана"
 
 #. ID: parse.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to parse in the UI or technical workflow"
+msgctxt "UI action"
 msgid "parse"
 msgstr "талдау"
 
@@ -8359,17 +9156,31 @@ msgctxt "real, imaginary, or vector component"
 msgid "part"
 msgstr "бөлік"
 
+#. ID: participant.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "meeting or call participant"
+msgid "participant"
+msgstr "қатысушы"
+
+#. ID: passkey.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "passwordless cryptographic passkey"
+msgid "passkey"
+msgstr "кіру кілті"
+
 #. ID: passphrase.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "passphrase as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "passphrase"
 msgstr "кілттік фраза"
 
 #. ID: password.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "password as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "password"
 msgstr "пароль"
 
@@ -8383,35 +9194,35 @@ msgstr "парольмен қорғалған"
 #. ID: paste.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to paste in the UI or technical workflow"
+msgctxt "UI action"
 msgid "paste"
 msgstr "кірістіру"
+
+#. ID: patch.noun.dev
+#. POS: noun
+#. Sense: dev
+msgctxt "software update or diff patch"
+msgid "patch"
+msgstr "патч"
 
 #. ID: path.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "path as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "path"
 msgstr "жол"
 
 #. ID: pattern.noun.fill
 #. POS: noun
 #. Sense: fill
-msgctxt "fill pattern or generated pattern"
-msgid "pattern"
-msgstr "өрнек"
-
-#. ID: pattern.noun.fill-2
-#. POS: noun
-#. Sense: fill-2
-msgctxt "fill, clone, or generated pattern"
+msgctxt "fill or generated pattern"
 msgid "pattern"
 msgstr "өрнек"
 
 #. ID: pause.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to pause in the UI or technical workflow"
+msgctxt "UI action"
 msgid "pause"
 msgstr "аялдату"
 
@@ -8483,7 +9294,7 @@ msgstr "период"
 #. Sense: delete
 msgctxt "delete permanently"
 msgid "permanently"
-msgstr "толығымен"
+msgstr "біржола"
 
 #. ID: permission.noun.file
 #. POS: noun
@@ -8513,6 +9324,13 @@ msgctxt "perspective tool or perspective clone mode"
 msgid "perspective"
 msgstr "перспектива"
 
+#. ID: pgp.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "Pretty Good Privacy encryption standard"
+msgid "PGP"
+msgstr "PGP"
+
 #. ID: phased.adjective.update
 #. POS: adjective
 #. Sense: update
@@ -8526,6 +9344,13 @@ msgstr "кезеңделген"
 msgctxt "phased update rollout"
 msgid "phasing"
 msgstr "кезеңдеу"
+
+#. ID: phishing.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "deceptive phishing attack"
+msgid "phishing"
+msgstr "фишинг"
 
 #. ID: phone.noun.number
 #. POS: noun
@@ -8572,9 +9397,16 @@ msgstr "таңдағыш"
 #. ID: picture.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "picture as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "picture"
 msgstr "сурет"
+
+#. ID: pin.verb.ui
+#. POS: verb
+#. Sense: ui
+msgctxt "pin a tab, message, or item"
+msgid "pin"
+msgstr "бекіту"
 
 #. ID: pitch.noun.audio
 #. POS: noun
@@ -8625,6 +9457,13 @@ msgctxt "plain text format"
 msgid "plain"
 msgstr "жай"
 
+#. ID: plain-text.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "unformatted plain text format"
+msgid "plain text"
+msgstr "қарапайым мәтін"
+
 #. ID: plane.noun.surface
 #. POS: noun
 #. Sense: surface
@@ -8649,63 +9488,63 @@ msgstr "платформа"
 #. ID: play.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to play in the UI or technical workflow"
+msgctxt "UI action"
 msgid "play"
 msgstr "ойнату"
 
 #. ID: playback.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "playback as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "playback"
 msgstr "ойнату"
 
 #. ID: player.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "player as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "player"
 msgstr "плеер"
 
 #. ID: playlist.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "playlist as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "playlist"
 msgstr "ойнату тізімі"
 
 #. ID: plug-in.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "plug-in as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "plug-in"
 msgstr "плагин"
 
 #. ID: plugin.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "plugin as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "plugin"
 msgstr "плагин"
 
 #. ID: podcast.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "podcast as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "podcast"
 msgstr "подкаст"
 
 #. ID: point.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "point as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "point"
 msgstr "нүкте"
 
 #. ID: pointer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "pointer as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "pointer"
 msgstr "курсор"
 
@@ -8719,7 +9558,7 @@ msgstr "саясат"
 #. ID: polygon.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "polygon as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "polygon"
 msgstr "полигон"
 
@@ -8737,10 +9576,38 @@ msgctxt "connection pooling"
 msgid "pool"
 msgstr "пул"
 
+#. ID: pop-up.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "pop-up window or overlay"
+msgid "pop-up"
+msgstr "қалқымалы терезе"
+
+#. ID: pop-up-blocker.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "pop-up window blocker"
+msgid "pop-up blocker"
+msgstr "қалқымалы терезелерді бұғаттаушы"
+
+#. ID: pop3.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "Post Office Protocol version 3"
+msgid "POP3"
+msgstr "POP3"
+
+#. ID: popover.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "floating popover panel anchored to a control"
+msgid "popover"
+msgstr "қалқымалы панель"
+
 #. ID: port.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "port as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "port"
 msgstr "порт"
 
@@ -8754,7 +9621,7 @@ msgstr "тік"
 #. ID: position.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "position as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "position"
 msgstr "орын"
 
@@ -8792,6 +9659,13 @@ msgstr "постерлеу"
 msgctxt "power settings"
 msgid "power"
 msgstr "қуат"
+
+#. ID: power-saving.noun.system
+#. POS: noun
+#. Sense: system
+msgctxt "battery or power saving mode"
+msgid "power saving"
+msgstr "энергия үнемдеу"
 
 #. ID: precede.verb.come
 #. POS: verb
@@ -8831,7 +9705,7 @@ msgstr "алдын ала тәуелділіктер"
 #. ID: preferences.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "preferences as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "preferences"
 msgstr "баптаулар"
 
@@ -8880,7 +9754,7 @@ msgstr "сақтап қалу"
 #. ID: preset.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "preset as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "preset"
 msgstr "пресет"
 
@@ -8890,6 +9764,13 @@ msgstr "пресет"
 msgctxt "preview panel or action"
 msgid "preview"
 msgstr "алдын ала қарау"
+
+#. ID: previous.adjective.navigation
+#. POS: adjective
+#. Sense: navigation
+msgctxt "previous step, page, or item"
+msgid "previous"
+msgstr "алдыңғы"
 
 #. ID: print.verb.documents
 #. POS: verb
@@ -8943,7 +9824,7 @@ msgstr "басымдық"
 #. ID: privacy.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "privacy as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "privacy"
 msgstr "жекелік"
 
@@ -8953,6 +9834,20 @@ msgstr "жекелік"
 msgctxt "private data or phone field"
 msgid "private"
 msgstr "жеке"
+
+#. ID: private-browsing.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "private browsing mode that does not save history"
+msgid "private browsing"
+msgstr "жекелік шолу"
+
+#. ID: private-window.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "private browsing browser window"
+msgid "private window"
+msgstr "жекелік терезесі"
 
 #. ID: privileges.noun.root
 #. POS: noun
@@ -8985,7 +9880,7 @@ msgstr "еңбектер жинағы"
 #. ID: process.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to process in the UI or technical workflow"
+msgctxt "UI action"
 msgid "process"
 msgstr "өңдеу"
 
@@ -9034,14 +9929,14 @@ msgstr "мамандық"
 #. ID: profile.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "profile as a file, document, or content-structure term"
+msgctxt "document term"
 msgid "profile"
 msgstr "профиль"
 
 #. ID: program.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "program as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "program"
 msgstr "бағдарлама"
 
@@ -9059,10 +9954,17 @@ msgctxt "progress display or state"
 msgid "progress"
 msgstr "прогресс"
 
+#. ID: progress-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "visual indicator of task progress"
+msgid "progress bar"
+msgstr "орындалу жолағы"
+
 #. ID: project.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "project as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "project"
 msgstr "жоба"
 
@@ -9101,6 +10003,13 @@ msgctxt "proportional line spacing"
 msgid "proportional"
 msgstr "пропорционалды"
 
+#. ID: propose-new-time.verb-phrase.calendar
+#. POS: verb phrase
+#. Sense: calendar
+msgctxt "suggest an alternative meeting time"
+msgid "propose new time"
+msgstr "жаңа уақыт ұсыну"
+
 #. ID: protect.verb.file
 #. POS: verb
 #. Sense: file
@@ -9125,7 +10034,7 @@ msgstr "қорғау"
 #. ID: protocol.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "protocol as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "protocol"
 msgstr "хаттама"
 
@@ -9164,12 +10073,26 @@ msgctxt "public key or public repository"
 msgid "public"
 msgstr "ашық"
 
+#. ID: public-holiday.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "official public holiday"
+msgid "public holiday"
+msgstr "мемлекеттік мереке"
+
 #. ID: publication.noun.type
 #. POS: noun
 #. Sense: type
 msgctxt "publication type or year of publication"
 msgid "publication"
 msgstr "басылым"
+
+#. ID: pull-request.noun.git
+#. POS: noun
+#. Sense: git
+msgctxt "code review and merge request"
+msgid "pull request"
+msgstr "біріктіру сұранысы"
 
 #. ID: punctuation.noun.marks
 #. POS: noun
@@ -9209,7 +10132,7 @@ msgstr "пирамида"
 #. ID: quality.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "quality as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "quality"
 msgstr "сапа"
 
@@ -9220,12 +10143,26 @@ msgctxt "quantile interval or value"
 msgid "quantile"
 msgstr "квантиль"
 
+#. ID: quarantine.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "quarantine folder for suspicious mail or files"
+msgid "quarantine"
+msgstr "карантин"
+
 #. ID: query.noun.server
 #. POS: noun
 #. Sense: server
 msgctxt "server or history query"
 msgid "query"
 msgstr "сұраным"
+
+#. ID: queued.adjective.email
+#. POS: adjective
+#. Sense: email
+msgctxt "message waiting in the send queue"
+msgid "queued"
+msgstr "кезекте"
 
 #. ID: quit.verb.application
 #. POS: verb
@@ -9237,13 +10174,6 @@ msgstr "шығу"
 #. ID: quotation.noun.marks
 #. POS: noun
 #. Sense: marks
-msgctxt "quotation marks or cited text"
-msgid "quotation"
-msgstr "дәйексөз"
-
-#. ID: quotation.noun.marks-2
-#. POS: noun
-#. Sense: marks-2
 msgctxt "quotation marks or quoted text"
 msgid "quotation"
 msgstr "дәйексөз"
@@ -9254,6 +10184,13 @@ msgstr "дәйексөз"
 msgctxt "quote character or quote style"
 msgid "quote"
 msgstr "тырнақша"
+
+#. ID: quoted-text.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "quoted text from a previous message"
+msgid "quoted text"
+msgstr "дәйексөз мәтіні"
 
 #. ID: radial.adjective.gradient
 #. POS: adjective
@@ -9276,6 +10213,13 @@ msgctxt "radio button control"
 msgid "radio"
 msgstr "ауыстырғыш"
 
+#. ID: radio-button.noun.control
+#. POS: noun
+#. Sense: control
+msgctxt "radio button UI control"
+msgid "radio button"
+msgstr "ауыстырғыш"
+
 #. ID: radius.noun.search
 #. POS: noun
 #. Sense: search
@@ -9293,21 +10237,21 @@ msgstr "көтеру"
 #. ID: random.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "random attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "random"
 msgstr "кездейсоқ"
 
 #. ID: range.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "range as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "range"
 msgstr "ауқым"
 
 #. ID: raster.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "raster as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "raster"
 msgstr "растр"
 
@@ -9335,16 +10279,9 @@ msgstr "рейтинг"
 #. ID: ratio.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "ratio as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "ratio"
 msgstr "арақатынас"
-
-#. ID: reached.verb.limit
-#. POS: verb
-#. Sense: limit
-msgctxt "limit or size reached"
-msgid "reached"
-msgstr "жету"
 
 #. ID: read.verb.permission
 #. POS: verb
@@ -9352,6 +10289,20 @@ msgstr "жету"
 msgctxt "read permission or action"
 msgid "read"
 msgstr "оқу"
+
+#. ID: read-more.verb-phrase.ui
+#. POS: verb phrase
+#. Sense: ui
+msgctxt "open or expand the full article or description"
+msgid "read more"
+msgstr "толығырақ оқу"
+
+#. ID: read-receipt.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "confirmation that an email was read"
+msgid "read receipt"
+msgstr "оқылу растамасы"
 
 #. ID: read-only.adjective.open
 #. POS: adjective
@@ -9374,6 +10325,13 @@ msgctxt "file reading in progress"
 msgid "reading"
 msgstr "оқылуда"
 
+#. ID: reading-list.noun.browser
+#. POS: noun
+#. Sense: browser
+msgctxt "saved articles reading list"
+msgid "reading list"
+msgstr "оқу тізімі"
+
 #. ID: readonly.adjective.mode
 #. POS: adjective
 #. Sense: mode
@@ -9388,6 +10346,13 @@ msgctxt "real execution or real state"
 msgid "real"
 msgstr "нақты"
 
+#. ID: reboot.verb.system
+#. POS: verb
+#. Sense: system
+msgctxt "restart the computer or device"
+msgid "reboot"
+msgstr "қайта іске қосу"
+
 #. ID: recalculate.verb.update
 #. POS: verb
 #. Sense: update
@@ -9395,19 +10360,19 @@ msgctxt "update calculation results in a document"
 msgid "recalculate"
 msgstr "қайта есептеу"
 
-#. ID: received.verb.data
-#. POS: verb
-#. Sense: data
-msgctxt "data received"
-msgid "received"
-msgstr "алынды"
-
 #. ID: recent.adjective.files
 #. POS: adjective
 #. Sense: files
 msgctxt "recent files or Recent location"
 msgid "recent"
 msgstr "жуырдағы"
+
+#. ID: recent-files.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "list of recently opened files"
+msgid "recent files"
+msgstr "соңғы файлдар"
 
 #. ID: recipient.noun.mail
 #. POS: noun
@@ -9441,14 +10406,14 @@ msgstr "ұсынады"
 #. ID: record.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "record as a media, data, or technical processing term"
+msgctxt "technical term"
 msgid "record"
 msgstr "жазба"
 
 #. ID: record.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to record files, data, media, or application state"
+msgctxt "UI action"
 msgid "record"
 msgstr "жазу"
 
@@ -9473,6 +10438,13 @@ msgctxt "recover lost data or state"
 msgid "recover"
 msgstr "қалпына келтіру"
 
+#. ID: recovery-code.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "account recovery backup code"
+msgid "recovery code"
+msgstr "қалпына келтіру коды"
+
 #. ID: rectangle.noun.geometry
 #. POS: noun
 #. Sense: geometry
@@ -9486,6 +10458,27 @@ msgstr "тіктөртбұрыш"
 msgctxt "rectangular shape or area"
 msgid "rectangular"
 msgstr "тік төртбұрышты"
+
+#. ID: recurrence.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event repetition rule"
+msgid "recurrence"
+msgstr "қайталану"
+
+#. ID: recurring.adjective.calendar
+#. POS: adjective
+#. Sense: calendar
+msgctxt "repeating on a schedule"
+msgid "recurring"
+msgstr "қайталанатын"
+
+#. ID: recurring-event.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event that repeats on a schedule"
+msgid "recurring event"
+msgstr "қайталанатын оқиға"
 
 #. ID: recurse.verb.directories
 #. POS: verb
@@ -9508,6 +10501,13 @@ msgctxt "search recursively"
 msgid "recursively"
 msgstr "рекурсивті түрде"
 
+#. ID: recycle-bin.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "trash or recycle bin for deleted files"
+msgid "recycle bin"
+msgstr "себет"
+
 #. ID: red.adjective.channel
 #. POS: adjective
 #. Sense: channel
@@ -9522,6 +10522,13 @@ msgctxt "hide sensitive content"
 msgid "redact"
 msgstr "бүркемелеу"
 
+#. ID: redirect.verb.email
+#. POS: verb
+#. Sense: email
+msgctxt "redirect an email message to another address"
+msgid "redirect"
+msgstr "бағыттау"
+
 #. ID: redistribute.verb.software
 #. POS: verb
 #. Sense: software
@@ -9532,7 +10539,7 @@ msgstr "қайта тарату"
 #. ID: redo.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to redo in the UI or technical workflow"
+msgctxt "UI action"
 msgid "redo"
 msgstr "қайталау"
 
@@ -9556,13 +10563,6 @@ msgstr "сілтеме"
 msgctxt "refresh layer or view"
 msgid "refresh"
 msgstr "жаңарту"
-
-#. ID: regarding.preposition.message
-#. POS: preposition
-#. Sense: message
-msgctxt "message regarding package or issue"
-msgid "regarding"
-msgstr "қатысты"
 
 #. ID: regex.noun.regular
 #. POS: noun
@@ -9602,7 +10602,7 @@ msgstr "тұрақты"
 #. ID: regular-expression.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "regular expression as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "regular expression"
 msgstr "тұрақты өрнек"
 
@@ -9715,9 +10715,9 @@ msgstr "өшіру"
 #. ID: remove.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to remove in the UI or technical workflow"
+msgctxt "UI action"
 msgid "remove"
-msgstr "өшіру"
+msgstr "алып тастау"
 
 #. ID: removed.adjective.package
 #. POS: adjective
@@ -9736,7 +10736,7 @@ msgstr "өшірілуде"
 #. ID: rename.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to rename in the UI or technical workflow"
+msgctxt "UI action"
 msgid "rename"
 msgstr "атын өзгерту"
 
@@ -9764,7 +10764,7 @@ msgstr "рендерлеу"
 #. ID: renderer.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "renderer as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "renderer"
 msgstr "рендерер"
 
@@ -9778,14 +10778,14 @@ msgstr "рендеринг"
 #. ID: repeat.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to repeat in the UI or technical workflow"
+msgctxt "UI action"
 msgid "repeat"
 msgstr "қайталау"
 
 #. ID: replace.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to replace in the UI or technical workflow"
+msgctxt "UI action"
 msgid "replace"
 msgstr "алмастыру"
 
@@ -9811,6 +10811,13 @@ msgctxt "respond to an email or other message"
 msgid "reply"
 msgstr "жауап беру"
 
+#. ID: reply-all.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "reply to the sender and all recipients"
+msgid "reply all"
+msgstr "барлығына жауап беру"
+
 #. ID: report.noun.output
 #. POS: noun
 #. Sense: output
@@ -9825,6 +10832,20 @@ msgstr "есеп"
 msgctxt "notify the product team of a problem"
 msgid "report an issue"
 msgstr "мәселе туралы хабарлау"
+
+#. ID: report-phishing.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "report a suspected phishing email"
+msgid "report phishing"
+msgstr "фишинг туралы хабарлау"
+
+#. ID: report-spam.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "report an email message as spam"
+msgid "report spam"
+msgstr "спам туралы хабарлау"
 
 #. ID: repository.noun.apt
 #. POS: noun
@@ -9893,21 +10914,28 @@ msgstr "қайта масштабталған"
 #. ID: reset.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to reset in the UI or technical workflow"
+msgctxt "UI action"
 msgid "reset"
 msgstr "бастапқы күйге келтіру"
+
+#. ID: reset-password.verb-phrase.auth
+#. POS: verb phrase
+#. Sense: auth
+msgctxt "reset a forgotten account password"
+msgid "reset password"
+msgstr "парольді тастау"
 
 #. ID: resize.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to resize in the UI or technical workflow"
+msgctxt "UI action"
 msgid "resize"
 msgstr "өлшемін өзгерту"
 
 #. ID: resolution.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "resolution as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "resolution"
 msgstr "ажыратымдылық"
 
@@ -9970,7 +10998,7 @@ msgstr "қалпына келтірілген"
 #. ID: result.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "result as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "result"
 msgstr "нәтиже"
 
@@ -9995,6 +11023,13 @@ msgctxt "retrieving data in progress"
 msgid "retrieving"
 msgstr "алып келінуде"
 
+#. ID: retry.verb.action
+#. POS: verb
+#. Sense: action
+msgctxt "try a failed operation again"
+msgid "retry"
+msgstr "қайталау"
+
 #. ID: return.verb.working
 #. POS: verb
 #. Sense: working
@@ -10002,12 +11037,19 @@ msgctxt "return to working directory"
 msgid "return"
 msgstr "қайту"
 
+#. ID: reverse.adjective.opposite
+#. POS: adjective
+#. Sense: opposite
+msgctxt "opposite order or direction"
+msgid "reverse"
+msgstr "кері"
+
 #. ID: reverse.verb.change
 #. POS: verb
 #. Sense: change
 msgctxt "change order or direction to opposite"
 msgid "reverse"
-msgstr "кері"
+msgstr "кері аудару"
 
 #. ID: revert.verb.file
 #. POS: verb
@@ -10037,6 +11079,13 @@ msgctxt "document reviewing workflow"
 msgid "reviewing"
 msgstr "тексеру"
 
+#. ID: rich-text.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "formatted rich text or HTML format"
+msgid "rich text"
+msgstr "пішімделген мәтін"
+
 #. ID: right-click.verb.cli
 #. POS: verb
 #. Sense: cli
@@ -10065,12 +11114,19 @@ msgctxt "data roaming"
 msgid "roaming"
 msgstr "роуминг"
 
-#. ID: root.noun.folder
+#. ID: root.noun.directory
 #. POS: noun
-#. Sense: folder
-msgctxt "root folder or root user"
+#. Sense: directory
+msgctxt "root folder or root directory"
 msgid "root"
-msgstr "түбір,әкімші"
+msgstr "түбір"
+
+#. ID: root.noun.user
+#. POS: noun
+#. Sense: user
+msgctxt "root superuser or administrator account"
+msgid "root"
+msgstr "әкімші"
 
 #. ID: rotate.verb.image
 #. POS: verb
@@ -10114,20 +11170,6 @@ msgctxt "table row or raster row"
 msgid "row"
 msgstr "жол"
 
-#. ID: row1.noun.first
-#. POS: noun
-#. Sense: first
-msgctxt "first row in a range or table"
-msgid "row1"
-msgstr "1-жол"
-
-#. ID: row2.noun.second
-#. POS: noun
-#. Sense: second
-msgctxt "second row or end of a range"
-msgid "row2"
-msgstr "2-жол"
-
 #. ID: ruby.noun.annotation
 #. POS: noun
 #. Sense: annotation
@@ -10169,6 +11211,13 @@ msgstr "орындалуда"
 msgctxt "Java runtime environment"
 msgid "runtime"
 msgstr "орындау ортасы"
+
+#. ID: s-mime.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "S/MIME email signing and encryption standard"
+msgid "S/MIME"
+msgstr "S/MIME"
 
 #. ID: salutation.noun.letter
 #. POS: noun
@@ -10222,16 +11271,23 @@ msgstr "сенбі"
 #. ID: save.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to save in the UI or technical workflow"
+msgctxt "UI action"
 msgid "save"
 msgstr "сақтау"
 
 #. ID: save-as.verb-phrase.default
 #. POS: verb phrase
 #. Sense: default
-msgctxt "save as as an application or technical action phrase"
+msgctxt "UI action"
 msgid "save as"
 msgstr "басқаша сақтау"
+
+#. ID: save-changes.verb-phrase.action
+#. POS: verb phrase
+#. Sense: action
+msgctxt "save modified settings or document"
+msgid "save changes"
+msgstr "өзгерістерді сақтау"
 
 #. ID: saved.adjective.plugin
 #. POS: adjective
@@ -10257,7 +11313,7 @@ msgstr "скаляр"
 #. ID: scale.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to scale in the UI or technical workflow"
+msgctxt "UI action"
 msgid "scale"
 msgstr "масштабтау"
 
@@ -10296,6 +11352,27 @@ msgctxt "manual or automatic schedule"
 msgid "schedule"
 msgstr "кесте"
 
+#. ID: schedule-send.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "schedule an email to be sent at a chosen time"
+msgid "schedule send"
+msgstr "жіберуді жоспарлау"
+
+#. ID: scheduler.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event or task scheduler"
+msgid "scheduler"
+msgstr "жоспарлағыш"
+
+#. ID: scheduling-conflict.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "overlapping events conflict"
+msgid "scheduling conflict"
+msgstr "кесте қайшылығы"
+
 #. ID: schema.noun.database
 #. POS: noun
 #. Sense: database
@@ -10327,14 +11404,35 @@ msgstr "көріну аймағы"
 #. ID: screen.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "screen as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "screen"
 msgstr "экран"
+
+#. ID: screen-reader.noun.accessibility
+#. POS: noun
+#. Sense: accessibility
+msgctxt "assistive screen reader software"
+msgid "screen reader"
+msgstr "экраннан оқу бағдарламасы"
+
+#. ID: screen-recording.noun.media
+#. POS: noun
+#. Sense: media
+msgctxt "video recording of the screen"
+msgid "screen recording"
+msgstr "экранды жазу"
+
+#. ID: screen-saver.noun.desktop
+#. POS: noun
+#. Sense: desktop
+msgctxt "idle screen saver"
+msgid "screen saver"
+msgstr "экран сақтағышы"
 
 #. ID: screenshot.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "screenshot as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "screenshot"
 msgstr "скриншот"
 
@@ -10351,6 +11449,13 @@ msgstr "скрипттер"
 msgctxt "scroll direction or action"
 msgid "scroll"
 msgstr "айналдыру"
+
+#. ID: scroll-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "scrollbar UI control"
+msgid "scroll bar"
+msgstr "айналдыру жолағы"
 
 #. ID: scrollbar.noun.control
 #. POS: noun
@@ -10369,9 +11474,16 @@ msgstr "айналдыру"
 #. ID: search.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to search in the UI or technical workflow"
+msgctxt "UI action"
 msgid "search"
 msgstr "іздеу"
+
+#. ID: search-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "search input bar"
+msgid "search bar"
+msgstr "іздеу жолағы"
 
 #. ID: search-results.noun.search
 #. POS: noun
@@ -10387,6 +11499,13 @@ msgstr "іздеу нәтижелері"
 msgctxt "search in progress"
 msgid "searching"
 msgstr "ізделуде"
+
+#. ID: second.noun.time
+#. POS: noun
+#. Sense: time
+msgctxt "time unit"
+msgid "second"
+msgstr "секунд"
 
 #. ID: section.noun.report
 #. POS: noun
@@ -10440,9 +11559,16 @@ msgstr "сегмент"
 #. ID: select.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to select in the UI or technical workflow"
+msgctxt "UI action"
 msgid "select"
 msgstr "таңдау"
+
+#. ID: select-all.verb-phrase.selection
+#. POS: verb phrase
+#. Sense: selection
+msgctxt "select all items or text"
+msgid "select all"
+msgstr "барлығын таңдау"
 
 #. ID: selecting.adjective.selection
 #. POS: adjective
@@ -10472,6 +11598,13 @@ msgctxt "send results or packets"
 msgid "send"
 msgstr "жіберу"
 
+#. ID: send-later.verb-phrase.email
+#. POS: verb phrase
+#. Sense: email
+msgctxt "queue a message to be sent later"
+msgid "send later"
+msgstr "кейінірек жіберу"
+
 #. ID: sender.noun.address
 #. POS: noun
 #. Sense: address
@@ -10493,12 +11626,12 @@ msgctxt "satellite or spacecraft sensor"
 msgid "sensor"
 msgstr "сенсор"
 
-#. ID: sent.verb.request
-#. POS: verb
-#. Sense: request
-msgctxt "request or data sent"
-msgid "sent"
-msgstr "жіберілді"
+#. ID: sent-mail.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "folder of sent email messages"
+msgid "sent mail"
+msgstr "жіберілгендер"
 
 #. ID: sentence.noun.capitalization
 #. POS: noun
@@ -10510,7 +11643,7 @@ msgstr "сөйлем"
 #. ID: separate.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "separate attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "separate"
 msgstr "бөлек"
 
@@ -10524,7 +11657,7 @@ msgstr "бөлінген"
 #. ID: separator.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "separator as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "separator"
 msgstr "ажыратқыш"
 
@@ -10552,14 +11685,14 @@ msgstr "сервер"
 #. ID: service.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "service as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "service"
 msgstr "қызмет"
 
 #. ID: session.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "session as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "session"
 msgstr "сеанс"
 
@@ -10580,7 +11713,7 @@ msgstr "орнату"
 #. ID: shading.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "shading as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "shading"
 msgstr "көлеңкелеу"
 
@@ -10605,12 +11738,26 @@ msgctxt "shape index or geometry shape"
 msgid "shape"
 msgstr "пішін"
 
+#. ID: share.verb.action
+#. POS: verb
+#. Sense: action
+msgctxt "share content or link with others"
+msgid "share"
+msgstr "бөлісу"
+
 #. ID: shared.adjective.folder
 #. POS: adjective
 #. Sense: folder
 msgctxt "shared folder or settings"
 msgid "shared"
 msgstr "ортақ"
+
+#. ID: shared-calendar.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "calendar shared with others"
+msgid "shared calendar"
+msgstr "ортақ күнтізбе"
 
 #. ID: sharing.noun.settings
 #. POS: noun
@@ -10643,7 +11790,7 @@ msgstr "парақ"
 #. ID: shell.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "shell as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "shell"
 msgstr "қоршам"
 
@@ -10670,12 +11817,26 @@ msgctxt "key or key combination that triggers a command"
 msgid "shortcut"
 msgstr "пернелер тіркесімі"
 
+#. ID: shortcut-key.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "keyboard shortcut key"
+msgid "shortcut key"
+msgstr "жедел перне"
+
 #. ID: show.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to show in the UI or technical workflow"
+msgctxt "UI action"
 msgid "show"
 msgstr "көрсету"
+
+#. ID: show-less.verb-phrase.ui
+#. POS: verb phrase
+#. Sense: ui
+msgctxt "collapse expanded content or items"
+msgid "show less"
+msgstr "азырақ көрсету"
 
 #. ID: show-more.verb-phrase.reveal
 #. POS: verb phrase
@@ -10699,12 +11860,26 @@ msgctxt "shrink dialog to select range"
 msgid "shrink"
 msgstr "кішірейту"
 
+#. ID: shut-down.verb-phrase.system
+#. POS: verb phrase
+#. Sense: system
+msgctxt "power off the computer or device"
+msgid "shut down"
+msgstr "сөндіру"
+
 #. ID: side.noun.paper
 #. POS: noun
 #. Sense: paper
 msgctxt "paper side or polygon side"
 msgid "side"
 msgstr "жақ"
+
+#. ID: side-panel.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "collapsible side panel"
+msgid "side panel"
+msgstr "бүйірлік панель"
 
 #. ID: sidebar.noun.side
 #. POS: noun
@@ -10727,6 +11902,20 @@ msgstr "таңба"
 msgctxt "start an authenticated session in a user account"
 msgid "sign in"
 msgstr "кіру"
+
+#. ID: sign-out.verb-phrase.session
+#. POS: verb phrase
+#. Sense: session
+msgctxt "end an authenticated user account session"
+msgid "sign out"
+msgstr "шығу"
+
+#. ID: sign-up.verb-phrase.registration
+#. POS: verb phrase
+#. Sense: registration
+msgctxt "register a new user account"
+msgid "sign up"
+msgstr "тіркелу"
 
 #. ID: signature.noun.verification
 #. POS: noun
@@ -10784,6 +11973,13 @@ msgctxt "single band or part"
 msgid "single"
 msgstr "бір"
 
+#. ID: single-sign-on.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "single sign-on authentication (SSO)"
+msgid "single sign-on"
+msgstr "бірыңғай кіру"
+
 #. ID: sinusoidal.adjective.segment
 #. POS: adjective
 #. Sense: segment
@@ -10808,16 +12004,9 @@ msgstr "өлшем"
 #. ID: skip.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to skip in the UI or technical workflow"
+msgctxt "UI action"
 msgid "skip"
 msgstr "аттап кету"
-
-#. ID: skipping.verb.skip
-#. POS: verb
-#. Sense: skip
-msgctxt "skip package or step"
-msgid "skipping"
-msgstr "өткізіп жіберу"
 
 #. ID: slant.verb.transform
 #. POS: verb
@@ -10833,6 +12022,13 @@ msgctxt "slash character"
 msgid "slash"
 msgstr "көлбеу сызық"
 
+#. ID: sleep.noun.system
+#. POS: noun
+#. Sense: system
+msgctxt "low-power sleep state"
+msgid "sleep"
+msgstr "ұйқы режимі"
+
 #. ID: slide.noun.presentation
 #. POS: noun
 #. Sense: presentation
@@ -10843,7 +12039,7 @@ msgstr "слайд"
 #. ID: slide-show.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "slide show as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "slide show"
 msgstr "слайдшоу"
 
@@ -10910,6 +12106,13 @@ msgctxt "surface or geometry smoothing"
 msgid "smoothing"
 msgstr "тегістеу"
 
+#. ID: smtp.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "Simple Mail Transfer Protocol"
+msgid "SMTP"
+msgstr "SMTP"
+
 #. ID: snap.verb.guides
 #. POS: verb
 #. Sense: guides
@@ -10927,9 +12130,23 @@ msgstr "жабыстыру"
 #. ID: snapshot.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "snapshot as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "snapshot"
 msgstr "снапшот"
+
+#. ID: snippet.noun.editor
+#. POS: noun
+#. Sense: editor
+msgctxt "reusable code or text snippet"
+msgid "snippet"
+msgstr "үзінді"
+
+#. ID: snooze.verb.calendar
+#. POS: verb
+#. Sense: calendar
+msgctxt "postpone a reminder or alarm"
+msgid "snooze"
+msgstr "кейінге қалдыру"
 
 #. ID: sockets.noun.device
 #. POS: noun
@@ -10948,7 +12165,7 @@ msgstr "жұмсақ"
 #. ID: software.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "software as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "software"
 msgstr "бағдарламалық қамтама"
 
@@ -10983,7 +12200,7 @@ msgstr "шешуші"
 #. ID: sort.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to sort in the UI or technical workflow"
+msgctxt "UI action"
 msgid "sort"
 msgstr "сұрыптау"
 
@@ -11040,16 +12257,16 @@ msgstr "бос орын пернесі"
 #. ID: spacing.noun.brush
 #. POS: noun
 #. Sense: brush
-msgctxt "brush spacing or item spacing"
+msgctxt "line, paragraph, or item spacing"
 msgid "spacing"
 msgstr "аралық"
 
-#. ID: spacing.noun.line
+#. ID: spam.noun.email
 #. POS: noun
-#. Sense: line
-msgctxt "line, paragraph, or object spacing"
-msgid "spacing"
-msgstr "аралық"
+#. Sense: email
+msgctxt "unsolicited junk email"
+msgid "spam"
+msgstr "спам"
 
 #. ID: sparkline.noun.small
 #. POS: noun
@@ -11064,6 +12281,13 @@ msgstr "спарклайн"
 msgctxt "database format name"
 msgid "spatialite"
 msgstr "SpatiaLite"
+
+#. ID: speaker.noun.hardware
+#. POS: noun
+#. Sense: hardware
+msgctxt "audio output speaker"
+msgid "speaker"
+msgstr "динамик"
 
 #. ID: special.adjective.characters
 #. POS: adjective
@@ -11096,7 +12320,7 @@ msgstr "айнадай шағылысу"
 #. ID: speed.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "speed as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "speed"
 msgstr "жылдамдық"
 
@@ -11142,6 +12366,13 @@ msgctxt "spin button control"
 msgid "spin"
 msgstr "айналдыру"
 
+#. ID: spinner.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "loading spinner indicator"
+msgid "spinner"
+msgstr "жүктелу индикаторы"
+
 #. ID: spiral.noun.gradient
 #. POS: noun
 #. Sense: gradient
@@ -11149,12 +12380,26 @@ msgctxt "spiral gradient or spiral shape"
 msgid "spiral"
 msgstr "спираль"
 
+#. ID: splash-screen.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "startup splash screen"
+msgid "splash screen"
+msgstr "қарсы алу экраны"
+
 #. ID: split.verb.geometry
 #. POS: verb
 #. Sense: geometry
 msgctxt "split layer or geometry"
 msgid "split"
 msgstr "бөліп жіберу"
+
+#. ID: split-view.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "side-by-side split view layout"
+msgid "split view"
+msgstr "бөлінген көрініс"
 
 #. ID: spread.noun.diffusion
 #. POS: noun
@@ -11173,14 +12418,7 @@ msgstr "электрондық кесте"
 #. ID: square.noun.brush
 #. POS: noun
 #. Sense: brush
-msgctxt "square brush, square cap, or square shape"
-msgid "square"
-msgstr "шаршы"
-
-#. ID: square.noun.style
-#. POS: noun
-#. Sense: style
-msgctxt "square style or square shape"
+msgctxt "square shape or square brush"
 msgid "square"
 msgstr "шаршы"
 
@@ -11198,6 +12436,13 @@ msgctxt "regex or JIT stack"
 msgid "stack"
 msgstr "стек"
 
+#. ID: stack-trace.noun.dev
+#. POS: noun
+#. Sense: dev
+msgctxt "call stack trace of an error"
+msgid "stack trace"
+msgstr "стек ізі"
+
 #. ID: stacked.adjective.data
 #. POS: adjective
 #. Sense: data
@@ -11208,7 +12453,7 @@ msgstr "жинақталған"
 #. ID: standard.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "standard attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "standard"
 msgstr "стандартты"
 
@@ -11218,6 +12463,13 @@ msgstr "стандартты"
 msgctxt "standardized format or wording"
 msgid "standardized"
 msgstr "стандартталған"
+
+#. ID: standby.noun.system
+#. POS: noun
+#. Sense: system
+msgctxt "device standby state"
+msgid "standby"
+msgstr "күту режимі"
 
 #. ID: stanza.noun.entry
 #. POS: noun
@@ -11243,9 +12495,23 @@ msgstr "таңдаулы"
 #. ID: start.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to start in the UI or technical workflow"
+msgctxt "UI action"
 msgid "start"
 msgstr "бастау"
+
+#. ID: start-date.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event or task start date"
+msgid "start date"
+msgstr "басталу күні"
+
+#. ID: start-time.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "event or task start time"
+msgid "start time"
+msgstr "басталу уақыты"
 
 #. ID: state.noun.ui
 #. POS: noun
@@ -11285,7 +12551,7 @@ msgstr "статистика"
 #. ID: stats.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "stats as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "stats"
 msgstr "статистика"
 
@@ -11296,31 +12562,31 @@ msgctxt "device or service status"
 msgid "status"
 msgstr "қалып-күй"
 
+#. ID: status-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "window status bar"
+msgid "status bar"
+msgstr "қалып-күй жолағы"
+
 #. ID: step.noun.chart
 #. POS: noun
 #. Sense: chart
-msgctxt "step chart or increment step"
-msgid "step"
-msgstr "қадам"
-
-#. ID: step.noun.gradient
-#. POS: noun
-#. Sense: gradient
-msgctxt "gradient step or step-based action"
+msgctxt "increment step or chart step"
 msgid "step"
 msgstr "қадам"
 
 #. ID: stereo.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "stereo attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "stereo"
 msgstr "стерео"
 
 #. ID: stop.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to stop in the UI or technical workflow"
+msgctxt "UI action"
 msgid "stop"
 msgstr "тоқтату"
 
@@ -11334,7 +12600,7 @@ msgstr "тоқтатылған"
 #. ID: stopwatch.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "stopwatch as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "stopwatch"
 msgstr "секунд өлшегіші"
 
@@ -11369,7 +12635,7 @@ msgstr "артық"
 #. ID: stream.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "stream as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "stream"
 msgstr "ағын"
 
@@ -11383,7 +12649,7 @@ msgstr "көше"
 #. ID: stretch.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to stretch in the UI or technical workflow"
+msgctxt "UI action"
 msgid "stretch"
 msgstr "созу"
 
@@ -11446,7 +12712,7 @@ msgstr "құрылым"
 #. ID: style.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "style as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "style"
 msgstr "стиль"
 
@@ -11492,10 +12758,17 @@ msgctxt "form submission entry"
 msgid "submission"
 msgstr "жіберілім"
 
+#. ID: submit.verb.form
+#. POS: verb
+#. Sense: form
+msgctxt "submit a form or request"
+msgid "submit"
+msgstr "жіберу"
+
 #. ID: subpicture.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "subpicture as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "subpicture"
 msgstr "ішкі сурет"
 
@@ -11506,12 +12779,26 @@ msgctxt "spawned helper process"
 msgid "subprocess"
 msgstr "ішкі процесс"
 
+#. ID: subscribe.verb.calendar
+#. POS: verb
+#. Sense: calendar
+msgctxt "subscribe to a calendar or feed"
+msgid "subscribe"
+msgstr "жазылу"
+
 #. ID: subscript.noun.character
 #. POS: noun
 #. Sense: character
 msgctxt "subscript character formatting"
 msgid "subscript"
 msgstr "төменгі индекс"
+
+#. ID: subscription.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "calendar or service subscription"
+msgid "subscription"
+msgstr "жазылым"
 
 #. ID: subset.noun.set
 #. POS: noun
@@ -11523,9 +12810,16 @@ msgstr "ішкі жиын"
 #. ID: subtitle.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "subtitle as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "subtitle"
 msgstr "субтитр"
+
+#. ID: subtitles.noun.media
+#. POS: noun
+#. Sense: media
+msgctxt "video subtitles"
+msgid "subtitles"
+msgstr "субтитрлер"
 
 #. ID: subtotal.noun.intermediate
 #. POS: noun
@@ -11555,13 +12849,6 @@ msgctxt "audio output channel"
 msgid "subwoofer"
 msgstr "сабвуфер"
 
-#. ID: succeeds.verb.follows
-#. POS: verb
-#. Sense: follows
-msgctxt "follows another symbol in mathematical relation"
-msgid "succeeds"
-msgstr "кейін келеді"
-
 #. ID: success.noun.successful
 #. POS: noun
 #. Sense: successful
@@ -11588,7 +12875,7 @@ msgstr "ұсыныс"
 #. Sense: apt
 msgctxt "APT Suggests relation"
 msgid "suggests"
-msgstr "ұсынады"
+msgstr "қосымша ұсынады"
 
 #. ID: suitable.adjective.packaging
 #. POS: adjective
@@ -11670,7 +12957,7 @@ msgstr "бет"
 #. ID: surround.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "surround attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "surround"
 msgstr "көлемді дыбыс"
 
@@ -11698,7 +12985,7 @@ msgstr "ауыстырғыш"
 #. ID: symbol.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "symbol as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "symbol"
 msgstr "таңба"
 
@@ -11708,6 +12995,20 @@ msgstr "таңба"
 msgctxt "symbolic link"
 msgid "symbolic"
 msgstr "символдық"
+
+#. ID: symbolic-link.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "filesystem symbolic link"
+msgid "symbolic link"
+msgstr "символдық сілтеме"
+
+#. ID: symlink.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "filesystem symbolic link shorthand"
+msgid "symlink"
+msgstr "символдық сілтеме"
 
 #. ID: symlinks.noun.follow
 #. POS: noun
@@ -11726,7 +13027,7 @@ msgstr "синхрондау"
 #. ID: synchronization.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "synchronization as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "synchronization"
 msgstr "синхрондау"
 
@@ -11740,9 +13041,16 @@ msgstr "синхрондау"
 #. ID: syntax.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "syntax as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "syntax"
 msgstr "синтаксис"
+
+#. ID: syntax-highlighting.noun.editor
+#. POS: noun
+#. Sense: editor
+msgctxt "color-coding source code syntax"
+msgid "syntax highlighting"
+msgstr "синтаксисті түспен ерекшелеу"
 
 #. ID: system.noun.file
 #. POS: noun
@@ -11751,12 +13059,26 @@ msgctxt "file system or operating system"
 msgid "system"
 msgstr "жүйе"
 
+#. ID: system-tray.noun.desktop
+#. POS: noun
+#. Sense: desktop
+msgctxt "desktop notification area or system tray"
+msgid "system tray"
+msgstr "жүйелік трей"
+
 #. ID: tab.noun.browser
 #. POS: noun
 #. Sense: browser
 msgctxt "browser tab"
 msgid "tab"
 msgstr "бет"
+
+#. ID: tab-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "bar containing open tabs"
+msgid "tab bar"
+msgstr "беттер панелі"
 
 #. ID: tabbed.adjective.notebook
 #. POS: adjective
@@ -11768,7 +13090,7 @@ msgstr "бетті"
 #. ID: table.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "table as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "table"
 msgstr "кесте"
 
@@ -11803,7 +13125,7 @@ msgstr "тангенс"
 #. ID: target.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "target as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "target"
 msgstr "мақсат"
 
@@ -11824,7 +13146,7 @@ msgstr "телефон"
 #. ID: teletext.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "teletext as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "teletext"
 msgstr "телемәтін"
 
@@ -11856,12 +13178,26 @@ msgctxt "temporary file or state"
 msgid "temporary"
 msgstr "уақытша"
 
+#. ID: tentative.adjective.calendar
+#. POS: adjective
+#. Sense: calendar
+msgctxt "tentatively accepted event status"
+msgid "tentative"
+msgstr "болжамды"
+
 #. ID: term.noun.search
 #. POS: noun
 #. Sense: search
 msgctxt "search term, wildcard term, or glossary term"
 msgid "term"
 msgstr "термин"
+
+#. ID: terminal.noun.cli
+#. POS: noun
+#. Sense: cli
+msgctxt "command-line terminal emulator"
+msgid "terminal"
+msgstr "терминал"
 
 #. ID: terminology.noun.glossary
 #. POS: noun
@@ -11887,9 +13223,16 @@ msgstr "сынақ"
 #. ID: text.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "text as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "text"
 msgstr "мәтін"
+
+#. ID: text-box.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "text input box control"
+msgid "text box"
+msgstr "мәтін өрісі"
 
 #. ID: textbox.noun.text
 #. POS: noun
@@ -11915,7 +13258,7 @@ msgstr "тай"
 #. ID: theme.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "theme as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "theme"
 msgstr "тема"
 
@@ -11936,23 +13279,23 @@ msgstr "қалыңдық"
 #. ID: thread.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "thread as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "thread"
 msgstr "ағын"
+
+#. ID: thread.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "email or message conversation thread"
+msgid "thread"
+msgstr "хаттар тізбегі"
 
 #. ID: threshold.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "threshold as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "threshold"
 msgstr "шек"
-
-#. ID: through.preposition.perspective
-#. POS: preposition
-#. Sense: perspective
-msgctxt "through perspective or through path"
-msgid "through"
-msgstr "арқылы"
 
 #. ID: thumbnail.noun.file
 #. POS: noun
@@ -11985,7 +13328,7 @@ msgstr "тильда"
 #. ID: tile.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "tile as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "tile"
 msgstr "тайл"
 
@@ -12010,6 +13353,20 @@ msgctxt "date and time display"
 msgid "time"
 msgstr "уақыт"
 
+#. ID: time-format.noun.locale
+#. POS: noun
+#. Sense: locale
+msgctxt "formatting pattern for times"
+msgid "time format"
+msgstr "уақыт пішімі"
+
+#. ID: time-zone.noun.locale
+#. POS: noun
+#. Sense: locale
+msgctxt "geographic time zone"
+msgid "time zone"
+msgstr "уақыт белдеуі"
+
 #. ID: timed.adjective.out
 #. POS: adjective
 #. Sense: out
@@ -12020,9 +13377,16 @@ msgstr "уақыты біткен"
 #. ID: timeout.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "timeout as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "timeout"
 msgstr "күту уақыты"
+
+#. ID: timetable.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "structured schedule or timetable"
+msgid "timetable"
+msgstr "кесте"
 
 #. ID: tiny.adjective.preview
 #. POS: adjective
@@ -12038,12 +13402,54 @@ msgctxt "media"
 msgid "title"
 msgstr "атау"
 
+#. ID: title-bar.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "window title bar"
+msgid "title bar"
+msgstr "тақырып жолағы"
+
+#. ID: to-do.noun.tasks
+#. POS: noun
+#. Sense: tasks
+msgctxt "to-do item"
+msgid "to-do"
+msgstr "іс"
+
+#. ID: to-do-list.noun.tasks
+#. POS: noun
+#. Sense: tasks
+msgctxt "list of to-do tasks"
+msgid "to-do list"
+msgstr "істер тізімі"
+
+#. ID: toast.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "brief transient notification message"
+msgid "toast"
+msgstr "қалқымалы хабарлама"
+
 #. ID: today.adverb.date
 #. POS: adverb
 #. Sense: date
 msgctxt "date label Today"
 msgid "today"
 msgstr "бүгін"
+
+#. ID: toggle.verb.ui
+#. POS: verb
+#. Sense: ui
+msgctxt "switch an option or state on or off"
+msgid "toggle"
+msgstr "ауыстыру"
+
+#. ID: token.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "authentication or API token"
+msgid "token"
+msgstr "токен"
 
 #. ID: tolerance.noun.margin
 #. POS: noun
@@ -12052,17 +13458,17 @@ msgctxt "margin of error or relative tolerance in calculations"
 msgid "tolerance"
 msgstr "қателік шегі"
 
-#. ID: too.adverb.big
+#. ID: tomorrow.adverb.date
 #. POS: adverb
-#. Sense: big
-msgctxt "too big or too long"
-msgid "too"
-msgstr "тым"
+#. Sense: date
+msgctxt "date label Tomorrow"
+msgid "tomorrow"
+msgstr "ертең"
 
 #. ID: tool.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "tool as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "tool"
 msgstr "сайман"
 
@@ -12108,17 +13514,17 @@ msgctxt "touchpad device"
 msgid "touchpad"
 msgstr "тачпад"
 
-#. ID: toward.preposition.direction
-#. POS: preposition
-#. Sense: direction
-msgctxt "direction or rounding towards a value"
-msgid "toward"
-msgstr "қарай"
+#. ID: touchscreen.noun.hardware
+#. POS: noun
+#. Sense: hardware
+msgctxt "touch-sensitive display"
+msgid "touchscreen"
+msgstr "сенсорлық экран"
 
 #. ID: track.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "track as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "track"
 msgstr "трек"
 
@@ -12132,7 +13538,7 @@ msgstr "бақыланатын"
 #. ID: tracker.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "tracker as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "tracker"
 msgstr "трекер"
 
@@ -12223,7 +13629,7 @@ msgstr "транслитерациялар"
 #. ID: transparency.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "transparency as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "transparency"
 msgstr "мөлдірлік"
 
@@ -12237,7 +13643,7 @@ msgstr "мөлдір"
 #. ID: trash.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "trash as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "trash"
 msgstr "қоқыс шелегі"
 
@@ -12279,7 +13685,7 @@ msgstr "қию"
 #. ID: troubleshooting.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "troubleshooting as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "troubleshooting"
 msgstr "мәселелерді шешу"
 
@@ -12311,6 +13717,13 @@ msgctxt "trusted macro source"
 msgid "trusted"
 msgstr "сенімді"
 
+#. ID: try-again.verb-phrase.action
+#. POS: verb phrase
+#. Sense: action
+msgctxt "retry a failed action"
+msgid "try again"
+msgstr "қайталап көру"
+
 #. ID: tuesday.noun.second
 #. POS: noun
 #. Sense: second
@@ -12321,9 +13734,23 @@ msgstr "сейсенбі"
 #. ID: tuner.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "tuner as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "tuner"
 msgstr "тюнер"
+
+#. ID: turn-off.verb-phrase.toggle
+#. POS: verb phrase
+#. Sense: toggle
+msgctxt "disable a setting, feature, or device"
+msgid "turn off"
+msgstr "сөндіру"
+
+#. ID: turn-on.verb-phrase.toggle
+#. POS: verb phrase
+#. Sense: toggle
+msgctxt "enable a setting, feature, or device"
+msgid "turn on"
+msgstr "қосу"
 
 #. ID: two-dimensional.adjective.geometry
 #. POS: adjective
@@ -12332,10 +13759,24 @@ msgctxt "2D graphics or layout"
 msgid "two-dimensional"
 msgstr "екі өлшемді"
 
+#. ID: two-factor.adjective.auth
+#. POS: adjective
+#. Sense: auth
+msgctxt "two-factor authentication"
+msgid "two-factor"
+msgstr "екі факторлы"
+
+#. ID: two-factor-authentication.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "two-factor authentication security method"
+msgid "two-factor authentication"
+msgstr "екі факторлы аутентификация"
+
 #. ID: type.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "type as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "type"
 msgstr "түр"
 
@@ -12374,6 +13815,13 @@ msgctxt "error message prefix"
 msgid "unable"
 msgstr "мүмкін емес"
 
+#. ID: unarchive.verb.action
+#. POS: verb
+#. Sense: action
+msgctxt "restore an item from archive"
+msgid "unarchive"
+msgstr "архивтен шығару"
+
 #. ID: unavailable.adjective.state
 #. POS: adjective
 #. Sense: state
@@ -12394,6 +13842,13 @@ msgstr "теңгерілмеген"
 msgctxt "undefined state or value"
 msgid "undefined"
 msgstr "анықталмаған"
+
+#. ID: undeliverable.adjective.email
+#. POS: adjective
+#. Sense: email
+msgctxt "message that could not be delivered"
+msgid "undeliverable"
+msgstr "жеткізілмейтін"
 
 #. ID: underline.noun.attribute
 #. POS: noun
@@ -12423,17 +13878,10 @@ msgctxt "underscore character"
 msgid "underscore"
 msgstr "астын сызу таңбасы"
 
-#. ID: understood.verb.parser
-#. POS: verb
-#. Sense: parser
-msgctxt "parser or command understood"
-msgid "understood"
-msgstr "түсінілді"
-
 #. ID: undo.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to undo in the UI or technical workflow"
+msgctxt "UI action"
 msgid "undo"
 msgstr "болдырмау"
 
@@ -12450,6 +13898,13 @@ msgstr "күтпеген"
 msgctxt "unfinished escape sequence"
 msgid "unfinished"
 msgstr "аяқталмаған"
+
+#. ID: unflag.verb.email
+#. POS: verb
+#. Sense: email
+msgctxt "remove a flag from a message"
+msgid "unflag"
+msgstr "жалаушаны алып тастау"
 
 #. ID: ungroup.verb.shapes
 #. POS: verb
@@ -12468,7 +13923,7 @@ msgstr "Unicode"
 #. ID: uninstall.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to uninstall in the UI or technical workflow"
+msgctxt "UI action"
 msgid "uninstall"
 msgstr "өшіру"
 
@@ -12489,21 +13944,21 @@ msgstr "бірегей"
 #. ID: unit.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "unit as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "unit"
 msgstr "юнит"
 
 #. ID: unknown.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "unknown attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "unknown"
 msgstr "белгісіз"
 
 #. ID: unlock.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to unlock in the UI or technical workflow"
+msgctxt "UI action"
 msgid "unlock"
 msgstr "құлпын ашу"
 
@@ -12531,7 +13986,7 @@ msgstr "тіркеуден шығару"
 #. ID: unmute.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to unmute in the UI or technical workflow"
+msgctxt "UI action"
 msgid "unmute"
 msgstr "дыбысты іске қосу"
 
@@ -12549,12 +14004,26 @@ msgctxt "unpacking in progress"
 msgid "unpacking"
 msgstr "тарқатылуда"
 
+#. ID: unpin.verb.ui
+#. POS: verb
+#. Sense: ui
+msgctxt "unpin a pinned item"
+msgid "unpin"
+msgstr "бекітуден босату"
+
 #. ID: unprintable.adjective.character
 #. POS: adjective
 #. Sense: character
 msgctxt "unprintable character"
 msgid "unprintable"
 msgstr "басып шығарылмайтын"
+
+#. ID: unread.adjective.email
+#. POS: adjective
+#. Sense: email
+msgctxt "message not yet read"
+msgid "unread"
+msgstr "оқылмаған"
 
 #. ID: unrecognized.adjective.option
 #. POS: adjective
@@ -12598,6 +14067,13 @@ msgctxt "not starred status"
 msgid "unstarred"
 msgstr "таңдаулы емес"
 
+#. ID: unsubscribe.verb.email
+#. POS: verb
+#. Sense: email
+msgctxt "opt out of a mailing list or newsletter"
+msgid "unsubscribe"
+msgstr "жазылымнан бас тарту"
+
 #. ID: unsupported.adjective.locale
 #. POS: adjective
 #. Sense: locale
@@ -12622,7 +14098,7 @@ msgstr "пайдаланылмайтын"
 #. ID: update.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to update in the UI or technical workflow"
+msgctxt "UI action"
 msgid "update"
 msgstr "жаңарту"
 
@@ -12650,7 +14126,7 @@ msgstr "жаңғыртуға болатын"
 #. ID: upgrade.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to upgrade in the UI or technical workflow"
+msgctxt "UI action"
 msgid "upgrade"
 msgstr "жаңғырту"
 
@@ -12678,7 +14154,7 @@ msgstr "жаңғыртылуда"
 #. ID: upload.verb.default
 #. POS: verb
 #. Sense: default
-msgctxt "action to upload in the UI or technical workflow"
+msgctxt "UI action"
 msgid "upload"
 msgstr "жүктеп салу"
 
@@ -12703,6 +14179,13 @@ msgctxt "upright Fontwork or text alignment setting"
 msgid "upright"
 msgstr "тік"
 
+#. ID: url.noun.web
+#. POS: noun
+#. Sense: web
+msgctxt "web address (URL)"
+msgid "url"
+msgstr "URL"
+
 #. ID: usage.noun.energy
 #. POS: noun
 #. Sense: energy
@@ -12713,7 +14196,7 @@ msgstr "пайдалану"
 #. ID: user.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "user as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "user"
 msgstr "пайдаланушы"
 
@@ -12727,16 +14210,9 @@ msgstr "пайдаланушы анықтаған"
 #. ID: username.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "username as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "username"
 msgstr "пайдаланушы аты"
-
-#. ID: uses.verb.grep
-#. POS: verb
-#. Sense: grep
-msgctxt "grep uses PCRE2"
-msgid "uses"
-msgstr "пайдаланады"
 
 #. ID: utility.noun.protocol
 #. POS: noun
@@ -12744,6 +14220,13 @@ msgstr "пайдаланады"
 msgctxt "protocol utility"
 msgid "utility"
 msgstr "утилита"
+
+#. ID: vacation-responder.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "automatic out-of-office vacation reply"
+msgid "vacation responder"
+msgstr "демалыстағы автожауап"
 
 #. ID: valid.adjective.address
 #. POS: adjective
@@ -12762,7 +14245,7 @@ msgstr "тексеру"
 #. ID: value.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "value as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "value"
 msgstr "мән"
 
@@ -12790,7 +14273,7 @@ msgstr "нұсқа"
 #. ID: vector.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "vector as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "vector"
 msgstr "вектор"
 
@@ -12808,6 +14291,13 @@ msgctxt "signature or integrity verification"
 msgid "verification"
 msgstr "тексеру"
 
+#. ID: verification-code.noun.auth
+#. POS: noun
+#. Sense: auth
+msgctxt "one-time verification code"
+msgid "verification code"
+msgstr "растау коды"
+
 #. ID: verify.verb.signature
 #. POS: verb
 #. Sense: signature
@@ -12818,9 +14308,16 @@ msgstr "тексеру"
 #. ID: version.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "version as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "version"
 msgstr "нұсқа"
+
+#. ID: version-history.noun.files
+#. POS: noun
+#. Sense: files
+msgctxt "history of previous document versions"
+msgid "version history"
+msgstr "нұсқалар тарихы"
 
 #. ID: versioning.noun.system
 #. POS: noun
@@ -12832,14 +14329,14 @@ msgstr "нұсқалау"
 #. ID: vertex.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "vertex as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "vertex"
 msgstr "төбе"
 
 #. ID: vertical.adjective.default
 #. POS: adjective
 #. Sense: default
-msgctxt "vertical attribute, state, or option in UI or technical context"
+msgctxt "UI option"
 msgid "vertical"
 msgstr "вертикалды"
 
@@ -12860,9 +14357,16 @@ msgstr "төбелер"
 #. ID: video.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "video as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "video"
 msgstr "видео"
+
+#. ID: video-call.noun.communication
+#. POS: noun
+#. Sense: communication
+msgctxt "video conference call"
+msgid "video call"
+msgstr "видеоқоңырау"
 
 #. ID: view.noun.file
 #. POS: noun
@@ -12902,9 +14406,16 @@ msgstr "дауыс"
 #. ID: volume.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "volume as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "volume"
 msgstr "дыбыс деңгейі"
+
+#. ID: vpn.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "virtual private network"
+msgid "VPN"
+msgstr "VPN"
 
 #. ID: waiting.adjective.state
 #. POS: adjective
@@ -12912,6 +14423,13 @@ msgstr "дыбыс деңгейі"
 msgctxt "waiting state"
 msgid "waiting"
 msgstr "күтуде"
+
+#. ID: wallpaper.noun.desktop
+#. POS: noun
+#. Sense: desktop
+msgctxt "desktop or lock-screen background image"
+msgid "wallpaper"
+msgstr "тұсқағаз"
 
 #. ID: warm.adjective.color
 #. POS: adjective
@@ -12923,7 +14441,7 @@ msgstr "жылы"
 #. ID: warning.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "warning as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "warning"
 msgstr "ескерту"
 
@@ -12962,6 +14480,27 @@ msgctxt "web browser or account"
 msgid "web"
 msgstr "веб"
 
+#. ID: web-page.noun.web
+#. POS: noun
+#. Sense: web
+msgctxt "page on the web"
+msgid "web page"
+msgstr "веб-бет"
+
+#. ID: webcam.noun.hardware
+#. POS: noun
+#. Sense: hardware
+msgctxt "video webcam device"
+msgid "webcam"
+msgstr "веб-камера"
+
+#. ID: webmail.noun.email
+#. POS: noun
+#. Sense: email
+msgctxt "web-based email interface"
+msgid "webmail"
+msgstr "веб-пошта"
+
 #. ID: website.noun.extensions
 #. POS: noun
 #. Sense: extensions
@@ -12976,6 +14515,20 @@ msgctxt "third day of the week"
 msgid "wednesday"
 msgstr "сәрсенбі"
 
+#. ID: week.noun.time
+#. POS: noun
+#. Sense: time
+msgctxt "time unit"
+msgid "week"
+msgstr "апта"
+
+#. ID: week-view.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "weekly calendar view"
+msgid "week view"
+msgstr "апта көрінісі"
+
 #. ID: weekday.noun.day
 #. POS: noun
 #. Sense: day
@@ -12983,19 +14536,33 @@ msgctxt "day of the week as a number"
 msgid "weekday"
 msgstr "апта күні"
 
+#. ID: weekdays.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "working days Monday through Friday"
+msgid "weekdays"
+msgstr "жұмыс күндері"
+
+#. ID: weekend.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "non-working weekend days"
+msgid "weekend"
+msgstr "демалыс күндері"
+
+#. ID: weekly.adverb.recurrence
+#. POS: adverb
+#. Sense: recurrence
+msgctxt "repeating every week"
+msgid "weekly"
+msgstr "апта сайын"
+
 #. ID: weight.noun.data
 #. POS: noun
 #. Sense: data
 msgctxt "data weight or mass of an object"
 msgid "weight"
 msgstr "салмақ"
-
-#. ID: well.adverb.formed
-#. POS: adverb
-#. Sense: formed
-msgctxt "well formed or working properly"
-msgid "well"
-msgstr "дұрыс"
 
 #. ID: wellbeing.noun.digital
 #. POS: noun
@@ -13025,6 +14592,13 @@ msgctxt "white space term in escape error messag"
 msgid "white"
 msgstr "ақ"
 
+#. ID: whitelist.noun.security
+#. POS: noun
+#. Sense: security
+msgctxt "list of trusted or allowed senders"
+msgid "whitelist"
+msgstr "рұқсат етілгендер тізімі"
+
 #. ID: whitespace.noun.character
 #. POS: noun
 #. Sense: character
@@ -13039,6 +14613,20 @@ msgctxt "whole words or whole lines"
 msgid "whole"
 msgstr "тұтас"
 
+#. ID: whole-word.noun.search
+#. POS: noun
+#. Sense: search
+msgctxt "search option to match whole words only"
+msgid "whole word"
+msgstr "тұтас сөз"
+
+#. ID: wi-fi.noun.network
+#. POS: noun
+#. Sense: network
+msgctxt "wireless local area network"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
 #. ID: wide.adjective.layout
 #. POS: adjective
 #. Sense: layout
@@ -13046,10 +14634,17 @@ msgctxt "wide layout or spacing"
 msgid "wide"
 msgstr "кең"
 
+#. ID: widget.noun.ui
+#. POS: noun
+#. Sense: ui
+msgctxt "UI widget component"
+msgid "widget"
+msgstr "виджет"
+
 #. ID: width.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "width as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "width"
 msgstr "ені"
 
@@ -13063,7 +14658,7 @@ msgstr "алмастырғыш таңба"
 #. ID: window.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "window as a UI control, window, or interaction term"
+msgctxt "UI control"
 msgid "window"
 msgstr "терезе"
 
@@ -13095,6 +14690,13 @@ msgctxt "word checking or word processing"
 msgid "word"
 msgstr "сөз"
 
+#. ID: word-wrap.noun.editor
+#. POS: noun
+#. Sense: editor
+msgctxt "automatic line wrapping at word boundaries"
+msgid "word wrap"
+msgstr "сөздерді тасымалдау"
+
 #. ID: word-compatible.adjective.file
 #. POS: adjective
 #. Sense: file
@@ -13102,12 +14704,26 @@ msgctxt "word-compatible file format"
 msgid "word-compatible"
 msgstr "Word-пен үйлесімді"
 
+#. ID: work-week.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "working days of the week"
+msgid "work week"
+msgstr "жұмыс аптасы"
+
 #. ID: working.adjective.state
 #. POS: adjective
 #. Sense: state
 msgctxt "working state indicator"
 msgid "working"
 msgstr "жұмыс істеуде"
+
+#. ID: working-hours.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "scheduled work hours"
+msgid "working hours"
+msgstr "жұмыс уақыты"
 
 #. ID: workspace.noun.setting
 #. POS: noun
@@ -13137,12 +14753,12 @@ msgctxt "write-only permission"
 msgid "write-only"
 msgstr "тек жазуға арналған"
 
-#. ID: writer.noun.libreoffice
-#. POS: noun
-#. Sense: libreoffice
-msgctxt "LibreOffice Writer module"
-msgid "writer"
-msgstr "Writer"
+#. ID: write-protected.adjective.files
+#. POS: adjective
+#. Sense: files
+msgctxt "protected against modification"
+msgid "write-protected"
+msgstr "жазудан қорғалған"
 
 #. ID: writing.adjective.file
 #. POS: adjective
@@ -13165,13 +14781,6 @@ msgctxt "wrong value or state"
 msgid "wrong"
 msgstr "қате"
 
-#. ID: wrote.verb.file
-#. POS: verb
-#. Sense: file
-msgctxt "file write completed message"
-msgid "wrote"
-msgstr "жазды"
-
 #. ID: yards.noun.imperial
 #. POS: noun
 #. Sense: imperial
@@ -13185,6 +14794,20 @@ msgstr "ярд"
 msgctxt "calendar year or date scale"
 msgid "year"
 msgstr "жыл"
+
+#. ID: year-view.noun.calendar
+#. POS: noun
+#. Sense: calendar
+msgctxt "yearly calendar view"
+msgid "year view"
+msgstr "жыл көрінісі"
+
+#. ID: yearly.adverb.recurrence
+#. POS: adverb
+#. Sense: recurrence
+msgctxt "repeating every year"
+msgid "yearly"
+msgstr "жыл сайын"
 
 #. ID: yellow.noun.cmyk
 #. POS: noun
@@ -13217,6 +14840,20 @@ msgstr "аймақ"
 #. ID: zoom.noun.default
 #. POS: noun
 #. Sense: default
-msgctxt "zoom as a UI, document, or technical noun"
+msgctxt "UI term"
 msgid "zoom"
 msgstr "масштаб"
+
+#. ID: zoom-in.verb-phrase.view
+#. POS: verb phrase
+#. Sense: view
+msgctxt "increase zoom level"
+msgid "zoom in"
+msgstr "үлкейту"
+
+#. ID: zoom-out.verb-phrase.view
+#. POS: verb phrase
+#. Sense: view
+msgctxt "decrease zoom level"
+msgid "zoom out"
+msgstr "кішірейту"
