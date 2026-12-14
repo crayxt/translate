@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from bs4 import BeautifulSoup
+from html.parser import HTMLParser
 import polib
 
 
@@ -40,23 +40,33 @@ def _append_pattern_entries(
     pattern_lines: list[str],
     fluent: str,
 ) -> None:
-    cleaned_lines = [line.rstrip() for line in pattern_lines if line.strip()]
-    if not cleaned_lines:
+    source = "\n".join(line.strip() for line in pattern_lines).strip()
+    if not source:
         return
 
-    variants = [
-        (match.group("key").strip(), match.group("value").strip())
-        for line in cleaned_lines
-        if (match := SELECTOR_VARIANT_RE.match(line))
-    ]
+    # Split a simple select expression only after collecting its complete pattern.
+    # Keep nested or compound expressions intact instead of discarding text.
+    selector = re.fullmatch(r"([^{}]*)\{[^{}]*?->\s*(.*?)\s*\}([^{}]*)", source, re.S)
+    if not selector or source.count("->") != 1:
+        entries.append(ExtractedMessage(context, source, fluent))
+        return
+    prefix, body, suffix = selector.groups()
+
+    variants: list[tuple[str, list[str]]] = []
+    for line in body.splitlines():
+        match = SELECTOR_VARIANT_RE.match(line)
+        if match:
+            variants.append((match["key"].strip(), [match["value"]]))
+        elif variants:
+            variants[-1][1].append(line)
+        else:
+            break
     if variants:
-        for key, value in variants:
+        for key, lines in variants:
+            value = prefix + "\n".join(lines).strip() + suffix
             entries.append(ExtractedMessage(f"{context}[{key}]", value, fluent))
         return
-
-    source = "\n".join(line.strip() for line in cleaned_lines).strip()
-    if source:
-        entries.append(ExtractedMessage(context, source, fluent))
+    entries.append(ExtractedMessage(context, source, fluent))
 
 
 def _parse_fluent_block(block: str) -> list[ExtractedMessage]:
@@ -82,74 +92,42 @@ def _parse_fluent_block(block: str) -> list[ExtractedMessage]:
         return [ExtractedMessage("", source, block)] if source else []
 
     message_id = head.group("id")
-    head_value = head.group("value").strip()
     entries: list[ExtractedMessage] = []
-    current_attr: str | None = None
-    current_lines: list[str] = []
-
-    def flush_attr() -> None:
-        nonlocal current_attr, current_lines
-        if current_attr is not None:
-            _append_pattern_entries(
-                entries,
-                context=f"{message_id}.{current_attr}",
-                pattern_lines=current_lines,
-                fluent=block,
-            )
-        current_attr = None
-        current_lines = []
-
-    if head_value:
-        _append_pattern_entries(
-            entries,
-            context=message_id,
-            pattern_lines=[head_value],
-            fluent=block,
-        )
-
-    top_continuation: list[str] = []
+    context = message_id
+    pattern = [head.group("value")]
     for line in lines[1:]:
         attr = ATTRIBUTE_RE.match(line)
         if attr:
-            if current_attr is None:
-                top_continuation = [item for item in top_continuation if item.strip()]
-                if top_continuation and not head_value:
-                    _append_pattern_entries(
-                        entries,
-                        context=message_id,
-                        pattern_lines=top_continuation,
-                        fluent=block,
-                    )
-                    top_continuation = []
-            flush_attr()
-            current_attr = attr.group("name")
-            current_lines = [attr.group("value").strip()]
-            continue
-
-        if current_attr is not None:
-            current_lines.append(line)
-        elif not head_value:
-            top_continuation.append(line)
-
-    flush_attr()
-    if top_continuation and not head_value:
-        _append_pattern_entries(
-            entries,
-            context=message_id,
-            pattern_lines=top_continuation,
-            fluent=block,
-        )
-
+            _append_pattern_entries(entries, context=context, pattern_lines=pattern, fluent=block)
+            context = f"{message_id}.{attr['name']}"
+            pattern = [attr["value"]]
+        else:
+            pattern.append(line)
+    _append_pattern_entries(entries, context=context, pattern_lines=pattern, fluent=block)
     return entries
 
 
+class _EntityParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.labels: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "li":
+            attributes = dict(attrs)
+            if "entity" in (attributes.get("class") or "").split():
+                self.labels.append(attributes.get("aria-label") or "")
+
+
 def extract_messages(html: str) -> list[ExtractedMessage]:
-    soup = BeautifulSoup(html, "html.parser")
+    parser = _EntityParser()
+    parser.feed(html)
+    parser.close()
     entries: list[ExtractedMessage] = []
     seen: set[tuple[str, str]] = set()
 
-    for item in soup.select("li.entity"):
-        block = _extract_fluent_block(item.get("aria-label", ""))
+    for label in parser.labels:
+        block = _extract_fluent_block(label)
         if not block:
             continue
         for entry in _parse_fluent_block(block):

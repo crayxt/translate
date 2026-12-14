@@ -30,7 +30,8 @@ Optional shared resources:
 The checker combines:
 
 - model review
-- deterministic local checks for placeholders, tags, accelerators, plural slots, and approved glossary usage
+- local checks for placeholders, tags, accelerators, whitespace, escapes and plural slots
+- model review of terminology using only the glossary entries matched to each source message. The full glossary stays local.
 
 ## Main CLI Shape
 
@@ -128,7 +129,7 @@ tasks.check_translations.run_from_args
 4. `load_entries_for_check()` loads translated entries through `load_po()` or `load_ts()`.
 5. `select_review_entries()` filters down to translated entries by calling `has_reviewable_translation()`.
 6. `limit_review_entries()` applies `--probe` through the shared `limit_items()` helper.
-7. `normalize_limits()` applies task defaults by delegating to `core.review_flow.normalize_limits()`.
+7. `normalize_limits()` applies task defaults by delegating to `core.review_common.normalize_limits()`.
 8. `build_fixed_batches()` groups reviewable entries into QA batches.
 9. `build_check_generation_config()` builds the provider config, and `build_check_system_instruction()` appends any target-script guidance from `build_target_script_guidance()`.
 10. `run_checks()` prepares each batch with `build_check_request_contents()`.
@@ -144,7 +145,9 @@ Default report path:
 
 - `<input>.translation-check.json`
 
-The report is JSON only.
+The JSON report counts all locally checked entries in `total_entries_checked`. It also reports how many received a valid model review and how many remain unreviewed.
+
+Missing or malformed results get one retry with the original message IDs. If a result is still missing, its verdict is `unreviewed`. These rows always appear in the report and never count as clean. Local findings still count toward the issue totals, even for unreviewed rows.
 
 ## Structured Issue Model
 

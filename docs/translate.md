@@ -6,6 +6,14 @@
 
 Use it when you want normal translation output, not QA findings, revision-only changes, or glossary extraction.
 
+## Throughput and validation
+
+The CLI and GUI default to batches of up to 75 messages and up to four concurrent requests for translation. Reduce `--parallel-requests` to 1 for a rate-limited provider. For long strings, reduce `--batch-size`. Reasoning stays at the provider default unless overridden.
+
+The full glossary stays local. Translation, checking, revision and model-based term extraction share the matcher in `core/message_vocabulary.py`. Only matching entries are sent in each message’s `relevant_vocabulary`, including on retries. Messages without matches omit that field. Unrecognized inflections can miss a glossary hint. Message hints exclude common placeholders and markup and prioritize whole phrases. An independently occurring word can still receive its own hint.
+
+Before saving, translate checks common placeholders and their counts, positional order, HTML/XML tags, leading and trailing whitespace, line breaks, escapes, entities and recognizable mnemonic markers. It retries affected items once. A second rejection leaves the entry unchanged and appears in the optional warnings report. These checks cannot determine meaning or recognize every custom placeholder syntax.
+
 ## Supported Inputs
 
 - `.po`
@@ -48,6 +56,8 @@ For plural messages, the task sends structured plural data:
 - `source_plural`
 - `plural_forms`
 - `plural_slots`
+
+A single numeric slot must work for every count, so it follows the plural source and keeps its count placeholders and markup. With multiple numeric slots, slot zero can follow either source as a whole. Android quantities use their own source strings. If any slot fails validation, the existing translations for the entire message stay unchanged, including empty slots.
 
 ## Main CLI Shape
 
@@ -140,15 +150,16 @@ run_translation
         |
         \--> asyncio.run(run_translation_batches)
                 |
-                +--> build_translation_message_payload
-                |     \--> build_relevant_vocabulary
+                +--> run_model_batches
+                +--> build_prompt_message_payload
+                |     \--> scope_messages
                 +--> build_translation_request_contents
                 |     +--> build_translation_request_spec
                 |     +--> build_translation_request_payload
                 |     \--> build_task_request_contents
                 +--> provider.generate_with_retry
                 +--> parse_response
-                +--> optional retry for missing items
+                +--> translation_retries for missing or rejected items
                 +--> apply_translation_to_entry
                 +--> build_translation_warning_item
                 \--> save_callback per touched job
@@ -171,9 +182,9 @@ run_translation
 9. `resolve_runtime_limits()` chooses batch size and concurrency, then `build_translation_generation_config()` builds the provider config.
 10. `build_scoped_vocabulary_entries()` precomputes glossary matchers for message-scoped hints.
 11. `build_batches()` either splits evenly in small-file mode or uses `build_fixed_batches()`.
-12. `run_translation_batches()` drives the async work:
-    `build_translation_message_payload()` shapes each message, `build_relevant_vocabulary()` attaches glossary hints, `build_translation_request_contents()` builds provider input, `provider.generate_with_retry()` performs the API call, and `parse_response()` normalizes model output.
-13. If the model omits items, `run_translation_batches()` rebuilds a smaller request with `force_non_empty=True` and retries just the missing subset.
+12. `run_translation_batches()` delegates provider calls and concurrency to `run_model_batches()`.
+    `build_prompt_message_payload()` shapes each message, `scope_messages()` attaches glossary hints, `build_translation_request_contents()` builds provider input, `provider.generate_with_retry()` performs the API call, and `parse_response()` normalizes model output.
+13. The shared runner retries missing or empty translations first. Translate then checks the updated results and requests corrections for structural failures. Both retries preserve original IDs and use `force_non_empty=True`.
 14. `on_batch_completed()` applies translations with `apply_translation_to_entry()`, records structured warning items with `build_translation_warning_item()`, and writes touched outputs through each job's `save_callback`.
 15. After the async phase, `run_translation()` writes any remaining touched outputs again, optionally emits `write_translation_warning_report()`, and prints the final saved output paths.
 
@@ -187,7 +198,7 @@ Optional warning sidecar:
 
 - `<input>.ai-translated.translation-warnings.json`
 
-The warning sidecar contains only messages where the model reported a review-worthy concern.
+The warning sidecar includes model warnings and structural rejections. Rejected candidates have `applied: false`.
 
 ## Structured Warning Reporting
 
@@ -200,6 +211,8 @@ Current warning namespace:
 - `translate.glossary_variant_choice`
 - `translate.possible_untranslated_token`
 - `translate.placeholder_attention`
+- `translate.tag_mismatch` (local checks only)
+- `translate.format_mismatch` (local checks only)
 - `translate.length_or_ui_fit_risk`
 
 Each warning item uses:

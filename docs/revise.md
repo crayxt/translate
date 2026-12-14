@@ -128,13 +128,12 @@ tasks.revise_translations.run_from_args
                 |     +--> json_load_maybe
                 |     +--> _normalize_revision_payload
                 |     \--> normalize_task_issue
-                +--> retry missing ids with build_retry_contents
+                +--> retry missing ids with retry_missing
                 \--> apply_revision_to_item
-                        \--> build_candidate_plural_forms
+                        \--> prepare_plural_forms
         |
         +--> print_change_samples / print_issue_samples
-        +--> save_callback
-        \--> move_output_file
+        \--> save_callback (atomic replacement)
 ```
 
 ## Detailed Call Order
@@ -144,22 +143,22 @@ tasks.revise_translations.run_from_args
 3. Embedded-source formats use `build_single_file_bundle()`, paired formats use `build_paired_bundle()` or `load_paired_txt_bundle()`, and Android XML uses `load_paired_android_xml()`.
 4. Bundle construction creates `ReviewItem` objects through `build_review_item()`, which calls `get_entry_prompt_context_and_note()`, `get_plural_texts()`, `get_plural_form_count()`, and `build_entry_source_text()`.
 5. `limit_review_items()` applies `--probe`, and `normalize_limits()` resolves batch size and concurrency.
-6. `build_task_runtime_context()` creates the provider client and loads optional vocabulary and rules resources.
+6. `build_task_runtime_context()` creates the provider client and loads optional vocabulary and rules resources. The glossary stays local. Each item receives only hints matched to its source, including on retries.
 7. `build_revision_generation_config()` creates the provider config, using `build_revision_system_instruction()` and `build_target_script_guidance()` when needed.
 8. `build_final_output_path()` decides whether the run writes a new file, overwrites in place, or stays dry-run only.
 9. `build_fixed_batches()` groups review items for API calls.
 10. `run_revision()` prepares each batch with `build_revision_request_contents()`, which calls `build_indexed_batch_map()`, `build_review_message_payload()`, `build_revision_request_payload()`, and `build_task_request_contents()`.
-11. `run_model_batches()` performs the API calls, retries missing item ids through `build_retry_contents()`, and parses responses with `parse_revision_response()`.
+11. `run_model_batches()` performs the API calls, retries missing, duplicate or malformed decisions through `retry_missing()`, and parses responses with `parse_revision_response()`.
 12. `parse_revision_response()` funnels through `_normalize_revision_payload()` and `normalize_task_issue()` so revision actions and issues are typed consistently.
-13. `on_batch_completed()` applies accepted updates with `apply_revision_to_item()`. For plurals, that path also uses `build_candidate_plural_forms()`.
+13. `on_batch_completed()` applies accepted updates with `apply_revision_to_item()`. It shares the translation checks for placeholders, tags and formatting. `prepare_plural_forms()` validates the whole plural update before any slot changes. Multi-slot updates require an explicit non-empty translation for each slot. Rejected changes leave the original translation intact and produce a revision issue. Entries still missing a valid decision after retry are counted separately as unreviewed.
 14. After all batches, `run_from_args()` prints summary samples with `print_change_samples()` and `print_issue_samples()`.
-15. If `--dry-run` is not set, the task writes the generated output via the bundle `save_callback()` and then finalizes the destination path with `move_output_file()`.
+15. If `--dry-run` is not set, the bundle writes to a temporary file beside the destination and replaces the requested file only after a successful save.
 
 ## Output
 
 Default revised output:
 
-- `<input>.revised.<ext>`
+- `<input>-revised.<ext>`
 
 Alternative behaviors:
 

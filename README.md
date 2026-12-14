@@ -179,7 +179,7 @@ python translate_cli.py revise translated.txt --target-lang kk --source-file sou
 
 Revision behavior:
 
-- default output path is `<input>.revised.<ext>`
+- default output path is `<input>-revised.<ext>`
 - `--in-place` overwrites the translated input file
 - `--dry-run` reviews and reports changes without writing output
 - changed AI-reviewed entries are marked as review-required where the format supports it
@@ -329,7 +329,9 @@ That approved glossary can stay as a reviewed `.po` passed with `--glossary`, or
 
 ## Glossary And Rules
 
-By default, the toolkit looks up language resources from `data/locales/<target-lang>/`.
+The toolkit first looks up language resources in `data/locales/<target-lang>/`.
+
+Regional codes try their exact locale first, then compatible language resources. For example, `kk-KZ` and `kk_KZ` can use `kk` rules and terminology. An explicit script stays within that script, so Kazakh Latin requests do not load Cyrillic defaults. Explicit file paths take priority.
 
 Auto-detected resources:
 

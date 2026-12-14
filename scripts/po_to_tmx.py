@@ -1,10 +1,17 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import polib
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from core.entries import check_slot, plural_sources_for_slot
+from core.translation_checks import form_issue
 
 
 XML_NS = "http://www.w3.org/XML/1998/namespace"
@@ -14,6 +21,15 @@ def _add_tuv(parent: ET.Element, lang: str, text: str) -> None:
     tuv = ET.SubElement(parent, "tuv", {f"{{{XML_NS}}}lang": lang})
     seg = ET.SubElement(tuv, "seg")
     seg.text = text
+
+
+def _plural_source(entry: polib.POEntry, index: int, target: str) -> str:
+    sources = plural_sources_for_slot(entry, index, len(entry.msgstr_plural))
+    for source in sources:
+        if check_slot((source,), target, form_issue, normalize=False)[1] is None:
+            return source
+    # Preserve the conventional pairing for legacy translations with no exact match.
+    return sources[0]
 
 
 def po_to_tmx(po: polib.POFile, output_path: Path, source_lang: str, target_lang: str) -> int:
@@ -40,7 +56,7 @@ def po_to_tmx(po: polib.POFile, output_path: Path, source_lang: str, target_lang
         pairs = []
         if entry.msgid_plural:
             pairs = [
-                (entry.msgid if int(index) == 0 else entry.msgid_plural, target)
+                (_plural_source(entry, index, target), target)
                 for index, target in sorted(entry.msgstr_plural.items(), key=lambda item: int(item[0]))
             ]
         else:

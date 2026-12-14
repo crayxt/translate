@@ -28,7 +28,7 @@ Optional shared resources:
 
 - glossary from `data/locales/<target-lang>/glossary.po`, a glossary PO, or a glossary TBX
 
-In `missing` mode, the glossary is used to suppress already known terms and keep the output focused on missing glossary entries.
+Both modes send only glossary hints matched to each source message. In `missing` mode, candidates are also filtered against the complete local glossary after merging, including known terms absent from the hints. The `all` mode keeps known terms.
 
 ## Main CLI Shape
 
@@ -158,7 +158,7 @@ Default paths:
 - the model is instructed to prefer atomic reusable terms over phrase-shaped message fragments
 - term candidates are merged case-insensitively before final output
 
-If `missing` mode is used with `--out-format po`, known glossary entries are merged into the generated PO before new missing terms are appended.
+If `missing` mode is used with `--out-format po`, the output keeps approved PO entries with their original contexts, comments and distinct senses. New terms are appended as fuzzy entries. Whole-term matches such as “children” for “child” are excluded without suppressing longer terms such as “child process”.
 
 ## Relationship To Local Discovery
 
