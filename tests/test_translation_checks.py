@@ -280,8 +280,9 @@ class TranslationChecks(unittest.TestCase):
         ):
             self.assertIn("Inflect approved terms naturally", sys_prompt)
         kk_instruction = translate.build_translation_system_instruction("kk")
-        self.assertIn("TARGET SCRIPT:", kk_instruction)
-        self.assertIn("real Kazakh Cyrillic alphabet", kk_instruction)
+        self.assertIn("real writing system", kk_instruction)
+        self.assertNotIn("TARGET SCRIPT:", kk_instruction)
+        self.assertNotIn("Kazakh", kk_instruction)
         payload = translate.build_translation_request_payload({"0": {"source": "Save"}}, "en", "kk")
         self.assertNotIn("force_non_empty", payload)
         # Word choices are prompt-driven rules, not regex-rejected in form_issue.

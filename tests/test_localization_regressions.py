@@ -10,7 +10,6 @@ from unittest.mock import AsyncMock, patch
 import polib
 
 from core.providers.gemini import GeminiTranslationProvider
-from core.review_common import build_target_script_guidance
 from core.task_resources import load_task_resource_context
 from core.term_extraction import build_scoped_vocabulary_entries
 from scripts.po_to_tmx import po_to_tmx
@@ -149,7 +148,6 @@ class LocalizationRegressions(unittest.TestCase):
         ctx = load_task_resource_context(target_lang="kk-Latn-KZ")
         self.assertIsNone(ctx.rules_path)
         self.assertIsNone(ctx.glossary_path)
-        self.assertNotIn("Cyrillic", build_target_script_guidance("kk-Latn-KZ"))
 
     def test_pontoon_multiline_and_selector(self):
         blocks = ["title = Hello\n    world\n    .label = First\n        second",

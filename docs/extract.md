@@ -125,7 +125,7 @@ tasks.extract_terms.run_from_args
 5. `normalize_limits()` chooses task-default batching when the user omits both runtime knobs.
 6. `build_fixed_batches()` groups source messages into extraction batches.
 7. `build_term_output_path()` chooses the default output filename based on `--mode` and `--out-format`.
-8. `build_term_generation_config()` creates the provider config and injects target-script guidance through `build_term_system_instruction()`.
+8. `build_term_generation_config()` creates the provider config using `build_term_system_instruction()`.
 9. `run_extraction()` prepares each batch with `build_term_request_contents()`.
 10. `build_term_request_contents()` calls `build_indexed_batch_map()`, `build_term_request_payload()`, `build_term_request_spec()`, and `build_task_request_contents()`.
 11. `run_model_batches()` executes the provider calls and parses each response with `parse_term_response()`.

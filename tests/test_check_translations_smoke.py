@@ -57,9 +57,9 @@ class CheckTranslationsSmokeTests(unittest.TestCase):
         self.assertIn("MANDATORY LOCALIZATION INVARIANTS", system_instruction)
         self.assertIn("Determine the intended sense of the source text", system_instruction)
         self.assertIn("Do not rely on source-token overlap alone", system_instruction)
-        self.assertIn("Suggested fixes must use the actual target-language alphabet/script", system_instruction)
-        self.assertIn("real Kazakh Cyrillic alphabet", system_instruction)
-        self.assertIn("Latin transliteration", system_instruction)
+        self.assertIn("real writing system", system_instruction)
+        self.assertNotIn("TARGET SCRIPT:", system_instruction)
+        self.assertNotIn("Kazakh", system_instruction)
 
     def test_build_check_prompt_includes_translation_rules_and_vocab(self):
         prompt = check_translations.build_check_prompt(
@@ -214,15 +214,6 @@ class CheckTranslationsSmokeTests(unittest.TestCase):
 
         mocked_load.assert_called_once_with("input.xliff")
         self.assertEqual(loaded, entries)
-
-    def test_build_target_script_guidance_generic_non_kazakh(self):
-        guidance = check_translations.build_target_script_guidance("fr")
-        self.assertIn("real writing system", guidance)
-
-    def test_build_target_script_guidance_mentions_kazakh_cyrillic(self):
-        guidance = check_translations.build_target_script_guidance("kk")
-        self.assertIn("Kazakh Cyrillic alphabet", guidance)
-        self.assertIn("Latin transliteration", guidance)
 
     def test_main_writes_json_report(self):
         out_path = os.path.join(os.getcwd(), "_tmp_translation_check.json")

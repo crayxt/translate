@@ -144,7 +144,7 @@ tasks.revise_translations.run_from_args
 4. Bundle construction creates `ReviewItem` objects through `build_review_item()`, which calls `get_entry_prompt_context_and_note()`, `get_plural_texts()`, `get_plural_form_count()`, and `build_entry_source_text()`.
 5. `limit_review_items()` applies `--probe`, and `normalize_limits()` resolves batch size and concurrency.
 6. `build_task_runtime_context()` creates the provider client and loads optional vocabulary and rules resources. The glossary stays local. Each item receives only hints matched to its source, including on retries.
-7. `build_revision_generation_config()` creates the provider config, using `build_revision_system_instruction()` and `build_target_script_guidance()` when needed.
+7. `build_revision_generation_config()` creates the provider config using `build_revision_system_instruction()`.
 8. `build_final_output_path()` decides whether the run writes a new file, overwrites in place, or stays dry-run only.
 9. `build_fixed_batches()` groups review items for API calls.
 10. `run_revision()` prepares each batch with `build_revision_request_contents()`, which calls `build_indexed_batch_map()`, `build_review_message_payload()`, `build_revision_request_payload()`, and `build_task_request_contents()`.

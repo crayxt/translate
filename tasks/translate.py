@@ -97,9 +97,6 @@ from core.task_runtime import (
     print_startup_configuration,
     write_json_report,
 )
-from core.review_common import (
-    build_target_script_guidance as build_shared_target_script_guidance,
-)
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
@@ -231,21 +228,10 @@ def build_translation_message_payload(
     return with_vocabulary(build_prompt_message_payload(entry), scoped_vocabulary_entries)
 
 
-def build_target_script_guidance(target_lang: str) -> str | None:
-    """Return target-script guidance for translated text."""
-    return build_shared_target_script_guidance(
-        target_lang,
-        update_wording=lambda: "translated target text",
-    )
-
-
-def build_translation_system_instruction(target_lang: str) -> str:
-    """Build the final translation system instruction for the selected language."""
-    parts = [SYSTEM_INSTRUCTION.strip()]
-    script_guidance = build_target_script_guidance(target_lang)
-    if script_guidance:
-        parts.append(render_instruction_section("TARGET SCRIPT", script_guidance))
-    return "\n\n".join(parts)
+def build_translation_system_instruction(target_lang: str = "") -> str:
+    """Build the final translation system instruction."""
+    del target_lang
+    return SYSTEM_INSTRUCTION.strip()
 
 
 def build_translation_generation_config(

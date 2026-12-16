@@ -11,6 +11,12 @@ def render_instruction_section(title: str, *lines: str) -> str:
     return f"{cleaned_title}:\n{body}" if cleaned_title else body
 
 
+SHARED_TARGET_SCRIPT_RULE = (
+    "Use the real writing system and script of the target language, "
+    "not transliteration or lookalike Latin characters"
+)
+
+
 SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "MANDATORY LOCALIZATION INVARIANTS",
     "Preserve the exact characters and occurrence count of each placeholder. Keep unnumbered positional placeholders such as `%s` and `%d` in their original relative order",
@@ -23,6 +29,7 @@ SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "Escapes, entities, and meaningful punctuation must be preserved when they carry formatting or structure",
     "Literal escape sequences such as `\\n` and `\\t` must remain literal backslash sequences when the source uses them",
     "Never output NUL bytes or hidden control characters in translated text",
+    SHARED_TARGET_SCRIPT_RULE,
 )
 
 
@@ -71,6 +78,7 @@ def append_project_rules(system_instruction: str, project_rules: str | None) -> 
 
 __all__ = [
     "render_instruction_section",
+    "SHARED_TARGET_SCRIPT_RULE",
     "SHARED_LOCALIZATION_INVARIANTS",
     "build_priority_order_section",
     "SHARED_GLOSSARY_SENSE_RULES",

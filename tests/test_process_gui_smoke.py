@@ -67,7 +67,9 @@ class ProcessGuiSmokeTests(unittest.TestCase):
     def test_build_system_prompt_preview_for_check_uses_target_script_guidance(self):
         preview = process_gui.build_system_prompt_preview("check", "kk")
         self.assertIn("software localization QA reviewer", preview)
-        self.assertIn("real Kazakh Cyrillic alphabet", preview)
+        self.assertIn("real writing system", preview)
+        self.assertNotIn("TARGET SCRIPT:", preview)
+        self.assertNotIn("Kazakh", preview)
 
     def test_build_system_prompt_preview_for_local_extract_explains_local_flow(self):
         preview = process_gui.build_system_prompt_preview("extract_local", "kk")

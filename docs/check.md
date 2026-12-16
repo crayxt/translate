@@ -131,7 +131,7 @@ tasks.check_translations.run_from_args
 6. `limit_review_entries()` applies `--probe` through the shared `limit_items()` helper.
 7. `normalize_limits()` applies task defaults by delegating to `core.review_common.normalize_limits()`.
 8. `build_fixed_batches()` groups reviewable entries into QA batches.
-9. `build_check_generation_config()` builds the provider config, and `build_check_system_instruction()` appends any target-script guidance from `build_target_script_guidance()`.
+9. `build_check_generation_config()` builds the provider config using `build_check_system_instruction()`.
 10. `run_checks()` prepares each batch with `build_check_request_contents()`.
 11. `build_check_request_contents()` calls `build_indexed_batch_map()`, `build_check_message_payload()`, `build_check_request_payload()`, and `build_task_request_contents()`.
 12. `run_model_batches()` executes the provider calls and feeds each raw response into `parse_check_response()`.

@@ -428,8 +428,9 @@ class ExtractTermsSmokeTests(unittest.TestCase):
         self.assertIn("canonical glossary lemmas", extract_terms.TERM_SYSTEM_INSTRUCTION)
         self.assertIn("AMBIGUOUS TERMS AND GLOSSARY MATCHING", extract_terms.TERM_SYSTEM_INSTRUCTION)
         kk_instruction = extract_terms.build_term_system_instruction("kk")
-        self.assertIn("TARGET SCRIPT:", kk_instruction)
-        self.assertIn("real Kazakh Cyrillic alphabet", kk_instruction)
+        self.assertIn("real writing system", kk_instruction)
+        self.assertNotIn("TARGET SCRIPT:", kk_instruction)
+        self.assertNotIn("Kazakh", kk_instruction)
         config = extract_terms.build_term_generation_config(
             "medium",
             project_rules="Never use қалта.",

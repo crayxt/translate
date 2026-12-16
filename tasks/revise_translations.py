@@ -12,7 +12,6 @@ from typing import Any, Callable, Dict, List, Tuple
 
 from core.cli_errors import CliError
 from core.review_common import (
-    build_target_script_guidance as build_shared_target_script_guidance,
     has_reviewable_translation as has_shared_reviewable_translation,
     get_translation_plural_forms as get_plural_texts,
     limit_items,
@@ -304,21 +303,10 @@ def limit_review_items(items: List[ReviewItem], num_messages: int | None) -> Lis
     return limit_items(items, num_messages)
 
 
-def build_target_script_guidance(target_lang: str) -> str | None:
-    """Return target-script guidance for revised translations."""
-    return build_shared_target_script_guidance(
-        target_lang,
-        update_wording=lambda: "updated target text",
-    )
-
-
-def build_revision_system_instruction(target_lang: str) -> str:
-    """Build the final revision system instruction for the selected language."""
-    parts = [REVISION_SYSTEM_INSTRUCTION.strip()]
-    script_guidance = build_target_script_guidance(target_lang)
-    if script_guidance:
-        parts.append(render_instruction_section("TARGET SCRIPT", script_guidance))
-    return "\n\n".join(parts)
+def build_revision_system_instruction(target_lang: str = "") -> str:
+    """Build the final revision system instruction."""
+    del target_lang
+    return REVISION_SYSTEM_INSTRUCTION.strip()
 
 
 def build_revision_request_spec() -> TaskRequestSpec:

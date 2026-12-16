@@ -1,34 +1,10 @@
 from __future__ import annotations
 
-from typing import Any, Callable, Tuple
+from typing import Any, Tuple
 
 from core.entries import json_load_maybe, plural_key_sort_key
 from core.formats import EntryStatus
-from core.resources import resource_language_candidates
 from core.runtime import resolve_runtime_limits
-
-
-def build_target_script_guidance(
-    target_lang: str,
-    *,
-    update_wording: Callable[[], str] | None = None,
-) -> str | None:
-    normalized = str(target_lang or "").strip().lower().replace("-", "_")
-    if not normalized:
-        return None
-
-    action_phrase = update_wording() if update_wording is not None else "target text"
-    if "kk" in resource_language_candidates(normalized):
-        return (
-            f"For Kazakh, write {action_phrase} in the real Kazakh Cyrillic alphabet. "
-            "Do not use Latin transliteration or lookalike letters such as i/o/\u00f6/u/\u00fc instead of "
-            "Kazakh Cyrillic letters like \u04e9, \u04af, \u04b1, \u049b, \u04a3, \u0493, \u04d9, \u0456, \u04bb."
-        )
-
-    return (
-        f"When you provide {action_phrase}, use the real writing system and alphabet/script "
-        "of the target language, not transliteration or lookalike Latin characters."
-    )
 
 
 def normalize_limits(
@@ -105,7 +81,6 @@ def limit_items(items: list[Any], num_messages: int | None) -> list[Any]:
 
 
 __all__ = [
-    "build_target_script_guidance",
     "has_reviewable_translation",
     "get_translation_plural_forms",
     "json_load_maybe",

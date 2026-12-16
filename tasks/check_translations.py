@@ -8,7 +8,6 @@ from typing import Any, Dict, List, Tuple
 
 from core.cli_errors import CliError
 from core.review_common import (
-    build_target_script_guidance as build_shared_target_script_guidance,
     has_reviewable_translation as has_shared_reviewable_translation,
     get_translation_plural_forms,
     limit_items,
@@ -254,27 +253,10 @@ def limit_review_entries(entries: List[UnifiedEntry], num_messages: int | None) 
 
 
 
-def build_target_script_guidance(target_lang: str) -> str | None:
-    """Return target-script guidance tailored for QA suggested fixes."""
-    return build_shared_target_script_guidance(
-        target_lang,
-        update_wording=lambda: "suggested target text",
-    )
-
-
-def build_check_system_instruction(target_lang: str) -> str:
-    """Build the final QA system instruction for the selected target language."""
-    parts = [CHECK_SYSTEM_INSTRUCTION.strip()]
-    script_guidance = build_target_script_guidance(target_lang)
-    if script_guidance:
-        parts.append(
-            render_instruction_section(
-                "TARGET SCRIPT",
-                "Suggested fixes must use the actual target-language alphabet/script.",
-                script_guidance,
-            )
-        )
-    return "\n\n".join(parts)
+def build_check_system_instruction(target_lang: str = "") -> str:
+    """Build the final QA system instruction."""
+    del target_lang
+    return CHECK_SYSTEM_INSTRUCTION.strip()
 
 
 def build_check_request_spec() -> TaskRequestSpec:

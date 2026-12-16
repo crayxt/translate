@@ -12,7 +12,6 @@ import polib
 from core.cli_errors import CliError
 from core.entries import decode_model_response, response_rows, sanitize_model_text
 from core.review_common import (
-    build_target_script_guidance as build_shared_target_script_guidance,
     normalize_limits as normalize_review_limits,
 )
 from core.formats import (
@@ -39,6 +38,7 @@ from core.task_cli import (
 from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
+    SHARED_TARGET_SCRIPT_RULE,
     join_instruction_sections,
     render_instruction_section,
 )
@@ -77,6 +77,7 @@ TERM_SYSTEM_INSTRUCTION = join_instruction_sections(
         "Keep term casing and number canonical unless the source clearly requires otherwise",
         "When relevant_vocabulary is provided, use it for consistency and do not invent conflicting alternatives",
         "Follow supplied project translation rules for lexical choice, script, and banned-word restrictions",
+        SHARED_TARGET_SCRIPT_RULE,
     ),
     render_instruction_section(
         "PRIORITY ORDER",
@@ -291,16 +292,10 @@ def build_term_generation_config(
     )
 
 
-def build_term_system_instruction(target_lang: str) -> str:
-    """Augment the base terminology instruction with target-script guidance."""
-    parts = [TERM_SYSTEM_INSTRUCTION.strip()]
-    script_guidance = build_shared_target_script_guidance(
-        target_lang,
-        update_wording=lambda: "suggested translations",
-    )
-    if script_guidance:
-        parts.append(render_instruction_section("TARGET SCRIPT", script_guidance))
-    return "\n\n".join(parts)
+def build_term_system_instruction(target_lang: str = "") -> str:
+    """Return the terminology extraction system instruction."""
+    del target_lang
+    return TERM_SYSTEM_INSTRUCTION.strip()
 
 
 def build_term_request_payload(

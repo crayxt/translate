@@ -19,7 +19,8 @@ class ReviseTranslationsSmokeTests(unittest.TestCase):
         self.assertIn("MANDATORY LOCALIZATION INVARIANTS", system_instruction)
         self.assertIn("Determine the intended sense of the source text", system_instruction)
         self.assertIn("Do not rely on source-token overlap alone", system_instruction)
-        self.assertIn("real Kazakh Cyrillic alphabet", system_instruction)
+        self.assertIn("real writing system", system_instruction)
+        self.assertNotIn("Kazakh", system_instruction)
 
     def test_parse_revision_response_preserves_structured_issues(self):
         payload = {
