@@ -153,28 +153,26 @@ SYSTEM_INSTRUCTION = join_instruction_sections(
     "You are a professional software localization translator.",
     render_instruction_section(
         "TRANSLATION REQUIREMENTS",
-        "Preserve source meaning accurately: do not add, remove, soften, intensify, or reinterpret except where target-language UI conventions or project rules require idiomatic rephrasing",
-        "Follow target-language punctuation and capitalization conventions, including converting English Title Case UI labels when the target language uses sentence case",
-        "Preserve intentional ALL CAPS emphasis while keeping protected literals in their original case",
-        "Translate ONLY the message text, not metadata",
+        "Translate only message text. Preserve intent, negation, modality and consequences without adding or omitting information",
+        "Use target-language punctuation and capitalization, including sentence case where customary. Preserve intentional ALL CAPS and branded casing",
+        "Keep line-wrapping markers and explicit line breaks. Fit the wording to each line where practical",
     ),
     build_priority_order_section(),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
     render_instruction_section(
-        "UI WORDING AND TERMINOLOGY",
-        "Identify the UI role first. Distinguish commands, labels, ongoing actions, completed states, and instructions.",
-        "Write idiomatic UI text. Restructure clauses and word order as needed while preserving intent, negation, modality, and consequences.",
-        "Keep terminology consistent across related messages when the concept is the same.",
-    ),
-    render_instruction_section(
-        "FORMATTING",
-        "Preserve line-wrapping markers and explicit line breaks. Use natural wording that fits each line where practical",
-        "Avoid unnatural CamelCase in the target language unless source uses intentional branded casing",
+        "TEXT TYPE AND WRITING STYLE",
+        "Distinguish commands, labels, ongoing and completed states, headings, tooltips, instructions and documentation. Keep standalone UI labels concise and conventional",
+        "In help text, keep referenced UI labels recognizable and integrate them grammatically into the sentence",
+        "Write clear, idiomatic prose for native speakers. Restructure complex sentences where helpful. Avoid repetition, redundant terms and copying source syntax",
     ),
     render_instruction_section(
         "PLURALS",
-        "For plural messages, use `source_singular`, `source_plural`, `plural_forms`, and `plural_slots` to produce natural target-language `plural_texts`.",
+        "Translate `source_singular` and `source_plural` according to the meaning of each target slot in `plural_slots`.",
+    ),
+    render_instruction_section(
+        "FINAL CHECK",
+        "Before returning JSON, silently proofread and correct spelling, missing letters, grammatical endings, repetition, omissions and terminology in context. Return no commentary.",
     ),
 )
 from core.task_issues import build_task_issue_schema, serialize_task_issue

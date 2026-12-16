@@ -75,7 +75,6 @@ TERM_SYSTEM_INSTRUCTION = join_instruction_sections(
         "Keep a multi-word source term only when it is a fixed concept whose meaning would change if split (e.g. `access token`, `command line`, `dark mode`)",
         "Skip generic stop words, obvious function words, and low-value noise",
         "Keep term casing and number canonical unless the source clearly requires otherwise",
-        "When relevant_vocabulary is provided, use it for consistency and do not invent conflicting alternatives",
         "Follow supplied project translation rules for lexical choice, script, and banned-word restrictions",
         SHARED_TARGET_SCRIPT_RULE,
     ),

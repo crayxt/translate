@@ -24,6 +24,8 @@ _PROTECTED = re.compile(
 )
 _MARKER = re.compile(r"[&_](?=[^\W\d_])")
 _ABBREV_AMP = re.compile(r"\b[A-Z]{1,3}&[A-Z]{1,3}\b")
+# Treat English title-case pairs as conjunctions, keeping inline shortcuts like E&xit.
+_WORD_JOINER = re.compile(r"(?i:(?<=\bdrag)&(?=drop\b))|(?<=[a-z]{2})&(?=[A-Z][a-z]{2,}\b)")
 _STRFTIME = re.compile(r"(?<!%)%[YymHIMbBwWjzZVUklP](?![A-Za-z0-9_])")
 _LINE_BREAK = re.compile(r"\\r\\n|\\[nr]|\r\n|[\r\n]")
 _TAG_NAME = re.compile(r"^</?\s*([A-Za-z_][\w:.-]*)")
@@ -47,13 +49,15 @@ def vocabulary_source(text: str) -> str:
     # while turning separating tags (<br>, <p>, etc.) and explicit line breaks into boundaries.
     text = TAG_TOKEN_RE.sub(_replace_markup_for_vocabulary, text)
     text = _LINE_BREAK.sub(" | ", text)
-    return _PROTECTED.sub(" | ", _TOKEN.sub(" | ", text))
+    text = _PROTECTED.sub(" | ", _TOKEN.sub(" | ", text))
+    return _WORD_JOINER.sub(" and ", text)
 
 
 def _markers(text: str) -> Counter:
     visible = _ENTITY_OR_AMP.sub(" ", _ESCAPE.sub(" ", _TOKEN.sub(" ", TAG_TOKEN_RE.sub("", text))))
     visible = re.sub(r"https?://\S+|__+", " ", visible)
     visible = _ABBREV_AMP.sub(" ", visible)
+    visible = _WORD_JOINER.sub(" ", visible)
     return Counter(_MARKER.findall(visible))
 
 

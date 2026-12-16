@@ -8,8 +8,8 @@ Never use these stems in any inflected or compound form:
 - `шолғыш` → use `браузер` (*browser*)
 
 ## Script and Word Choice
-- Write in real Kazakh Cyrillic. Do not use Latin lookalikes (such as Latin `i` instead of Cyrillic `і`, or `o/ö/u/ü`), never substitute Russian `к, н, о, у` where Kazakh spelling requires `қ, ң, ө, ұ, ү`, and keep `ә, ғ, і, һ` where required.
-- Without an approved term, prefer established natural Kazakh UI wording over literal English/Russian calques or bureaucratic prose; if none exists, use a widely understood technical borrowing consistently without ad hoc transliterations or synonyms.
+- Use real Kazakh Cyrillic, including `ә, ғ, і, ң, қ, ө, ұ, ү, һ` where required. Watch for Latin lookalikes such as `i` in place of `і`.
+- Prefer established Kazakh UI wording. Avoid literal English or Russian calques and bureaucratic prose. Where no established equivalent exists, use a widely understood technical borrowing consistently.
 
 ## Commands, Labels, and States
 - Commands and actions (menus, buttons, toolbars) use the verbal noun in `-у`: `Файлды ашу`, `Бетті жабу`, `Баптауларды сақтау`.
@@ -33,6 +33,11 @@ Never use these stems in any inflected or compound form:
 - Avoid `сіз` and `сіздің` unless the source directly addresses the user. Do not translate every English `your` as `сіздің`; use possessive endings only where ownership matters.
 - Never use informal singular forms: `сен`, informal possessive `-ың/-ің` without `-ыз/-із`, or bare imperatives (`Аш`, `Сақта`, `Таңда`, `Өшір`).
 
+## Natural Kazakh Prose
+- In help text, use direct verbs and natural Kazakh clauses. Keep verbal nouns for command labels. Avoid stacks of verbal nouns, unnecessary auxiliaries, possessive chains and repeated conjunctions.
+- Avoid repeated `үшін` in nested clauses. Prefer `Тілді қайта қолдану үшін сақтап қойыңыз`.
+- Keep a referenced UI label intact and put the case ending on a suitable noun where needed: `Кесте мәзірін таңдаңыз`, `Ашу батырмасын шертіңіз`. Keep that noun outside any markup enclosing the label.
+
 ## Grammar
 - Use predicate-final Kazakh word order and avoid Russian preposition calques. Place action adverbs (`тікелей`, `автоматты түрде`, `жылдам`) next to the main verb unless modifying a noun.
 - Assign case endings by the Kazakh verb (`Файлды ашу`, `Файлға жазу`, `Файлдан оқу`) and form natural possessive noun compounds (`файл атауы`, `қолданба баптаулары`).
@@ -48,4 +53,4 @@ Never use these stems in any inflected or compound form:
 - Use sentence case (capitalize only the first word, proper nouns, and acronyms): `Save All Changes` → `Барлық өзгерістерді сақтау`.
 - Use `«...»` quotes (and `„...“` when nested) instead of `"..."` or `'...'`, except inside escapes, entities, code, protected literals, or an established product quote convention.
 - Preserve the source ellipsis (`…` or `...`) on dialog-opening commands (`Ашу…`) and progress messages (`Ашылуда…`); never add one to completed states.
-- For accelerators, prefer a letter other than `ә, і, ң, ғ, ү, ұ, қ, ө, һ` when available: `&Apply` → `Қ&олдану`.
+- For genuine keyboard accelerators, prefer a letter other than `ә, і, ң, ғ, ү, ұ, қ, ө, һ` when available: `&Apply` → `Қ&олдану`.

@@ -12,6 +12,7 @@ from tasks import translate
 class TranslationChecks(unittest.TestCase):
     def test_rejects_damaged_structure_without_overwriting(self):
         for source, candidate in [
+            ("E&xit", "Шығу"), ("Drag&Drop", "Сүйреп апарып &тастау"),
             ("Open %s", "Ашу"), ("%s %d", "%d %s"), ("%s %s", "%s"),
             ("%(file)s", "%(name)s"), ("%1$s", "%1$d"), ("{ $name }", "{name}"),
             (" %s ", "%s"), ("Save\tAs", "Сақтау"), ("&Open", "Ашу"),
@@ -31,6 +32,9 @@ class TranslationChecks(unittest.TestCase):
             ("_Apply", "Қ_олдану"), ("Save && exit", "Сақтау && шығу"),
             ("Search && Replace", "Іздеу және ауыстыру"),
             ("&quot;%s&quot;", "«%s»"),
+            ("E&xit", "Ш&ығу"), ("&Open", "&Ашу"), ("O_pen", "А_шу"),
+            ("Search & Replace", "Іздеу және ауыстыру"), ("Save&Close", "Сақтау және жабу"),
+            ("AT&T", "AT&T"), ("file_name", "file_name"),
             ("Q&A", "Сұрақ-жауап"), ("B&W", "Ақ-қара"),
             ("%a, %d %b", "%d %b, %a"),
             ("100% complete", "100% аяқталды"), ("A\nB", r"A\nB"),
@@ -38,6 +42,20 @@ class TranslationChecks(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertTrue(translate.apply_translation_to_entry(
                     polib.POEntry(msgid=source), translate.TranslationResult(text=candidate)))
+
+    def test_drag_and_drop_uses_glossary_phrase_without_mnemonic_retry(self):
+        from core.translation_checks import vocabulary_source
+        from tasks.check_translations import build_deterministic_issues
+
+        for source in ("Drag&Drop", "drag&drop", "DRAG&DROP"):
+            with self.subTest(source=source):
+                self.assertEqual(vocabulary_source(source).lower(), "drag and drop")
+                entry = polib.POEntry(msgid=source, msgctxt="main0503.xhp hd_id3155123 help.text")
+                result = translate.TranslationResult(text="Сүйреп апарып тастау")
+                self.assertEqual(list(translate.translation_retries(
+                    [Mock(entry=entry)], {"0": {"source": source}}, {"0": result})), [])
+                self.assertTrue(translate.apply_translation_to_entry(entry, result))
+                self.assertFalse(list(build_deterministic_issues(entry)))
 
     def test_plural_slot_zero_accepts_plural_placeholders_for_one_and_three_forms(self):
         one_form = polib.POEntry(msgid="One file", msgid_plural="%d files", msgstr_plural={0: ""})
@@ -274,6 +292,16 @@ class TranslationChecks(unittest.TestCase):
             scoped_vocabulary_entries=[], warning_items_by_output_path=reports))
         self.assertEqual(entries[0].msgstr, "")
         self.assertEqual(reports, {})
+
+    def test_kazakh_translation_prompt_combines_style_and_shared_rules_once(self):
+        rules = Path("data/locales/kk/rules.md").read_text(encoding="utf-8")
+        provider = Mock()
+        translate.build_translation_generation_config(provider=provider, project_rules=rules)
+        prompt = provider.build_generation_config.call_args.kwargs["system_instruction"]
+        self.assertEqual(prompt.count(rules.strip()), 1)
+        for phrase in ("meaning and part of speech", "standalone UI labels",
+                       "Drag&Drop", "silently proofread", "Ашу батырмасын шертіңіз"):
+            self.assertIn(phrase, prompt)
 
     def test_translate_system_instruction_and_payload_cleanup(self):
         from core import translation_checks

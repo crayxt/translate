@@ -12,11 +12,8 @@ from core.translation_checks import vocabulary_source
 Vocabulary = list[ScopedVocabularyEntry] | str | None
 
 VOCABULARY_HINTS = (
-    "The optional top-level `relevant_vocabulary` list contains approved vocabulary/glossary candidates. "
-    "For each message, use only terms that match its source and intended meaning. "
-    "Choose among overlapping terms and senses using the message context, note, "
-    "`part_of_speech` and `context_note`. "
-    "Missing hints do not imply a term is wrong."
+    "The optional top-level `relevant_vocabulary` list contains approved vocabulary/glossary candidates "
+    "for the batch, with optional `part_of_speech` and `context_note`. Missing hints do not imply a term is wrong."
 )
 
 

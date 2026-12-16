@@ -24,7 +24,8 @@ SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "Preserve the exact spelling and casing of protected literals such as brand names, code identifiers, command flags, paths, and file suffixes such as `.pdf`",
     "HTML/XML tags must be preserved exactly and remain well-formed",
     "For paired tags, keep tagged segment ownership and valid nesting (do not swap text between different tag pairs such as `<b>...</b>` and `<i>...</i>`; keep relative order only when sibling tags have identical markup)",
-    "Preserve explicit keyboard shortcuts and the format's mnemonic marker syntax (`_`, `&`). Place a mnemonic marker on a usable letter in the translated label when the format allows reassignment",
+    "Preserve keyboard shortcuts. Use the UI role and format to distinguish mnemonic markers (`&`, `_`) from literal symbols. Keep genuine markers on usable letters, reassigning them only where allowed",
+    "Translate a conjunction naturally in ordinary text or headings like `Drag&Drop`. Never turn it into a mnemonic. Keep literal symbols in names and identifiers such as `AT&T` and `file_name`",
     "Leading and trailing spaces must be preserved exactly",
     "Escapes, entities, and meaningful punctuation must be preserved when they carry formatting or structure",
     "Literal escape sequences such as `\\n` and `\\t` must remain literal backslash sequences when the source uses them",
@@ -51,12 +52,10 @@ def build_priority_order_section(*, include_user_instruction: bool = False) -> s
 
 SHARED_GLOSSARY_SENSE_RULES = render_instruction_section(
     "AMBIGUOUS TERMS AND GLOSSARY MATCHING",
-    "Determine the intended sense of the source text from the full message, UI role, context, note, surrounding words, punctuation, and placeholders",
-    "Approved glossary entries are mandatory when their meaning matches the current message; ignore entries whose sense does not match",
-    "Inflect approved terms naturally as the sentence requires, and prefer a matching phrase entry as a whole over its individual words",
-    "Do not rely on source-token overlap alone when selecting, revising, or evaluating terminology",
-    "If multiple glossary entries match the same source term, use the one whose meaning, part of speech, and context best fit the message",
-    "If no glossary entry fits the intended sense, do not force an inappropriate glossary term",
+    "Determine the intended sense of the source text first. Identify the object, action or concept from the full message, its role, context, notes and placeholders",
+    "Do not rely on source-token overlap alone. Use an approved term when its meaning and part of speech fit this message. Ignore unrelated senses, including those matched elsewhere in the batch",
+    "For overlapping terms, choose the phrase or combination of words that expresses the intended concept. If no sense fits, use natural target-language wording",
+    "Inflect approved terms naturally in sentences. Use consistent terminology for the same concept across related messages",
 )
 
 
