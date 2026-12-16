@@ -12,10 +12,9 @@ from core.translation_checks import vocabulary_source
 Vocabulary = list[ScopedVocabularyEntry] | str | None
 
 VOCABULARY_HINTS = (
-    "Each item may include `relevant_vocabulary`, a list of approved vocabulary/glossary "
-    "candidates matched to its source. Use the message context, note, part_of_speech and "
-    "context_note to choose the applicable sense. Ignore unrelated matches. "
-    "An absent hint does not imply a term is incorrect."
+    "Items may include `relevant_vocabulary` (approved vocabulary/glossary candidates "
+    "matched to the source, with optional `part_of_speech` and `context_note`); "
+    "absent hints do not imply a term is wrong."
 )
 
 

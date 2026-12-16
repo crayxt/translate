@@ -292,26 +292,15 @@ def build_translation_request_spec(force_non_empty: bool = False) -> TaskRequest
             VOCABULARY_HINTS,
         ),
         output_lines=(
-            "Return only the final JSON.",
-            "Keep each translation item's `id` exactly the same as the input key.",
+            "Return only the final JSON. Keep each item's `id` identical to its input key.",
             "For non-plural entries put the translation in `text`.",
-            "For plural entries, set `text` to an empty string and return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
-            "Translate both `source_singular` and `source_plural` consistently; put forms in `plural_texts` only, not inside `text`.",
-            "Use `warnings` only when a message has a real ambiguity, unclear meaning, risky glossary choice, or another review-worthy concern.",
-            "Each warning must be an object with `code`, `message`, and `severity`.",
-            f"Allowed warning codes: {', '.join(TRANSLATION_WARNING_CODES)}.",
-            *tuple(
-                f"Use `{code}` when {description}."
-                for code, description in TRANSLATION_WARNING_CODE_GUIDANCE.items()
-            ),
-            "Use severity `warning` for real ambiguity, uncertainty, or human-review risk.",
-            "Use severity `info` for notable but non-risk notes, such as preserved structure or a confident glossary choice worth surfacing.",
-            "Keep each warning `message` short and specific to that message.",
-            "Do not add warnings for routine confident translations.",
-            "Use message `context` and `note` together with each hint's `part_of_speech` and `context_note` to assess `relevant_vocabulary`. If no hint fits, follow the project rules and use natural, consistent terminology.",
+            "For plural entries, set `text` to an empty string and return `plural_texts` with `item.plural_forms` entries aligned to `item.plural_slots`, translating `source_singular` and `source_plural` consistently (repeat wording if the target language has fewer distinct forms).",
+            "Add `warnings` (`code`, short `message`, `severity`) only for genuine review concerns—never for routine confident translations.",
+            "Warning codes: "
+            + "; ".join(f"`{code}` ({desc})" for code, desc in TRANSLATION_WARNING_CODE_GUIDANCE.items())
+            + ".",
+            "Use severity `warning` for real ambiguity, uncertainty, or human-review risk, and `info` for notable non-risk choices.",
             "If a message includes `retry_instruction`, satisfy that exact structural requirement while keeping the translation natural and complete.",
-            "Check each translated form for completeness, natural grammar, terminology, exact placeholder counts and positional order, edge whitespace, escapes, line breaks, mnemonics, and protected literals.",
-            "Before returning each item, self-check that all source HTML/XML tags are present, well-formed, and keep their tagged segment ownership (do not swap content between different tag pairs).",
             *non_empty_block,
         ),
     )

@@ -334,23 +334,14 @@ def build_revision_request_spec() -> TaskRequestSpec:
             "The payload contains the user instruction, source language, target language, and an `items` map.",
         ),
         output_lines=(
-            "Return only valid JSON, with no markdown or commentary.",
-            "Return one result for every input item id.",
-            "Keep each result `id` exactly the same as the input key.",
-            "Use action `keep` when no change is needed.",
-            "Use action `update` only when the current translation should change to satisfy the instruction.",
-            "If action is `update`, provide the full corrected target text.",
-            "For plural items, if action is `update`, provide exactly `item.plural_forms` plural_texts.",
-            "If the target language effectively uses one plural wording, repeat it in all required plural slots.",
-            "Keep `reason` short and concrete.",
-            "Use `issues` only when an item has a real ambiguity or another review-worthy concern.",
-            "Each issue must be an object with `code`, `message`, and `severity`.",
-            f"Allowed issue codes: {', '.join(REVISION_ISSUE_CODES)}.",
-            *tuple(
-                f"Use `{code}` when {description}."
-                for code, description in REVISION_ISSUE_CODE_GUIDANCE.items()
-            ),
-            "Use severity `warning` for real revision risk and `info` for notable but non-blocking decisions.",
+            "Return only valid JSON with one result per input item, keeping each `id` identical to its input key.",
+            "Use action `keep` when no change is needed, or `update` (with the full corrected target text and short concrete `reason`) when the current translation must change to satisfy the instruction.",
+            "For plural updates, provide `item.plural_forms` entries in `plural_texts` (repeating wording if the target language uses fewer distinct forms).",
+            "Add `issues` (`code`, `message`, `severity`) only for genuine ambiguity or review concerns.",
+            "Issue codes: "
+            + "; ".join(f"`{code}` ({desc})" for code, desc in REVISION_ISSUE_CODE_GUIDANCE.items())
+            + ".",
+            "Use severity `warning` for real revision risk and `info` for notable non-blocking decisions.",
         ),
     )
 

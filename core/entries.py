@@ -470,23 +470,13 @@ def build_source_message_payload(entry: Any) -> Dict[str, Any]:
 
 def build_prompt_message_payload(entry: Any) -> Dict[str, Any]:
     payload = build_source_message_payload(entry)
-    if is_plural_entry(entry):
-        plural_forms = int(payload.get("plural_forms", 0) or 0)
-        note = str(payload.get("note", "") or "")
+    if is_plural_entry(entry) and payload.get("plural_slots") == ["0"]:
         plural_note = (
-            f"plural forms required: {plural_forms}"
-            " | translate source_singular and source_plural separately but keep them"
-            " terminologically and stylistically consistent"
-            " | for target languages with no plural difference (for example Kazakh),"
-            " repeat the consistent wording in all required plural slots"
+            "single plural slot: use source_plural covering all counts,"
+            " retaining its placeholders and markup"
         )
-        if payload["plural_slots"] == ["0"]:
-            plural_note = (
-                "plural forms required: 1 | use source_plural for the single slot covering all counts,"
-                " retaining its count placeholders and markup"
-            )
-        note = f"{note} | {plural_note}" if note else plural_note
-        payload["note"] = note
+        note = str(payload.get("note", "") or "")
+        payload["note"] = f"{note} | {plural_note}" if note else plural_note
     return payload
 
 

@@ -291,22 +291,14 @@ def build_check_request_spec() -> TaskRequestSpec:
             "Each plural message item includes `source_singular`, `source_plural`, `plural_forms`, `plural_slots`, `translation`, and may also include `translation_plural_forms`, `context`, and `note`.",
         ),
         output_lines=(
-            "Return only valid JSON, with no markdown or commentary.",
-            "Keep each result `id` exactly the same as the input key.",
-            "Return one result for every input ID.",
-            "Return an empty `issues` list when the translation is acceptable.",
-            "Each issue must be an object with `code`, `message`, and `severity`.",
-            f"Allowed issue codes: {', '.join(CHECK_ISSUE_CODES)}.",
-            *tuple(
-                f"Use `{code}` when {description}."
-                for code, description in CHECK_ISSUE_CODE_GUIDANCE.items()
-            ),
-            "Use severity `error` for broken placeholders, tags, accelerators, terminology violations (only when the matched glossary entry's sense applies), or incorrect meaning.",
-            "Use severity `warning` for likely but less certain QA issues.",
-            "`suggested_translation` is optional and should be included only when you can provide a clear fix.",
-            "If you provide `suggested_translation`, it must use the real target-language alphabet/script.",
+            "Return only valid JSON with one result per input ID, keeping each `id` identical to its input key.",
+            "Return an empty `issues` list when the translation is acceptable; do not duplicate the same issue in multiple phrasings.",
+            "Issue codes: "
+            + "; ".join(f"`{code}` ({desc})" for code, desc in CHECK_ISSUE_CODE_GUIDANCE.items())
+            + ".",
+            "Use severity `error` for broken placeholders, tags, accelerators, terminology violations (only when the matched glossary entry's sense applies), or incorrect meaning; use `warning` for likely but less certain QA issues.",
+            "`suggested_translation` is optional; include it (in the target-language alphabet/script) only when you can provide a clear fix.",
             "For plural items, review `translation_plural_forms` against both `source_singular` and `source_plural`, not only the first translated form.",
-            "Do not duplicate the same issue in multiple phrasings.",
             "Do not flag a terminology issue solely because the translation uses an inflected or derived form instead of the exact glossary dictionary form.",
         ),
     )

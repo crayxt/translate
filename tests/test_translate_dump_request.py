@@ -148,12 +148,12 @@ class TranslateDumpRequestTests(unittest.TestCase):
         self.assertEqual(req["body"]["response_format"], {"type": "json_object"})
 
     def test_dump_request_anthropic(self):
-        data = self._run_dump(provider="anthropic", model="claude-sonnet-4-20250514")
+        data = self._run_dump(provider="anthropic", model="claude-sonnet-4-6")
         req = data["requests"][0]
         self.assertEqual(req["method"], "POST")
         self.assertEqual(req["url"], "https://api.anthropic.com/v1/messages")
         self.assertNotIn("x-api-key", {k.lower() for k in req["headers"]})
-        self.assertEqual(req["body"]["model"], "claude-sonnet-4-20250514")
+        self.assertEqual(req["body"]["model"], "claude-sonnet-4-6")
         self.assertIn("messages", req["body"])
         self.assertIn("system", req["body"])
         self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["system"])

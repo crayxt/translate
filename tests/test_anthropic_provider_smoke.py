@@ -131,7 +131,7 @@ class AnthropicProviderSmokeTests(unittest.TestCase):
         parsed = asyncio.run(
             provider.generate_with_retry(
                 client=client,
-                model="claude-sonnet-4-20250514",
+                model="claude-sonnet-4-6",
                 contents=[{"role": "user", "content": "Translate"}],
                 batch_label="batch 1/1",
                 max_attempts=1,
@@ -140,7 +140,7 @@ class AnthropicProviderSmokeTests(unittest.TestCase):
         )
 
         self.assertEqual(parsed.parsed["translations"][0]["text"], "Ashu")
-        self.assertEqual(client.calls[0]["model"], "claude-sonnet-4-20250514")
+        self.assertEqual(client.calls[0]["model"], "claude-sonnet-4-6")
         self.assertEqual(client.calls[0]["system"], "Translate")
 
 

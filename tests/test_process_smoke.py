@@ -629,21 +629,24 @@ class ProcessSmokeTests(unittest.TestCase):
         self.assertEqual(payload["source_plural"], "%n file(s)")
         self.assertEqual(payload["plural_forms"], 2)
         self.assertEqual(payload["plural_slots"], ["0", "1"])
-        self.assertIn("plural forms required: 2", payload["note"])
+        self.assertNotIn("note", payload)
         self.assertNotIn("source", payload)
 
     def test_build_prompt_message_payload_plural_adds_plural_basis_note(self):
-        entry = polib.POEntry(msgid="One file deleted", msgid_plural="%d files deleted")
-        entry.msgstr_plural = {0: "", 1: ""}
+        multi_entry = polib.POEntry(msgid="One file deleted", msgid_plural="%d files deleted")
+        multi_entry.msgstr_plural = {0: "", 1: ""}
+        multi_payload = process.build_prompt_message_payload(multi_entry)
 
-        payload = process.build_prompt_message_payload(entry)
+        self.assertEqual(multi_payload["source_singular"], "One file deleted")
+        self.assertEqual(multi_payload["source_plural"], "%d files deleted")
+        self.assertEqual(multi_payload["plural_forms"], 2)
+        self.assertEqual(multi_payload["plural_slots"], ["0", "1"])
+        self.assertNotIn("note", multi_payload)
 
-        self.assertEqual(payload["source_singular"], "One file deleted")
-        self.assertEqual(payload["source_plural"], "%d files deleted")
-        self.assertEqual(payload["plural_forms"], 2)
-        self.assertEqual(payload["plural_slots"], ["0", "1"])
-        self.assertIn("translate source_singular and source_plural separately", payload["note"])
-        self.assertIn("repeat the consistent wording in all required plural slots", payload["note"])
+        single_entry = polib.POEntry(msgid="One file deleted", msgid_plural="%d files deleted")
+        single_entry.msgstr_plural = {0: ""}
+        single_payload = process.build_prompt_message_payload(single_entry)
+        self.assertIn("single plural slot: use source_plural", single_payload["note"])
 
     def test_build_prompt_message_payload_plural_uses_existing_plural_keys_as_slots(self):
         entry = polib.POEntry(msgid="Day", msgid_plural="Days")

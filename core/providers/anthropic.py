@@ -33,7 +33,7 @@ class AnthropicProviderResponse:
 
 class AnthropicTranslationProvider:
     name = "anthropic"
-    default_model = "claude-sonnet-4-20250514"
+    default_model = "claude-sonnet-4-6"
     api_key_env = "ANTHROPIC_API_KEY"
     base_url_env = "ANTHROPIC_BASE_URL"
     timeout_env = "ANTHROPIC_TIMEOUT_SECONDS"

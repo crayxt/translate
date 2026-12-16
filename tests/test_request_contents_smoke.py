@@ -129,6 +129,8 @@ class RequestContentsSmokeTests(unittest.TestCase):
 
     def test_translate_request_spec_covers_vocabulary_warnings_and_plurals(self):
         spec = translate.build_translation_request_spec()
+        joined_payload = "\n".join(spec.payload_lines)
+        joined_output = "\n".join(spec.output_lines)
 
         self.assertIn(
             "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
@@ -138,42 +140,17 @@ class RequestContentsSmokeTests(unittest.TestCase):
             "Each non-plural message includes `source` and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
             spec.payload_lines,
         )
-        self.assertIn(
-            "Use message `context` and `note` together with each hint's `part_of_speech` and `context_note` to assess `relevant_vocabulary`. If no hint fits, follow the project rules and use natural, consistent terminology.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Use `warnings` only when a message has a real ambiguity, unclear meaning, risky glossary choice, or another review-worthy concern.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Each warning must be an object with `code`, `message`, and `severity`.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Allowed warning codes: translate.ambiguous_term, translate.unclear_source_meaning, translate.glossary_variant_choice, translate.possible_untranslated_token, translate.placeholder_attention, translate.length_or_ui_fit_risk.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Use severity `warning` for real ambiguity, uncertainty, or human-review risk.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Use severity `info` for notable but non-risk notes, such as preserved structure or a confident glossary choice worth surfacing.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "For plural entries, set `text` to an empty string and return `plural_texts` with exactly `item.plural_forms` entries aligned to `item.plural_slots`; repeat wording if the target language has fewer distinct forms.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Translate both `source_singular` and `source_plural` consistently; put forms in `plural_texts` only, not inside `text`.",
-            spec.output_lines,
-        )
-        self.assertIn(
-            "Before returning each item, self-check that all source HTML/XML tags are present, well-formed, and keep their tagged segment ownership (do not swap content between different tag pairs).",
-            spec.output_lines,
-        )
+        self.assertIn("approved vocabulary/glossary", joined_payload)
+        self.assertIn("Add `warnings` (`code`, short `message`, `severity`)", joined_output)
+        for code in translate.TRANSLATION_WARNING_CODES:
+            self.assertIn(f"`{code}`", joined_output)
+        self.assertIn("severity `warning`", joined_output)
+        self.assertIn("`info`", joined_output)
+        self.assertIn("item.plural_forms", joined_output)
+        self.assertIn("item.plural_slots", joined_output)
+        self.assertIn("source_singular", joined_output)
+        self.assertIn("source_plural", joined_output)
+        self.assertIn("retry_instruction", joined_output)
 
     def test_translate_system_instruction_uses_structured_plural_wording(self):
         self.assertIn("source_singular", translate.SYSTEM_INSTRUCTION)
