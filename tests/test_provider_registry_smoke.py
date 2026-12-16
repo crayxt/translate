@@ -15,6 +15,7 @@ import core.providers as providers
 
 provider_modules = (
     "core.providers.anthropic",
+    "core.providers.deepseek",
     "core.providers.gemini",
     "core.providers.openai",
 )
@@ -24,6 +25,8 @@ if loaded:
 
 _ = providers.DEFAULT_PROVIDER.default_model
 _ = providers.get_translation_provider("openai").api_key_env
+assert providers.get_translation_provider("deepseek").default_model == "deepseek-flash"
+assert providers.get_translation_provider("anthropic").default_model == "claude-sonnet-4-6"
 loaded = [name for name in provider_modules if name in sys.modules]
 if loaded:
     raise SystemExit(f"loaded after metadata access: {loaded}")

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 from copy import deepcopy
 from dataclasses import dataclass
@@ -9,6 +10,7 @@ from typing import Any, Dict
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
 from core.cli_errors import CliError
+from core.entries import json_load_maybe
 
 
 @dataclass(frozen=True)
@@ -17,11 +19,28 @@ class OpenAICompatibleResponse:
     text: str = ""
 
 
+@dataclass(frozen=True)
+class ResponsesRequestContents:
+    """Separates the per-task instruction from the per-batch payload."""
+    task_instruction: str
+    payload_text: str
+
+
 class OpenAIBaseProvider:
-    """Base class for providers using the OpenAI Python SDK."""
+    """Base class for providers using the OpenAI Python SDK Responses API."""
     api_key_env: str
+    base_url_env: str | None = None
+    default_base_url: str | None = None
     timeout_env: str | None = None
     default_timeout_seconds: float = 600.0
+    supports_flex_mode: bool = False
+
+    def _resolve_base_url(self) -> str | None:
+        if self.base_url_env:
+            configured = str(os.getenv(self.base_url_env, "")).strip()
+            if configured:
+                return configured
+        return self.default_base_url
 
     def _read_timeout_seconds(self) -> float:
         if not self.timeout_env:
@@ -115,7 +134,7 @@ class OpenAIBaseProvider:
         if isinstance(items, dict):
             normalized["items"] = self._normalize_schema_node(items)
 
-        # Handle specific OpenAI strict mode requirement: additionalProperties must be false
+        # Handle specific strict mode requirement: additionalProperties must be false
         schema_type = normalized.get("type")
         if isinstance(normalized.get("properties"), dict) and schema_type in (None, "object"):
             normalized["type"] = "object"
@@ -144,6 +163,106 @@ class OpenAIBaseProvider:
             nullable["enum"] = [*enum_values, None]
 
         return nullable
+
+    def build_request_contents(
+        self,
+        *,
+        task_instruction: str,
+        function_name: str,
+        payload: dict[str, Any],
+        fallback_prompt: str,
+    ) -> ResponsesRequestContents:
+        _ = fallback_prompt
+        _ = function_name
+        payload_json = json.dumps(payload, ensure_ascii=False, indent=2)
+        return ResponsesRequestContents(
+            task_instruction=task_instruction,
+            payload_text=f"Batch payload (JSON):\n{payload_json}",
+        )
+
+    def build_generation_config(
+        self,
+        *,
+        thinking_level: str | None,
+        json_schema: dict[str, Any] | None,
+        system_instruction: str | None,
+        flex_mode: bool = False,
+        seed: int | None = None,
+    ) -> dict[str, Any]:
+        _ = seed
+        config: Dict[str, Any] = {}
+        if json_schema is not None:
+            normalized_schema = self._normalize_response_schema(json_schema)
+            config["text"] = {
+                "format": {
+                    "type": "json_schema",
+                    "name": "response_payload",
+                    "schema": normalized_schema,
+                    "strict": True,
+                }
+            }
+        if system_instruction and system_instruction.strip():
+            config["instructions"] = system_instruction.strip()
+        if flex_mode and self.supports_flex_mode:
+            config["service_tier"] = "flex"
+        if thinking_level is not None:
+            normalized = str(thinking_level).strip().lower()
+            if normalized:
+                config["reasoning"] = {"effort": normalized}
+        return config
+
+    def _build_request_kwargs(
+        self,
+        *,
+        model: str,
+        contents: Any,
+        config: dict[str, Any] | None,
+    ) -> Dict[str, Any]:
+        effective_config = dict(config) if config else {}
+        if isinstance(contents, ResponsesRequestContents):
+            input_text = contents.payload_text
+            if "instructions" in effective_config and contents.task_instruction:
+                effective_config["instructions"] = (
+                    f"{effective_config['instructions']}\n\n{contents.task_instruction}"
+                )
+            elif contents.task_instruction:
+                effective_config["instructions"] = contents.task_instruction
+        else:
+            input_text = contents
+        request_kwargs: Dict[str, Any] = {"model": model, "input": input_text}
+        if effective_config:
+            request_kwargs.update(effective_config)
+        return request_kwargs
+
+    async def generate_with_retry(
+        self,
+        *,
+        client: OpenAI,
+        model: str,
+        contents: Any,
+        batch_label: str,
+        max_attempts: int,
+        config: dict[str, Any] | None,
+    ) -> OpenAICompatibleResponse:
+        request_kwargs = self._build_request_kwargs(
+            model=model,
+            contents=contents,
+            config=config,
+        )
+
+        def parse_output(response: Any) -> OpenAICompatibleResponse:
+            text = getattr(response, "output_text", "") or ""
+            return OpenAICompatibleResponse(
+                parsed=json_load_maybe(text),
+                text=text,
+            )
+
+        return await self._perform_retry_loop(
+            async_api_call=lambda: asyncio.to_thread(client.responses.create, **request_kwargs),
+            batch_label=batch_label,
+            max_attempts=max_attempts,
+            parse_output_fn=parse_output,
+        )
 
     async def _perform_retry_loop(
         self,

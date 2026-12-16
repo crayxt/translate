@@ -135,17 +135,18 @@ class TranslateDumpRequestTests(unittest.TestCase):
         self.assertIn("text", req["body"])
 
     def test_dump_request_deepseek(self):
-        data = self._run_dump(provider="deepseek", model="deepseek-v4-flash")
+        data = self._run_dump(provider="deepseek", model="deepseek-flash")
         req = data["requests"][0]
         self.assertEqual(req["method"], "POST")
-        self.assertEqual(req["url"], "https://api.deepseek.com/chat/completions")
+        self.assertEqual(req["url"], "https://api.deepseek.com/responses")
         self.assertNotIn("authorization", {k.lower() for k in req["headers"]})
-        self.assertEqual(req["body"]["model"], "deepseek-v4-flash")
-        self.assertIn("messages", req["body"])
-        self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["messages"][0]["content"])
-        self.assertIn("Keep UI concise.", req["body"]["messages"][0]["content"])
-        self.assertNotIn("translation_rules", req["body"]["messages"][1]["content"])
-        self.assertEqual(req["body"]["response_format"], {"type": "json_object"})
+        self.assertEqual(req["body"]["model"], "deepseek-flash")
+        self.assertIn("input", req["body"])
+        self.assertIn("instructions", req["body"])
+        self.assertIn("PROJECT TRANSLATION RULES:", req["body"]["instructions"])
+        self.assertIn("Keep UI concise.", req["body"]["instructions"])
+        self.assertNotIn("translation_rules", req["body"]["input"])
+        self.assertEqual(req["body"]["text"]["format"]["type"], "json_schema")
 
     def test_dump_request_anthropic(self):
         data = self._run_dump(provider="anthropic", model="claude-sonnet-4-6")
