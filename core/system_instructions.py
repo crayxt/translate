@@ -23,15 +23,30 @@ SHARED_LOCALIZATION_INVARIANTS = render_instruction_section(
     "Escapes, entities, and meaningful punctuation must be preserved when they carry formatting or structure",
     "Literal escape sequences such as `\\n` and `\\t` must remain literal backslash sequences when the source uses them",
     "Never output NUL bytes or hidden control characters in translated text",
-    "Approved vocabulary is mandatory when its sense matches the message; project rules are mandatory when supplied",
-    "Use message context and notes to disambiguate meaning, UI role, and terminology whenever they are present",
 )
+
+
+def build_priority_order_section(*, include_user_instruction: bool = False) -> str:
+    """Render the precedence order for resolving conflicting localization rules."""
+    chain = (
+        "MANDATORY LOCALIZATION INVARIANTS > user revision instruction > explicit banned-word rules (when supplied) > "
+        "approved glossary (when the sense matches) > other project translation rules > general wording guidelines"
+        if include_user_instruction
+        else "MANDATORY LOCALIZATION INVARIANTS > explicit banned-word rules (when supplied) > "
+        "approved glossary (when the sense matches) > other project translation rules > general wording guidelines"
+    )
+    return render_instruction_section(
+        "PRIORITY ORDER",
+        f"When rules conflict, follow this order: {chain}",
+        "Project translation rules are mandatory when supplied and override generic wording guidelines where they differ",
+    )
 
 
 SHARED_GLOSSARY_SENSE_RULES = render_instruction_section(
     "AMBIGUOUS TERMS AND GLOSSARY MATCHING",
     "Determine the intended sense of the source text from the full message, UI role, context, note, surrounding words, punctuation, and placeholders",
-    "Treat approved glossary entries as applicable only when their meaning matches the current message",
+    "Approved glossary entries are mandatory when their meaning matches the current message; ignore entries whose sense does not match",
+    "Inflect approved terms naturally as the sentence requires, and prefer a matching phrase entry as a whole over its individual words",
     "Do not rely on source-token overlap alone when selecting, revising, or evaluating terminology",
     "If multiple glossary entries match the same source term, use the one whose meaning, part of speech, and context best fit the message",
     "If no glossary entry fits the intended sense, do not force an inappropriate glossary term",
@@ -57,6 +72,7 @@ def append_project_rules(system_instruction: str, project_rules: str | None) -> 
 __all__ = [
     "render_instruction_section",
     "SHARED_LOCALIZATION_INVARIANTS",
+    "build_priority_order_section",
     "SHARED_GLOSSARY_SENSE_RULES",
     "join_instruction_sections",
     "append_project_rules",

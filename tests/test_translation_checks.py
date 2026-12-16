@@ -265,3 +265,25 @@ class TranslationChecks(unittest.TestCase):
             scoped_vocabulary_entries=[], warning_items_by_output_path=reports))
         self.assertEqual(entries[0].msgstr, "")
         self.assertEqual(reports, {})
+
+    def test_translate_system_instruction_and_payload_cleanup(self):
+        from core import translation_checks
+        from tasks import check_translations as check, revise_translations as revise
+
+        self.assertIn("PRIORITY ORDER:", translate.SYSTEM_INSTRUCTION)
+        self.assertIn("explicit banned-word rules (when supplied)", translate.SYSTEM_INSTRUCTION)
+        self.assertNotIn("Kazakh", translate.SYSTEM_INSTRUCTION)
+        for sys_prompt in (
+            translate.SYSTEM_INSTRUCTION,
+            check.CHECK_SYSTEM_INSTRUCTION,
+            revise.REVISION_SYSTEM_INSTRUCTION,
+        ):
+            self.assertIn("Inflect approved terms naturally", sys_prompt)
+        kk_instruction = translate.build_translation_system_instruction("kk")
+        self.assertIn("TARGET SCRIPT:", kk_instruction)
+        self.assertIn("real Kazakh Cyrillic alphabet", kk_instruction)
+        payload = translate.build_translation_request_payload({"0": {"source": "Save"}}, "en", "kk")
+        self.assertNotIn("force_non_empty", payload)
+        # Word choices are prompt-driven rules, not regex-rejected in form_issue.
+        self.assertIsNone(translation_checks.form_issue("Open folder", "Қалтаны ашу"))
+        self.assertFalse(hasattr(translation_checks, "find_banned_words"))

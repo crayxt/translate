@@ -46,6 +46,8 @@ Useful options:
 - `--batch-size`
 - `--parallel-requests`
 - `--glossary`
+- `--rules`
+- `--rules-str`
 - `--mode`
 - `--out-format`
 - `--out`
@@ -117,7 +119,7 @@ tasks.extract_terms.run_from_args
 ## Detailed Call Order
 
 1. `run_from_args()` resolves the effective model name and validates `--max-terms-per-batch` and `--max-attempts`.
-2. `build_task_runtime_context()` creates the provider client and loads glossary resources. This task sets `include_rules=False`.
+2. `build_task_runtime_context()` creates the provider client and loads glossary and rules resources (`include_rules=True`).
 3. `detect_file_kind()` validates the input format, and `load_entries_for_file()` dispatches to `load_po()`, `load_ts()`, `load_resx()`, `load_strings()`, `load_txt()`, or `load_android_xml()`.
 4. `collect_source_messages()` projects those entries through `core.term_extraction.collect_source_messages()` so extraction batches use contextual source messages instead of raw strings only.
 5. `normalize_limits()` chooses task-default batching when the user omits both runtime knobs.

@@ -30,13 +30,18 @@ from core.task_cli import (
     add_language_arguments,
     add_max_attempts_argument,
     add_provider_arguments,
+    add_rules_arguments,
     add_runtime_limit_arguments,
     build_task_parser,
     resolve_provider_model,
     run_task_main,
 )
 from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS
-from core.system_instructions import join_instruction_sections, render_instruction_section
+from core.system_instructions import (
+    SHARED_GLOSSARY_SENSE_RULES,
+    join_instruction_sections,
+    render_instruction_section,
+)
 from core.task_batches import Messages, build_fixed_batches, run_model_batches
 from core.task_runtime import (
     build_provider_generation_config,
@@ -71,7 +76,14 @@ TERM_SYSTEM_INSTRUCTION = join_instruction_sections(
         "Skip generic stop words, obvious function words, and low-value noise",
         "Keep term casing and number canonical unless the source clearly requires otherwise",
         "When relevant_vocabulary is provided, use it for consistency and do not invent conflicting alternatives",
+        "Follow supplied project translation rules for lexical choice, script, and banned-word restrictions",
     ),
+    render_instruction_section(
+        "PRIORITY ORDER",
+        "When rules conflict, follow this order: EXTRACTION REQUIREMENTS (canonical lowercase, singular/base glossary form, atomic terms) > explicit banned-word rules (when supplied) > approved glossary hints (when the sense matches) > lexical and script rules in project translation rules",
+        "Ignore sentence-level capitalization, command phrasing, and confirmation phrasing rules in project translation rules when producing canonical glossary lemmas",
+    ),
+    SHARED_GLOSSARY_SENSE_RULES,
 )
 
 
@@ -263,6 +275,7 @@ def build_term_generation_config(
     *,
     provider: TranslationProvider = DEFAULT_PROVIDER,
     system_instruction: str | None = None,
+    project_rules: str | None = None,
     flex_mode: bool = False,
     seed: int | None = None,
 ) -> Any:
@@ -272,6 +285,7 @@ def build_term_generation_config(
         thinking_level=thinking_level,
         json_schema=TERM_DISCOVERY_SCHEMA,
         system_instruction=TERM_SYSTEM_INSTRUCTION if system_instruction is None else system_instruction,
+        project_rules=project_rules,
         flex_mode=flex_mode,
         seed=seed,
     )
@@ -285,7 +299,7 @@ def build_term_system_instruction(target_lang: str) -> str:
         update_wording=lambda: "suggested translations",
     )
     if script_guidance:
-        parts.append(f"- {script_guidance}")
+        parts.append(render_instruction_section("TARGET SCRIPT", script_guidance))
     return "\n\n".join(parts)
 
 
@@ -432,6 +446,11 @@ def configure_parser(parser: argparse.ArgumentParser) -> argparse.ArgumentParser
     )
     add_runtime_limit_arguments(parser)
     add_glossary_argument(parser)
+    add_rules_arguments(
+        parser,
+        rules_help="Optional translation rules file (auto: data/locales/<target-lang>/rules.md)",
+        rules_str_help="Optional inline translation rules",
+    )
     parser.add_argument(
         "--mode",
         choices=["all", "missing"],
@@ -470,7 +489,9 @@ def run_from_args(args: argparse.Namespace) -> None:
         flex_mode=args.flex_mode,
         seed=args.seed,
         explicit_glossary_path=args.glossary,
-        include_rules=False,
+        explicit_rules_path=args.rules,
+        inline_rules=args.rules_str,
+        include_rules=True,
         load_glossary_pairs_flag=args.mode == "missing" and args.out_format == "po",
     )
     provider = runtime_context.provider
@@ -511,6 +532,7 @@ def run_from_args(args: argparse.Namespace) -> None:
         args.thinking_level,
         provider=provider,
         system_instruction=build_term_system_instruction(args.target_lang),
+        project_rules=getattr(resource_context, "project_rules", None),
         flex_mode=args.flex_mode,
         seed=args.seed,
     )
@@ -524,6 +546,7 @@ def run_from_args(args: argparse.Namespace) -> None:
         ("Output format", args.out_format),
         ("Glossary source", resource_context.glossary_source),
         ("Scoped vocabulary entries", len(vocabulary)),
+        ("Rules source", getattr(resource_context, "rules_source", None) or "none"),
         ("Total source messages", total),
         ("Total batches", len(batches)),
     )

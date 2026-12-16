@@ -133,6 +133,8 @@ class ProcessGuiConfig(BaseLlmGuiConfig):
 
 @dataclass(slots=True)
 class ExtractGuiConfig(BaseLlmGuiConfig):
+    rules_path: str = ""
+    rules_str: str = ""
     mode: str = "missing"
     out_format: str = "po"
     out_path: str = ""
@@ -302,7 +304,7 @@ def build_system_prompt_preview(tool_key: str, target_lang: str) -> str:
     normalized_tool = _clean(tool_key).lower()
     resolved_target_lang = _clean(target_lang)
     if normalized_tool in {"process", "translate"}:
-        return translate_task.SYSTEM_INSTRUCTION.strip()
+        return translate_task.build_translation_system_instruction(resolved_target_lang)
     if normalized_tool == "extract":
         return extract_task.build_term_system_instruction(resolved_target_lang)
     if normalized_tool == "extract_local":
@@ -535,7 +537,7 @@ def validate_extract_gui_config(
     config: ExtractGuiConfig,
     environ: dict[str, str] | None = None,
 ) -> list[str]:
-    errors = _validate_llm_config(config, environ=environ)
+    errors = _validate_llm_config(config, environ=environ, rules_path=config.rules_path)
     _check_choices(
         errors,
         (config.mode, EXTRACT_MODE_CHOICES, "Mode"),
@@ -740,6 +742,7 @@ def build_extract_command(
         script_path=script_path,
     )
     _append_common_llm_args(command, config)
+    _append_rules_args(command, config.rules_path, config.rules_str)
     command.extend(["--mode", _clean(config.mode) or "missing", "--out-format", _clean(config.out_format) or "po"])
     _append_opt(command, "--out", _clean(config.out_path))
     command.extend(
@@ -1472,7 +1475,7 @@ class ExtractToolTab(BaseToolTab):
             script_name="translate_cli.py",
             input_filetypes=TRANSLATABLE_FILETYPES,
             supports_glossary=True,
-            supports_rules=False,
+            supports_rules=True,
         )
 
     def _build_tool_specific_fields(self, parent: ttk.Frame, start_row: int) -> int:
@@ -1498,6 +1501,8 @@ class ExtractToolTab(BaseToolTab):
     def build_config(self) -> ExtractGuiConfig:
         return ExtractGuiConfig(
             **self._base_llm_kwargs(),
+            rules_path=self.rules_path_var.get(),
+            rules_str=self._inline_rules_str(),
             mode=self.mode_var.get(),
             out_format=self.out_format_var.get(),
             out_path=self.out_path_var.get(),

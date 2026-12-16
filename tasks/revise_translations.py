@@ -61,6 +61,7 @@ from core.runtime import DEFAULT_BATCH_SIZE, DEFAULT_PARALLEL_REQUESTS
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
+    build_priority_order_section,
     join_instruction_sections,
     render_instruction_section,
 )
@@ -94,6 +95,7 @@ REVISION_SYSTEM_INSTRUCTION = join_instruction_sections(
         "Do not rewrite unrelated wording just because a different phrasing is possible",
         "Do not translate or rewrite context/note metadata",
     ),
+    build_priority_order_section(include_user_instruction=True),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
 )
@@ -315,7 +317,7 @@ def build_revision_system_instruction(target_lang: str) -> str:
     parts = [REVISION_SYSTEM_INSTRUCTION.strip()]
     script_guidance = build_target_script_guidance(target_lang)
     if script_guidance:
-        parts.append(f"- {script_guidance}")
+        parts.append(render_instruction_section("TARGET SCRIPT", script_guidance))
     return "\n\n".join(parts)
 
 

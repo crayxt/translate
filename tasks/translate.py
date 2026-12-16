@@ -97,9 +97,13 @@ from core.task_runtime import (
     print_startup_configuration,
     write_json_report,
 )
+from core.review_common import (
+    build_target_script_guidance as build_shared_target_script_guidance,
+)
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
+    build_priority_order_section,
     join_instruction_sections,
     render_instruction_section,
 )
@@ -152,11 +156,12 @@ SYSTEM_INSTRUCTION = join_instruction_sections(
     "You are a professional software localization translator.",
     render_instruction_section(
         "TRANSLATION REQUIREMENTS",
-        "Preserve source meaning exactly: do not add, remove, soften, intensify, or reinterpret",
+        "Preserve source meaning accurately: do not add, remove, soften, intensify, or reinterpret except where target-language UI conventions or project rules require idiomatic rephrasing",
         "Follow target-language punctuation and capitalization conventions, including converting English Title Case UI labels when the target language uses sentence case",
         "Preserve intentional ALL CAPS emphasis while keeping protected literals in their original case",
         "Translate ONLY the message text, not metadata",
     ),
+    build_priority_order_section(),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
     render_instruction_section(
@@ -164,7 +169,6 @@ SYSTEM_INSTRUCTION = join_instruction_sections(
         "Identify the UI role first. Distinguish commands, labels, ongoing actions, completed states, and instructions.",
         "Write idiomatic UI text. Restructure clauses and word order as needed while preserving intent, negation, modality, and consequences.",
         "Keep terminology consistent across related messages when the concept is the same.",
-        "Use approved equivalents in the grammatical form the sentence requires. Prefer a matching phrase as a whole over its individual words.",
     ),
     render_instruction_section(
         "FORMATTING",
@@ -225,6 +229,23 @@ def build_translation_message_payload(
 ) -> Dict[str, Any]:
     """Build one translation payload item with message-scoped glossary hints."""
     return with_vocabulary(build_prompt_message_payload(entry), scoped_vocabulary_entries)
+
+
+def build_target_script_guidance(target_lang: str) -> str | None:
+    """Return target-script guidance for translated text."""
+    return build_shared_target_script_guidance(
+        target_lang,
+        update_wording=lambda: "translated target text",
+    )
+
+
+def build_translation_system_instruction(target_lang: str) -> str:
+    """Build the final translation system instruction for the selected language."""
+    parts = [SYSTEM_INSTRUCTION.strip()]
+    script_guidance = build_target_script_guidance(target_lang)
+    if script_guidance:
+        parts.append(render_instruction_section("TARGET SCRIPT", script_guidance))
+    return "\n\n".join(parts)
 
 
 def build_translation_generation_config(
@@ -304,7 +325,8 @@ def build_translation_request_payload(
     force_non_empty: bool = False,
 ) -> dict[str, Any]:
     """Build the structured payload for one translation batch."""
-    extra_fields: Dict[str, Any] = {"force_non_empty": force_non_empty}
+    del force_non_empty
+    extra_fields: Dict[str, Any] = {}
     if translation_rules and str(translation_rules).strip():
         extra_fields["translation_rules"] = translation_rules
     return build_localization_payload(
@@ -1124,6 +1146,7 @@ def run_translation(config: TranslationRunConfig) -> None:
     translation_config = build_translation_generation_config(
         config.thinking_level,
         provider=provider,
+        system_instruction=build_translation_system_instruction(config.target_lang),
         project_rules=resource_context.project_rules,
         flex_mode=config.flex_mode,
         seed=config.seed,

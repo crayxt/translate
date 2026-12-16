@@ -830,6 +830,33 @@ class ProcessGuiSmokeTests(unittest.TestCase):
                     "7",
                 ],
             )
+
+            rules_config = process_gui.ExtractGuiConfig(
+                input_file=input_path,
+                source_lang="en",
+                target_lang="kk",
+                api_key="test-key",
+                rules_path=input_path,
+                rules_str="Never use қалта.",
+            )
+            rules_cmd = process_gui.build_extract_command(
+                rules_config,
+                python_executable="python",
+                script_path=script_path,
+            )
+            self.assertIn("--rules", rules_cmd)
+            self.assertIn("--rules-str", rules_cmd)
+
+            bad_rules = process_gui.ExtractGuiConfig(
+                input_file=input_path,
+                source_lang="en",
+                target_lang="kk",
+                api_key="test-key",
+                rules_path="missing-extract-rules.md",
+            )
+            self.assertTrue(
+                any("Rules file does not exist" in err for err in process_gui.validate_extract_gui_config(bad_rules))
+            )
         finally:
             for path in (input_path, script_path):
                 if os.path.exists(path):

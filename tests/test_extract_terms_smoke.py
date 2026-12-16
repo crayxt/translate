@@ -374,7 +374,9 @@ class ExtractTermsSmokeTests(unittest.TestCase):
             flex_mode=False,
             seed=None,
             explicit_glossary_path=None,
-            include_rules=False,
+            explicit_rules_path=None,
+            inline_rules=None,
+            include_rules=True,
             load_glossary_pairs_flag=False,
         )
 
@@ -387,6 +389,8 @@ class ExtractTermsSmokeTests(unittest.TestCase):
                 glossary_text="save - saqtau",
                 glossary_source=os.path.join("data", "locales", "kk", "glossary.po"),
                 glossary_pairs=[("save", "saqtau")],
+                project_rules="Never use қалта.",
+                rules_source=os.path.join("data", "locales", "kk", "rules.md"),
             ),
         )
         with (
@@ -413,9 +417,25 @@ class ExtractTermsSmokeTests(unittest.TestCase):
             flex_mode=False,
             seed=None,
             explicit_glossary_path=None,
-            include_rules=False,
+            explicit_rules_path=None,
+            inline_rules=None,
+            include_rules=True,
             load_glossary_pairs_flag=True,
         )
+
+    def test_term_system_instruction_and_config_include_sense_rules_and_project_rules(self):
+        self.assertIn("PRIORITY ORDER:", extract_terms.TERM_SYSTEM_INSTRUCTION)
+        self.assertIn("canonical glossary lemmas", extract_terms.TERM_SYSTEM_INSTRUCTION)
+        self.assertIn("AMBIGUOUS TERMS AND GLOSSARY MATCHING", extract_terms.TERM_SYSTEM_INSTRUCTION)
+        kk_instruction = extract_terms.build_term_system_instruction("kk")
+        self.assertIn("TARGET SCRIPT:", kk_instruction)
+        self.assertIn("real Kazakh Cyrillic alphabet", kk_instruction)
+        config = extract_terms.build_term_generation_config(
+            "medium",
+            project_rules="Never use қалта.",
+        )
+        self.assertIn("PROJECT TRANSLATION RULES:", config.system_instruction)
+        self.assertIn("Never use қалта.", config.system_instruction)
 
 
 if __name__ == "__main__":

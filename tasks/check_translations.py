@@ -48,6 +48,7 @@ from core.task_cli import (
 from core.system_instructions import (
     SHARED_GLOSSARY_SENSE_RULES,
     SHARED_LOCALIZATION_INVARIANTS,
+    build_priority_order_section,
     join_instruction_sections,
     render_instruction_section,
 )
@@ -81,6 +82,7 @@ CHECK_SYSTEM_INSTRUCTION = join_instruction_sections(
         "Ignore purely stylistic alternatives unless they violate terminology, rules, or UI constraints",
         "Prefer fewer but higher-confidence findings over speculative nitpicks",
     ),
+    build_priority_order_section(),
     SHARED_LOCALIZATION_INVARIANTS,
     SHARED_GLOSSARY_SENSE_RULES,
 )
@@ -266,8 +268,11 @@ def build_check_system_instruction(target_lang: str) -> str:
     script_guidance = build_target_script_guidance(target_lang)
     if script_guidance:
         parts.append(
-            "Suggested fixes must use the actual target-language alphabet/script.\n"
-            f"- {script_guidance}"
+            render_instruction_section(
+                "TARGET SCRIPT",
+                "Suggested fixes must use the actual target-language alphabet/script.",
+                script_guidance,
+            )
         )
     return "\n\n".join(parts)
 
@@ -296,7 +301,7 @@ def build_check_request_spec() -> TaskRequestSpec:
                 f"Use `{code}` when {description}."
                 for code, description in CHECK_ISSUE_CODE_GUIDANCE.items()
             ),
-            "Use severity `error` for broken placeholders, tags, accelerators, terminology violations, or incorrect meaning.",
+            "Use severity `error` for broken placeholders, tags, accelerators, terminology violations (only when the matched glossary entry's sense applies), or incorrect meaning.",
             "Use severity `warning` for likely but less certain QA issues.",
             "`suggested_translation` is optional and should be included only when you can provide a clear fix.",
             "If you provide `suggested_translation`, it must use the real target-language alphabet/script.",
