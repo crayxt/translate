@@ -457,21 +457,10 @@ def build_relevant_vocabulary(
 
     relevant: List[dict[str, str]] = []
     seen_keys: set[tuple[str, str, str, str]] = set()
-    # Entries are sorted longest first. Keep all senses of a phrase and
-    # any separate occurrences of its components elsewhere in the message.
-    phrases: set[tuple[int, int]] = set()
+    # A matching phrase may have a different sense. Keep overlapping alternatives.
     for item in scoped_vocabulary_entries:
-        first = item.matcher.search(searchable_source)
-        if not first:
+        if not item.matcher.search(searchable_source):
             continue
-        spans = [first.span(), *(m.span() for m in item.matcher.finditer(searchable_source, first.end()))]
-        if all(
-            any(a <= start and end <= b and (a, b) != (start, end) for a, b in phrases)
-            for start, end in spans
-        ):
-            continue
-        if any(sep in item.source_term for sep in (" ", "-", "/")):
-            phrases.update(spans)
         key = (item.source_term, item.target_term, item.part_of_speech, item.context_note)
         if key in seen_keys:
             continue

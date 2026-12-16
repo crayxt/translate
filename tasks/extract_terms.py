@@ -556,7 +556,7 @@ def run_from_args(args: argparse.Namespace) -> None:
                 source_lang=args.source_lang,
                 target_lang=args.target_lang,
                 mode=args.mode,
-                vocabulary=None,
+                vocabulary=vocabulary,
                 max_terms_per_batch=args.max_terms_per_batch,
                 provider=provider,
             )
@@ -584,7 +584,6 @@ def run_from_args(args: argparse.Namespace) -> None:
             config=term_config,
             max_attempts=args.max_attempts,
             build_message=lambda item: item,
-            vocabulary=vocabulary,
             build_contents=build_contents,
             parse_response=parse_term_response,
             on_batch_completed=on_batch_completed,

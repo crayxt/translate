@@ -5,7 +5,6 @@ import inspect
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Iterable, Mapping, Sequence, TypeVar
 
-from core.message_vocabulary import Vocabulary, scope_messages
 from core.providers import TranslationProvider
 
 
@@ -122,14 +121,13 @@ async def run_model_batches(
     parse_response: Callable[[Any], TResult],
     on_batch_completed: Callable[[int, list[TItem], TResult], object | Awaitable[object]],
     label: str,
-    vocabulary: Vocabulary = None,
     retries: Callable[[Sequence[TItem], Messages, TResult], Iterable[BatchRetry]] | None = None,
     retry_max_attempts: int = 3,
 ) -> None:
     """Build each batch once. Retry policies see the updated results after each yield."""
     async def process_batch(batch_index: int, batch: list[TItem]) -> TResult:
         batch_label = f"{label} {batch_index + 1}/{len(batches)}"
-        messages = scope_messages(build_indexed_batch_map(batch, build_message), vocabulary)
+        messages = build_indexed_batch_map(batch, build_message)
 
         async def generate(items: Messages, suffix: str = "") -> TResult:
             response = await provider.generate_with_retry(

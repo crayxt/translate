@@ -101,7 +101,7 @@ class RequestContentsSmokeTests(unittest.TestCase):
         self.assertEqual(payload["source_lang"], "en")
         self.assertEqual(payload["messages"]["0"]["source"], "Open file")
 
-    def test_translate_request_contents_can_include_message_scoped_vocabulary(self):
+    def test_translate_request_contents_promotes_precomputed_hints_to_batch(self):
         contents = translate.build_translation_request_contents(
             messages={
                 "0": {
@@ -123,9 +123,10 @@ class RequestContentsSmokeTests(unittest.TestCase):
 
         payload = contents[0].parts[1].function_response.response
         self.assertEqual(
-            payload["messages"]["0"]["relevant_vocabulary"][0]["source_term"],
+            payload["relevant_vocabulary"][0]["source_term"],
             "start",
         )
+        self.assertNotIn("relevant_vocabulary", payload["messages"]["0"])
 
     def test_translate_request_spec_covers_vocabulary_warnings_and_plurals(self):
         spec = translate.build_translation_request_spec()
@@ -133,13 +134,14 @@ class RequestContentsSmokeTests(unittest.TestCase):
         joined_output = "\n".join(spec.output_lines)
 
         self.assertIn(
-            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
+            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, and `retry_instruction`.",
             spec.payload_lines,
         )
         self.assertIn(
-            "Each non-plural message includes `source` and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
+            "Each non-plural message includes `source` and may also include `context`, `note`, and `retry_instruction`.",
             spec.payload_lines,
         )
+        self.assertIn("top-level `relevant_vocabulary`", joined_payload)
         self.assertIn("approved vocabulary/glossary", joined_payload)
         self.assertIn("Add `warnings` (`code`, short `message`, `severity`)", joined_output)
         for code in translate.TRANSLATION_WARNING_CODES:

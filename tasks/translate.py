@@ -81,7 +81,7 @@ from core.runtime import (
     resolve_runtime_limits,
 )
 from core.translation_checks import form_issue, translation_issue
-from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, scope_messages, with_vocabulary
+from core.message_vocabulary import VOCABULARY_HINTS, Vocabulary, build_localization_payload, with_vocabulary
 from core.task_batches import (
     BatchRetry,
     Messages,
@@ -273,8 +273,8 @@ def build_translation_request_spec(force_non_empty: bool = False) -> TaskRequest
         ),
         payload_lines=(
             "The payload includes source language, target language, and a `messages` map.",
-            "Each non-plural message includes `source` and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
-            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, `relevant_vocabulary`, and `retry_instruction`.",
+            "Each non-plural message includes `source` and may also include `context`, `note`, and `retry_instruction`.",
+            "Each plural message includes `source_singular`, `source_plural`, `plural_forms`, and `plural_slots`, and may also include `context`, `note`, and `retry_instruction`.",
             VOCABULARY_HINTS,
         ),
         output_lines=(
@@ -298,6 +298,8 @@ def build_translation_request_payload(
     target_lang: str,
     translation_rules: str | None = None,
     force_non_empty: bool = False,
+    *,
+    vocabulary: Vocabulary = None,
 ) -> dict[str, Any]:
     """Build the structured payload for one translation batch."""
     del force_non_empty
@@ -306,7 +308,7 @@ def build_translation_request_payload(
         extra_fields["translation_rules"] = translation_rules
     return build_localization_payload(
         "software_ui_localization", messages, source_lang, target_lang,
-        **extra_fields,
+        vocabulary=vocabulary, **extra_fields,
     )
 
 
@@ -316,6 +318,7 @@ def build_translation_request_contents(
     target_lang: str,
     translation_rules: str | None = None,
     *,
+    vocabulary: Vocabulary = None,
     provider: TranslationProvider | None = DEFAULT_PROVIDER,
     force_non_empty: bool = False,
 ) -> Any:
@@ -327,6 +330,7 @@ def build_translation_request_contents(
         target_lang=target_lang,
         translation_rules=translation_rules,
         force_non_empty=force_non_empty,
+        vocabulary=vocabulary,
     )
     return build_task_request_contents(
         provider=provider,
@@ -342,12 +346,15 @@ def build_prompt(
     target_lang: str,
     translation_rules: str | None = None,
     force_non_empty: bool = False,
+    *,
+    vocabulary: Vocabulary = None,
 ) -> str:
     """Render the plain-text fallback prompt for one translation batch."""
     return build_translation_request_contents(
         messages, source_lang, target_lang,
         translation_rules=translation_rules,
         force_non_empty=force_non_empty,
+        vocabulary=vocabulary,
         provider=None,
     )
 
@@ -997,8 +1004,7 @@ async def run_translation_batches(
         config=translation_config,
         max_attempts=5,
         label="batch",
-        build_message=lambda item: build_prompt_message_payload(item.entry),
-        vocabulary=scoped_vocabulary_entries,
+        build_message=lambda item: build_translation_message_payload(item.entry, scoped_vocabulary_entries),
         build_contents=build_contents,
         parse_response=parse_response,
         retries=translation_retries,
@@ -1026,15 +1032,13 @@ def dump_translation_requests(
     batch_count = len(all_batches)
     captured_requests: List[Dict[str, Any]] = []
     for batch_index, batch in enumerate(all_batches):
-        messages = scope_messages(
-            build_indexed_batch_map(batch, lambda item: build_prompt_message_payload(item.entry)),
-            scoped_vocabulary_entries,
-        )
+        messages = build_indexed_batch_map(batch, lambda item: build_prompt_message_payload(item.entry))
         contents = build_translation_request_contents(
             messages,
             source_lang,
             target_lang,
             project_rules,
+            vocabulary=scoped_vocabulary_entries,
             provider=provider,
             force_non_empty=False,
         )

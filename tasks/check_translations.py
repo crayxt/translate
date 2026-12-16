@@ -29,7 +29,7 @@ from core.formats import (
     load_xliff,
 )
 from core.providers import DEFAULT_PROVIDER, DEFAULT_PROVIDER_NAME, TranslationProvider
-from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, Vocabulary
+from core.message_vocabulary import VOCABULARY_HINTS, build_localization_payload, Vocabulary, with_vocabulary
 from core.term_extraction import build_scoped_vocabulary_entries
 from core.request_contents import TaskRequestSpec, build_task_request_contents
 from core.task_cli import (
@@ -616,8 +616,7 @@ def run_from_args(args: argparse.Namespace) -> None:
             model=model_name,
             config=config,
             max_attempts=args.max_attempts,
-            build_message=build_check_message_payload,
-            vocabulary=vocabulary,
+            build_message=lambda item: with_vocabulary(build_check_message_payload(item), vocabulary),
             build_contents=build_contents,
             parse_response=parse_check_response,
             on_batch_completed=on_batch_completed,

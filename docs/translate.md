@@ -10,7 +10,7 @@ Use it when you want normal translation output, not QA findings, revision-only c
 
 The CLI and GUI default to batches of up to 75 messages and up to four concurrent requests for translation. Reduce `--parallel-requests` to 1 for a rate-limited provider. For long strings, reduce `--batch-size`. Reasoning stays at the provider default unless overridden.
 
-The full glossary stays local. Translation, checking, revision and model-based term extraction share the matcher in `core/message_vocabulary.py`. Only matching entries are sent in each message’s `relevant_vocabulary`, including on retries. Messages without matches omit that field. Unrecognized inflections can miss a glossary hint. Message hints exclude common placeholders and markup and prioritize whole phrases. An independently occurring word can still receive its own hint.
+The full glossary stays local. Translation, checking, revision and model-based term extraction share the matcher in `core/message_vocabulary.py`. Only matching entries for the current batch are sent once in a deduplicated top-level `relevant_vocabulary` list, including on retries. Batches without matches omit that field. Unrecognized inflections can miss a glossary hint. Matching excludes common placeholders and markup. Phrases and their component words can both appear. The model selects a sense using the source meaning, context, part of speech and glossary notes. Retries reuse cached matches and rebuild the list for the requested IDs only.
 
 Before saving, translate checks common placeholders and their counts, positional order, HTML/XML tags, leading and trailing whitespace, line breaks, escapes, entities and recognizable mnemonic markers. It retries affected items once. A second rejection leaves the entry unchanged and appears in the optional warnings report. These checks cannot determine meaning or recognize every custom placeholder syntax.
 
@@ -45,10 +45,10 @@ Optional shared resources:
 - glossary from `data/locales/<target-lang>/glossary.po`, a glossary PO, or a glossary TBX
 - rules from `data/locales/<target-lang>/rules.md`
 
-At runtime, the task builds message-scoped glossary hints:
+At runtime, the task builds batch-scoped glossary hints:
 
 - the full approved glossary is parsed into rich entries
-- only the relevant subset for each message is attached as `relevant_vocabulary`
+- only the deduplicated subset matching the batch's source messages is attached as top-level `relevant_vocabulary`
 
 For plural messages, the task sends structured plural data:
 
@@ -151,11 +151,11 @@ run_translation
         \--> asyncio.run(run_translation_batches)
                 |
                 +--> run_model_batches
-                +--> build_prompt_message_payload
-                |     \--> scope_messages
+                +--> build_translation_message_payload
                 +--> build_translation_request_contents
                 |     +--> build_translation_request_spec
                 |     +--> build_translation_request_payload
+                |     |     \--> build_batch_vocabulary
                 |     \--> build_task_request_contents
                 +--> provider.generate_with_retry
                 +--> parse_response
@@ -183,7 +183,7 @@ run_translation
 10. `build_scoped_vocabulary_entries()` precomputes glossary matchers for message-scoped hints.
 11. `build_batches()` either splits evenly in small-file mode or uses `build_fixed_batches()`.
 12. `run_translation_batches()` delegates provider calls and concurrency to `run_model_batches()`.
-    `build_prompt_message_payload()` shapes each message, `scope_messages()` attaches glossary hints, `build_translation_request_contents()` builds provider input, `provider.generate_with_retry()` performs the API call, and `parse_response()` normalizes model output.
+    `build_translation_message_payload()` prepares each message and its matches, `build_translation_request_contents()` attaches the deduplicated batch `relevant_vocabulary` and builds provider input, `provider.generate_with_retry()` performs the API call, and `parse_response()` normalizes model output.
 13. The shared runner retries missing or empty translations first. Translate then checks the updated results and requests corrections for structural failures. Both retries preserve original IDs and use `force_non_empty=True`.
 14. `on_batch_completed()` applies translations with `apply_translation_to_entry()`, records structured warning items with `build_translation_warning_item()`, and writes touched outputs through each job's `save_callback`.
 15. After the async phase, `run_translation()` writes any remaining touched outputs again, optionally emits `write_translation_warning_report()`, and prints the final saved output paths.

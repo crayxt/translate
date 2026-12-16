@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 
 import polib
 
-from core.message_vocabulary import with_vocabulary
+from core.message_vocabulary import match_message_vocabulary
 from core.formats import FileKind, UnifiedEntry
 from core.providers.gemini import GeminiTranslationProvider
 from core.term_extraction import build_scoped_vocabulary_entries
@@ -82,6 +82,8 @@ class SharedLocalizationTests(TestCase):
         self.assertEqual([hint["target_term"] for hint in expected], ["ашу", "ашық"])
         common = dict(source_lang="en", target_lang="kk", vocabulary=entries)
         payloads = [
+            translate.build_translation_request_payload(
+                {"0": translate.build_prompt_message_payload(entry)}, translation_rules="R", **common),
             check.build_check_request_payload({"0": check.build_check_message_payload(entry)}, translation_rules="R", **common),
             revise.build_revision_request_payload(
                 {"0": revise.build_review_message_payload(revise.build_review_item(entry))},
@@ -91,12 +93,50 @@ class SharedLocalizationTests(TestCase):
         for payload in payloads:
             self.assertNotIn("vocabulary", payload)
             self.assertNotIn("UNRELATED", str(payload))
+            self.assertEqual(payload["relevant_vocabulary"], expected)
             message = (payload.get("items") or payload["messages"])["0"]
-            self.assertEqual(message["relevant_vocabulary"], expected)
+            self.assertNotIn("relevant_vocabulary", message)
         fallback = check.build_check_prompt({"0": {"source": "Open"}}, "en", "kk", GLOSSARY, "R")
         self.assertNotIn('"vocabulary":', fallback)
         self.assertNotIn("UNRELATED", fallback)
         self.assertIn("ашу", fallback)
+
+    def test_batch_hints_omit_ids_and_keep_alternative_senses_across_tasks(self):
+        messages = {"2": {"source": "Open file", "context": "Menu"},
+                    "5": {"source": "Open", "context": "Connection status"},
+                    "8": {"source": "Other"}}
+        glossary = GLOSSARY + "\nopen file|document action|verb|menu"
+        common = dict(messages=messages, source_lang="en", target_lang="kk", vocabulary=glossary)
+        payloads = [
+            translate.build_translation_request_payload(**common),
+            check.build_check_request_payload(**common, translation_rules=None),
+            revise.build_revision_request_payload(**common, instruction="Test", translation_rules=None),
+            extract.build_term_request_payload(**common, mode="all", max_terms_per_batch=5),
+        ]
+        for payload in payloads:
+            hints = payload["relevant_vocabulary"]
+            self.assertEqual([h["source_term"] for h in hints], ["file", "open", "open", "open file"])
+            self.assertTrue(all("message_ids" not in h for h in hints))
+            self.assertEqual({h["part_of_speech"] for h in hints if h["source_term"] == "open"},
+                             {"verb", "adjective"})
+            self.assertEqual(payload.get("messages", payload.get("items")), messages)
+        prompt = translate.build_prompt(**common, force_non_empty=True)
+        self.assertEqual(prompt, translate.build_translation_request_contents(
+            **common, force_non_empty=True, provider=None))
+        self.assertIn("document action", prompt)
+        self.assertNotIn("message_ids", prompt)
+        self.assertNotIn("UNRELATED", prompt)
+
+    def test_batch_hints_are_independent_of_message_numbering(self):
+        batch = {"3": {"source": "Open"}, "7": {"source": "Open file"}}
+        payload = translate.build_translation_request_payload(batch, "en", "kk", vocabulary=GLOSSARY)
+        renumbered = {"0": batch["7"], "1": batch["3"]}
+        other = translate.build_translation_request_payload(renumbered, "en", "kk", vocabulary=GLOSSARY)
+        self.assertEqual(payload["relevant_vocabulary"], other["relevant_vocabulary"])
+        self.assertEqual(payload["messages"], batch)
+        empty = translate.build_translation_request_payload(
+            {"1": {"source": "Other"}}, "en", "kk", vocabulary=GLOSSARY)
+        self.assertNotIn("relevant_vocabulary", empty)
 
     def test_check_and_revision_share_plural_validation(self):
         entry = UnifiedEntry(FileKind.PO, "One file", msgid_plural="<b>%d</b> files",
@@ -235,7 +275,7 @@ class SharedLocalizationTests(TestCase):
             {"revisions": [{"id": "0", "action": "keep"}]},
             {"revisions": [{"id": "1", "action": "keep"}, {"id": "0", "action": "update", "text": "wrong"}]},
         ])
-        with patch("core.message_vocabulary.with_vocabulary", wraps=with_vocabulary) as match, \
+        with patch("core.message_vocabulary.match_message_vocabulary", wraps=match_message_vocabulary) as match, \
                 patch.object(revise, "build_task_runtime_context", return_value=self.context), \
                 patch.object(GeminiTranslationProvider, "generate_with_retry", calls), patch("builtins.print") as log:
             revise.main([str(self.path), "--target-lang", "kk", "--instruction", "Test", "--dry-run"])
@@ -244,7 +284,10 @@ class SharedLocalizationTests(TestCase):
         first, retry = [c.kwargs["contents"][0].parts[1].function_response.response for c in calls.await_args_list]
         self.assertNotIn("vocabulary", retry)
         self.assertEqual(retry["items"], {"1": first["items"]["1"]})
-        self.assertEqual(retry["items"]["1"]["relevant_vocabulary"][0]["source_term"], "file")
+        self.assertNotIn("relevant_vocabulary", retry["items"]["1"])
+        self.assertEqual(first["relevant_vocabulary"][0], retry["relevant_vocabulary"][0])
+        self.assertNotIn("message_ids", retry["relevant_vocabulary"][0])
+        self.assertEqual([h["source_term"] for h in retry["relevant_vocabulary"]], ["file"])
 
     def test_missing_mode_excludes_known_terms_even_without_a_message_match(self):
         response = {"terms": [{"source_term": term, "suggested_translation": "test", "reason": "noun"}

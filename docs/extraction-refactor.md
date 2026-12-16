@@ -111,33 +111,35 @@ Current flow:
    - `part_of_speech`
    - `context_note`
 3. Build scoped glossary matchers once per run.
-4. For each source message, find only the relevant glossary entries.
-5. Inject those into that message as `relevant_vocabulary`.
+4. Match each source message independently. Keep overlapping terms and all senses so context can guide the choice.
+5. Combine identical entries in the batch-level `relevant_vocabulary` list. Omit the list if nothing matches.
 
-Example message payload:
+For example, both messages below match “playback” and only the first matches “start”.
 
 ```json
 {
-  "source": "Start playback",
-  "context": "Toolbar action",
+  "messages": {
+    "0": {"source": "Start playback", "context": "Toolbar action"},
+    "1": {"source": "Pause playback"}
+  },
   "relevant_vocabulary": [
-    {
-      "source_term": "start",
-      "target_term": "бастау",
-      "part_of_speech": "verb",
-      "context_note": "Start playback"
-    },
     {
       "source_term": "playback",
       "target_term": "ойнату",
       "part_of_speech": "noun",
       "context_note": "Media playback"
+    },
+    {
+      "source_term": "start",
+      "target_term": "бастау",
+      "part_of_speech": "verb",
+      "context_note": "Start playback"
     }
   ]
 }
 ```
 
-The full vocabulary text is still kept in the request for compatibility, but the design direction is now message-scoped suggestions, not global prompt dumping.
+The full glossary stays local. Selective retries keep the original message IDs and reuse their matches. The smaller request includes only terms matched to the retried messages.
 
 The translation task can also return a per-message `warnings` array when a message is ambiguous or otherwise review-worthy. When enabled, those warnings are written to a separate `*.translation-warnings.json` sidecar so risky messages can be inspected directly.
 
@@ -169,7 +171,7 @@ The local discovery process now looks like this:
 - Extraction resources are data-driven instead of hardcoded Python sets.
 - The local discovery workflow is now a proper task instead of a standalone prototype script.
 - The production translator can reuse shared extraction primitives without importing export or CLI logic.
-- Translation-time glossary injection and translation warning reporting now both work at the message level instead of as coarse batch-level blobs.
+- Requests share a deduplicated list of hints. Warning reports keep the matching hints alongside each message.
 
 ## Current Direction
 

@@ -125,9 +125,9 @@ class TranslationChecks(unittest.TestCase):
             "sign in|кіру|verb|\nsign in|тіркелу|verb|alternate\nsign|таңба|noun|\n"
             "read-only|тек оқу үшін|adj|\nread|оқу|verb|\nfile|файл|noun|")
         for source, terms in [
-            ('<a title="file">Sign in</a> %(file)s {file}', ["sign in", "sign in"]),
+            ('<a title="file">Sign in</a> %(file)s {file}', ["sign in", "sign in", "sign"]),
             ("Sign in with a sign", ["sign in", "sign in", "sign"]),
-            ("Open in read-only mode", ["read-only"]),
+            ("Open in read-only mode", ["read-only", "read"]),
         ]:
             payload = translate.build_translation_message_payload(polib.POEntry(msgid=source), vocab)
             self.assertEqual([v["source_term"] for v in payload["relevant_vocabulary"]], terms)
@@ -137,22 +137,26 @@ class TranslationChecks(unittest.TestCase):
             "directory|бума|noun|folder\ncategory|санат|noun|group\n"
             "address|мекенжай|noun|location\nchild|еншілес|noun|tree\n"
             "user category|пайдаланушы санаты|noun|group\nunused|UNRELATED|noun|irrelevant")
-        sources = ["Directories", "User categories", "Addresses", "Children", "Hello"]
+        sources = ["Directories", "Directories", "User categories", "Addresses", "Children", "Hello"]
         messages = {
-            str(i): translate.build_translation_message_payload(polib.POEntry(msgid=source), vocab)
+            str(i): translate.build_prompt_message_payload(polib.POEntry(msgid=source))
             for i, source in enumerate(sources)
         }
         for retry in (False, True):
             contents = translate.build_translation_request_contents(
-                messages, "en", "kk", translation_rules="Keep it short.", force_non_empty=retry)
+                messages, "en", "kk", translation_rules="Keep it short.",
+                vocabulary=vocab, force_non_empty=retry)
             payload = contents[0].parts[1].function_response.response
             self.assertNotIn("vocabulary", payload)
             self.assertNotIn("UNRELATED", str(payload))
             self.assertEqual(payload["translation_rules"], "Keep it short.")
-            for i, term in enumerate(["directory", "user category", "address", "child"]):
-                hints = payload["messages"][str(i)]["relevant_vocabulary"]
-                self.assertEqual([hint["source_term"] for hint in hints], [term])
-            self.assertNotIn("relevant_vocabulary", payload["messages"]["4"])
+            self.assertEqual(
+                [hint["source_term"] for hint in payload["relevant_vocabulary"]],
+                ["address", "category", "child", "directory", "user category"],
+            )
+            self.assertTrue(all("message_ids" not in hint for hint in payload["relevant_vocabulary"]))
+            for msg in payload["messages"].values():
+                self.assertNotIn("relevant_vocabulary", msg)
 
     def test_batch_cap(self):
         for count in (1, 76, 99, 149, 299, 300, 301):
@@ -173,14 +177,19 @@ class TranslationChecks(unittest.TestCase):
             {"translations": [{"id": "1", "text": "%s ашу"}, {"id": "2", "text": "Жабу"}]},
         ])
         reports = {}
-        with patch.object(translate, "build_translation_request_contents") as build:
+        with patch.object(
+            translate,
+            "build_translation_request_contents",
+            wraps=translate.build_translation_request_contents,
+        ) as build:
             asyncio.run(translate.run_translation_batches(
                 provider=provider, client=None, model="test", translation_config=None,
                 all_batches=[batch], total=3, parallel_requests=1, source_lang="en",
                 target_lang="kk", project_rules=None,
                 scoped_vocabulary_entries=translate.build_scoped_vocabulary_entries("open|ашу|verb|action"),
                 warning_items_by_output_path=reports))
-        self.assertEqual(build.call_args.args[0]["1"]["relevant_vocabulary"][0]["target_term"], "ашу")
+        retry_payload = provider.build_request_contents.call_args.kwargs["payload"]
+        self.assertEqual(retry_payload["relevant_vocabulary"][0]["target_term"], "ашу")
         self.assertEqual(set(build.call_args.args[0]), {"1", "2"})
         self.assertEqual([e.msgstr for e in entries], ["Сақтау", "%s ашу", ""])
         report, = reports["output.po"]

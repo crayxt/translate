@@ -395,7 +395,7 @@ archive|package|noun|software package manager context
 save|store|verb|short imperative UI action
 ```
 
-During translation, the toolkit still sends the full glossary for compatibility, but it also computes `relevant_vocabulary` per message so each message sees the subset of glossary entries that actually match it.
+The full glossary stays local. Translate, Check, Revise and Extract send matching entries once per batch in `relevant_vocabulary`. The model chooses among overlapping terms and alternative senses using the message context and part of speech. Retries reuse the original matches and include only hints for the retried messages.
 
 When warnings reporting is enabled, the translation response can also include a per-message `warnings` field. Those warnings are written to a separate JSON sidecar so you can inspect ambiguous or risky messages without rereading the whole translated file.
 
